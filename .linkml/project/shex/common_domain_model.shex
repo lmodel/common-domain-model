@@ -1,5 +1,5 @@
 # metamodel_version: 1.12.0
-# version: 8.0.0-dev.13
+# version: 8.0.0-dev.19
 BASE <https://w3id.org/lmodel/common-domain-model/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -1343,6 +1343,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -1710,6 +1712,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -2059,11 +2063,22 @@ linkml:Sparqlpath xsd:string
 
 <AssetSettlementRateOption> CLOSED {
     (  $<AssetSettlementRateOption_tes> (  <settlementRateOption> [
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ABSBB/ABS02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ABSFIX/ABS01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#AMD.OFFICIAL/AMD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#AOA.OFFICIAL/AOA1>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.BNAR/ARS01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.EMTA.INDICATIVE.SURVEY.RATE/ARS04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.EMTA.INDUSTRY.SURVEY.RATE/ARS03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.MAE/ARS05>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.OFFICIAL.RATE/ARS02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ASFI.MID/ASF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#AUDFIX/AUD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#AZN.CBAZ/AZN01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#Bloomberg.ASK/BFX02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#Bloomberg.BID/BFX01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#Bloomberg.MID/BFX03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#BOJ.FIX/BOJ01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#BRL.BRBY/BRL01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#BRL.EMTA.INDICATIVE.SURVEY.RATE/BRL13>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#BRL.EMTA.INDUSTRY.SURVEY.RATE/BRL12>
@@ -2086,34 +2101,60 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CLP.EMTA.INDICATIVE.SURVEY.RATE/CLP11>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CLP.OFFICIAL.RATE/CLP08>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CLP.TELERATE.38942/CLP09>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CNY.CNHHK/CNY03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CNY.SAEC/CNY01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CNY.SFEMC.INDICATIVE.SURVEY.RATE/CNY02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#COP.CO/COL03/COP01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#COP.EMTA.INDICATIVE.SURVEY.RATE/COP03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#COP.TCRM/COP02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#COP.TRM/COP02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CRC.MONEX/CRC01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-IMPLIED.RATE.%28ADR%29/CURA1>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-IMPLIED.RATE.%28LOCAL.ASSET%29/CURA2>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-MUTUAL.AGREEMENT/CUR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-MUTUAL.AGREEMENT/CURA3>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-REFERENCE.DEALERS/CUR02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-REFERENCE.DEALERS/CURA4>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-WHOLESALE.MARKET/CURA5>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#DOP.OFFICIAL/DOP01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#DZD.BDA/DZD01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ECS.DNRP/ECS01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#EGP.FEMF/EGP01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ETB.MID/ETB01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#GHS.REFINITIV/GHS03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#GHS.WMR/GHS04>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#HKDBB/HKD02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#HKDFIX/HKD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#HUF.EUR.OFFICIAL/HUF02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#HUF.USD.OFFICIAL/HUF01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#IDR.ABS/IDR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#IDR.JISDOR/IDR04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#IDR.SFEMC.INDICATIVE.SURVEY.RATE/IDR02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#IDR.VWAP/IDR03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ILS.BOIJ/ILS01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ILS.FXIL/ILS02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ILS.OFFICIAL/ILS02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ILS%20FXIL/ILS02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#INR.FBIL/INR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#INR.RBIB/INR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#INR.SFEMC.INDICATIVE.SURVEY.RATE/INR02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#JMD.MID/JMD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KES.OFFICIAL/KES02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KES.REFINITIV/KES01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KES.WMR/KES03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.KEBEY/KRW01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.KFTC18/KRW02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.KFTC30/KRW05>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.SFEMC.INDICATIVE.SURVEY.RATE/KRW04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.TELERATE.45644/KRW03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KZT.EMTA.INDICATIVE.SURVEY.RATE/KZT02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KZT.KASE/KZT01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#LBP.BDLX/LBP01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#LKR.CBSL/LKR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MAD.OFFICIAL.RATE/MAD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXN.FIXING.RATE/MXN02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXN.MEX01/MXN03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXN.PUBLISHED/MXN04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXP.BNMX/MXP01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXP.FIXING.RATE/MXP02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXP.MEX01/MXP03>
@@ -2122,6 +2163,10 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MYR.KL.REF/MYR04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MYR.PPKM/MYR03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MYR.SFEMC.INDICATIVE.SURVEY.RATE/MYR02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MZN.CB/MZN01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#NCFX.Options.Cut/NCF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#NGN.NAFEX/NGN03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#NZDFIX.SPOT/NZD01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PEN.EMTA.INDICATIVE.SURVEY.RATE/PEN04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PEN.INTERBANK.AVE/PEN05>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PEN.PDSB/PEN01>
@@ -2134,27 +2179,46 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PHP.TELERATE.2920/PHP02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PKR.SBPK/PKR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PKR.SFEMC.INDICATIVE.SURVEY.RATE/PKR02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PLN.OFFICIAL/PLN03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PLZ.NBPQ/PLZ01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PLZ.NBPR/PLZ02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PYG.OFFICIAL/PYG01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.CME-EMTA/RUB03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.EMTA.INDICATIVE.SURVEY.RATE/RUB04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.MICEXFRX/RUB01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.MMVB/RUB02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.MOEX/RUB05>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#SGD.VWAP/SGD3>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#SKK.NBSB/SKK01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#THB.ABS/THB01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#THB.VWAP/THB01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TND.BCT/TND01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.SFEMC.INDICATIVE.SURVEY.RATE/TWD04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.TAIFX1/TWD03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.TELERATE.6161/TWD01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.TFEMA/TWD02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.TPFL/TWD03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TZS.BOT/TZS01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.EMTA.INDICATIVE.SURVEY.RATE/UAH03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.EMTA.INDUSTRY.SURVEY.RATE/UAH02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.GFI/UAH01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.NBU/UAH04>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.UICEI/UAH01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UGX.MID/UGX01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UYU.OFFICIAL/UYU01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UZS.OFFICIAL/UZS01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VEF.FIX/VEF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VER.VBCV/VEB01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VND.ABS/VND01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VND.FX/VND02>
-             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VND.SFEMC.INDICATIVE.SURVEY.RATE/VND03> ] ;
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VND.SFEMC.INDICATIVE.SURVEY.RATE/VND03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#WMR.ASK/WMR02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#WMR.BID/WMR01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#WMR.MID/WMR03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#XAF.BEAC/XAF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#XOF.BCEAO/XOF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ZMW.REFINITIV/ZMW01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ZMW.WMR/ZMW02> ] ;
           <priceSourceDisruption> @<PriceSourceDisruption> ?
        ) ;
        rdf:type [ <AssetSettlementRateOption> ] ?
@@ -6272,6 +6336,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -6639,6 +6705,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -10540,6 +10608,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -10907,6 +10977,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -11186,11 +11258,22 @@ linkml:Sparqlpath xsd:string
 
 <FallbackReferencePrice> CLOSED {
     (  $<FallbackReferencePrice_tes> (  <valuationPostponement> @<ValuationPostponement> ? ;
-          <fallBackSettlementRateOption> [ <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.BNAR/ARS01>
+          <fallBackSettlementRateOption> [ <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ABSBB/ABS02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ABSFIX/ABS01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#AMD.OFFICIAL/AMD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#AOA.OFFICIAL/AOA1>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.BNAR/ARS01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.EMTA.INDICATIVE.SURVEY.RATE/ARS04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.EMTA.INDUSTRY.SURVEY.RATE/ARS03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.MAE/ARS05>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ARS.OFFICIAL.RATE/ARS02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ASFI.MID/ASF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#AUDFIX/AUD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#AZN.CBAZ/AZN01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#Bloomberg.ASK/BFX02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#Bloomberg.BID/BFX01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#Bloomberg.MID/BFX03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#BOJ.FIX/BOJ01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#BRL.BRBY/BRL01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#BRL.EMTA.INDICATIVE.SURVEY.RATE/BRL13>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#BRL.EMTA.INDUSTRY.SURVEY.RATE/BRL12>
@@ -11213,34 +11296,60 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CLP.EMTA.INDICATIVE.SURVEY.RATE/CLP11>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CLP.OFFICIAL.RATE/CLP08>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CLP.TELERATE.38942/CLP09>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CNY.CNHHK/CNY03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CNY.SAEC/CNY01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CNY.SFEMC.INDICATIVE.SURVEY.RATE/CNY02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#COP.CO/COL03/COP01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#COP.EMTA.INDICATIVE.SURVEY.RATE/COP03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#COP.TCRM/COP02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#COP.TRM/COP02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CRC.MONEX/CRC01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-IMPLIED.RATE.%28ADR%29/CURA1>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-IMPLIED.RATE.%28LOCAL.ASSET%29/CURA2>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-MUTUAL.AGREEMENT/CUR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-MUTUAL.AGREEMENT/CURA3>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-REFERENCE.DEALERS/CUR02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-REFERENCE.DEALERS/CURA4>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#CURRENCY-WHOLESALE.MARKET/CURA5>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#DOP.OFFICIAL/DOP01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#DZD.BDA/DZD01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ECS.DNRP/ECS01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#EGP.FEMF/EGP01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ETB.MID/ETB01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#GHS.REFINITIV/GHS03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#GHS.WMR/GHS04>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#HKDBB/HKD02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#HKDFIX/HKD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#HUF.EUR.OFFICIAL/HUF02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#HUF.USD.OFFICIAL/HUF01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#IDR.ABS/IDR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#IDR.JISDOR/IDR04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#IDR.SFEMC.INDICATIVE.SURVEY.RATE/IDR02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#IDR.VWAP/IDR03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ILS.BOIJ/ILS01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ILS.FXIL/ILS02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ILS.OFFICIAL/ILS02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ILS%20FXIL/ILS02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#INR.FBIL/INR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#INR.RBIB/INR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#INR.SFEMC.INDICATIVE.SURVEY.RATE/INR02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#JMD.MID/JMD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KES.OFFICIAL/KES02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KES.REFINITIV/KES01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KES.WMR/KES03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.KEBEY/KRW01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.KFTC18/KRW02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.KFTC30/KRW05>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.SFEMC.INDICATIVE.SURVEY.RATE/KRW04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KRW.TELERATE.45644/KRW03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KZT.EMTA.INDICATIVE.SURVEY.RATE/KZT02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#KZT.KASE/KZT01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#LBP.BDLX/LBP01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#LKR.CBSL/LKR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MAD.OFFICIAL.RATE/MAD01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXN.FIXING.RATE/MXN02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXN.MEX01/MXN03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXN.PUBLISHED/MXN04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXP.BNMX/MXP01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXP.FIXING.RATE/MXP02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MXP.MEX01/MXP03>
@@ -11249,6 +11358,10 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MYR.KL.REF/MYR04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MYR.PPKM/MYR03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MYR.SFEMC.INDICATIVE.SURVEY.RATE/MYR02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#MZN.CB/MZN01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#NCFX.Options.Cut/NCF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#NGN.NAFEX/NGN03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#NZDFIX.SPOT/NZD01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PEN.EMTA.INDICATIVE.SURVEY.RATE/PEN04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PEN.INTERBANK.AVE/PEN05>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PEN.PDSB/PEN01>
@@ -11261,27 +11374,46 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PHP.TELERATE.2920/PHP02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PKR.SBPK/PKR01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PKR.SFEMC.INDICATIVE.SURVEY.RATE/PKR02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PLN.OFFICIAL/PLN03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PLZ.NBPQ/PLZ01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PLZ.NBPR/PLZ02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#PYG.OFFICIAL/PYG01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.CME-EMTA/RUB03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.EMTA.INDICATIVE.SURVEY.RATE/RUB04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.MICEXFRX/RUB01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.MMVB/RUB02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#RUB.MOEX/RUB05>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#SGD.VWAP/SGD3>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#SKK.NBSB/SKK01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#THB.ABS/THB01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#THB.VWAP/THB01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TND.BCT/TND01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.SFEMC.INDICATIVE.SURVEY.RATE/TWD04>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.TAIFX1/TWD03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.TELERATE.6161/TWD01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.TFEMA/TWD02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TWD.TPFL/TWD03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#TZS.BOT/TZS01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.EMTA.INDICATIVE.SURVEY.RATE/UAH03>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.EMTA.INDUSTRY.SURVEY.RATE/UAH02>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.GFI/UAH01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.NBU/UAH04>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UAH.UICEI/UAH01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UGX.MID/UGX01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UYU.OFFICIAL/UYU01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#UZS.OFFICIAL/UZS01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VEF.FIX/VEF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VER.VBCV/VEB01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VND.ABS/VND01>
              <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VND.FX/VND02>
-             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VND.SFEMC.INDICATIVE.SURVEY.RATE/VND03> ] * ;
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#VND.SFEMC.INDICATIVE.SURVEY.RATE/VND03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#WMR.ASK/WMR02>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#WMR.BID/WMR01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#WMR.MID/WMR03>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#XAF.BEAC/XAF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#XOF.BCEAO/XOF01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ZMW.REFINITIV/ZMW01>
+             <https://w3id.org/lmodel/common-domain-model/SettlementRateOptionEnum#ZMW.WMR/ZMW02> ] * ;
           <fallbackSurveyValuationPostponement> @linkml:Boolean ? ;
           <calculationAgentDetermination> @<CalculationAgent> ?
        ) ;
@@ -11789,6 +11921,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -12156,6 +12290,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -12635,6 +12771,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -13002,6 +13140,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -14208,6 +14348,7 @@ linkml:Sparqlpath xsd:string
     (  $<InflationIndex_tes> (  &<IndexBase_tes> ;
           rdf:type [ <IndexBase> ] ? ;
           <inflationRateIndex> [ <https://w3id.org/lmodel/common-domain-model/InflationRateIndexEnum#AUD-CPI>
+             <https://w3id.org/lmodel/common-domain-model/InflationRateIndexEnum#AUD-CPI-Monthly>
              <https://w3id.org/lmodel/common-domain-model/InflationRateIndexEnum#AUS-CPI>
              <https://w3id.org/lmodel/common-domain-model/InflationRateIndexEnum#AUS-HICP>
              <https://w3id.org/lmodel/common-domain-model/InflationRateIndexEnum#BLG-CPI-GI>
@@ -14509,6 +14650,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -14876,6 +15019,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -18034,6 +18179,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -18401,6 +18548,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -19576,6 +19725,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -19943,6 +20094,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -20354,6 +20507,8 @@ linkml:Sparqlpath xsd:string
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+                <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+                <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -20721,6 +20876,8 @@ linkml:Sparqlpath xsd:string
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+                <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+                <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
                 <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -21483,6 +21640,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-BGCANTOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-annual%20Swap%20Rate-ICAP>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Semi-Annual%20Swap%20Rate-ICAP-Reference%20Banks>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-SOFIA-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#AUD-Swap%20Rate-Reuters>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#BRL-CDI>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#CAD-BA-CDOR>
@@ -21850,6 +22009,8 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-BNM>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-KLIBOR-Reference%20Banks>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i>
+             <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-i-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-MYOR-OIS%20Compound>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-11%3A00-TRADITION>
              <https://w3id.org/lmodel/common-domain-model/FloatingRateIndexEnum#MYR-Quarterly%20Swap%20Rate-TRADITION-Reference%20Banks>
@@ -22182,7 +22343,7 @@ linkml:Sparqlpath xsd:string
     (  $<TransferableProduct_tes> (  <asset> @<Asset> ;
           <economicTerms> @<EconomicTerms> ;
           <productPartyRole> [ <https://w3id.org/lmodel/common-domain-model/CounterpartyRoleEnum#Party1>
-             <https://w3id.org/lmodel/common-domain-model/CounterpartyRoleEnum#Party2> ]
+             <https://w3id.org/lmodel/common-domain-model/CounterpartyRoleEnum#Party2> ] ?
        ) ;
        rdf:type [ <TransferableProduct> ] ?
     )

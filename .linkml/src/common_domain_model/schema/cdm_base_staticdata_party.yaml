@@ -4,8 +4,8 @@ name: cdm_base_staticdata_party
 title: CDM cdm.base.staticdata.party
 description: 'Basic party concepts: legal entity, natural person, contact details, buyer / payer and all
   related enums.'
-version: 8.0.0-dev.13
-source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.13
+version: 8.0.0-dev.19
+source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.19
 license: Apache-2.0
 prefixes:
   common_domain_model: https://w3id.org/lmodel/common-domain-model/

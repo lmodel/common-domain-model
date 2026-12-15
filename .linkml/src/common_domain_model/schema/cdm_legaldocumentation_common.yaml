@@ -3,8 +3,8 @@ id: https://w3id.org/lmodel/common-domain-model/cdm_legaldocumentation_common
 name: cdm_legaldocumentation_common
 title: CDM cdm.legaldocumentation.common
 description: Common legal agreement concepts.
-version: 8.0.0-dev.13
-source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.13
+version: 8.0.0-dev.19
+source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.19
 license: Apache-2.0
 prefixes:
   common_domain_model: https://w3id.org/lmodel/common-domain-model/
@@ -834,6 +834,13 @@ classes:
           - slot_conditions:
               umbrellaAgreement:
                 value_presence: PRESENT
+          - all_of:
+              - slot_conditions:
+                  agreementTerms:
+                    value_presence: ABSENT
+              - slot_conditions:
+                  umbrellaAgreement:
+                    value_presence: ABSENT
     annotations:
       rosetta_root_type: 'true'
       rosetta_metadata: key

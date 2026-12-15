@@ -5,8 +5,8 @@ title: FINOS Common Domain Model
 description: 'A LinkML rendering of the FINOS Common Domain Model (CDM): every type, choice, enumeration
   and type alias its Rosetta source declares, one module per Rosetta namespace, with the conditions LinkML
   can state.'
-version: 8.0.0-dev.13
-source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.13
+version: 8.0.0-dev.19
+source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.19
 license: Apache-2.0
 keywords:
   - CDM
@@ -21,8 +21,8 @@ see_also:
   - https://cdm.finos.org/
   - https://github.com/finos/common-domain-model
 annotations:
-  upstream_tag: 8.0.0-dev.13
-  upstream_commit: dafe7bab2c015f40a486685508fc5c2e6a629def
+  upstream_tag: 8.0.0-dev.19
+  upstream_commit: c1864bdd1c8a55d781c5b33381590e9488f4aa7e
   upstream_license: Community-Spec-1.0
 comments:
   - Written by scripts/rosetta_to_linkml.py from FINOS's Rosetta files at the tag in source; edit the

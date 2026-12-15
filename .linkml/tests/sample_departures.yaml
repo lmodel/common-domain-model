@@ -13,7 +13,7 @@
 # the document does not hold, which stays an empty object.
 findings:
   subtype_cases: 264
-  unresolved_references: 2688
+  unresolved_references: 2577
 reasons:
   dividend-date-names-trade-date: >-
     DividendPeriod's startDate.dividendDate is an AdjustableOrRelativeDate with

@@ -3,8 +3,8 @@ id: https://w3id.org/lmodel/common-domain-model/cdm_base_staticdata_asset_rates
 name: cdm_base_staticdata_asset_rates
 title: CDM cdm.base.staticdata.asset.rates
 description: The CDM's cdm.base.staticdata.asset.rates namespace.
-version: 8.0.0-dev.13
-source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.13
+version: 8.0.0-dev.19
+source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.19
 license: Apache-2.0
 prefixes:
   common_domain_model: https://w3id.org/lmodel/common-domain-model/
@@ -155,6 +155,16 @@ enums:
           transaction.
         aliases:
           - AUD_Semi_Annual_Swap_Rate_ICAP_Reference_Banks
+      AUD-SOFIA:
+        description: Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended
+          through the date on which parties enter into the relevant transaction.
+        aliases:
+          - AUD_SOFIA
+      AUD-SOFIA-OIS Compound:
+        description: Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended
+          through the date on which parties enter into the relevant transaction.
+        aliases:
+          - AUD_SOFIA_OIS_Compound
       AUD-Swap Rate-Reuters:
         description: Per 2006 ISDA Definitions or Annex to the 2000 ISDA Definitions, Section 7.1 Rate
           Options, as amended and supplemented through the date on which parties enter into the relevant
@@ -2280,6 +2290,16 @@ enums:
           through the date on which parties enter into the relevant transaction.
         aliases:
           - MYR_MYOR
+      MYR-MYOR-i:
+        description: Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended
+          through the date on which parties enter into the relevant transaction.
+        aliases:
+          - MYR_MYOR_i
+      MYR-MYOR-i-OIS Compound:
+        description: Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended
+          through the date on which parties enter into the relevant transaction.
+        aliases:
+          - MYR_MYOR_i_OIS_Compound
       MYR-MYOR-OIS Compound:
         description: Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended
           through the date on which parties enter into the relevant transaction.
@@ -3856,6 +3876,10 @@ enums:
         description: 'Australia: AUD - Non-revised Consumer Price Index (CPI)'
         aliases:
           - AUD_CPI
+      AUD-CPI-Monthly:
+        description: 'Australia: AUD - Non-revised Monthly Consumer Price Index (Monthly CPI)'
+        aliases:
+          - AUD_CPI_Monthly
       AUS-CPI:
         description: 'Austria: AUS - Non-revised Consumer Price Index (CPI)'
         aliases:

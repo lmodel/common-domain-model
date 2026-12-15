@@ -4,8 +4,8 @@ name: common_domain_model_keys
 title: CDM keys shared with LOKF
 description: The attribute names the CDM shares with LOKF's schema, as slots, so that the schema's lokf
   adapt copy can rename them. Each class that uses one gives its description and range in slot_usage.
-version: 8.0.0-dev.13
-source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.13
+version: 8.0.0-dev.19
+source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.19
 license: Apache-2.0
 prefixes:
   common_domain_model: https://w3id.org/lmodel/common-domain-model/

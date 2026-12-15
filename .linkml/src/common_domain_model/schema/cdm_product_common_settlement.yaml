@@ -4,8 +4,8 @@ name: cdm_product_common_settlement
 title: CDM cdm.product.common.settlement
 description: 'Common product settlement concepts: cash vs physical, non-deliverable, money and cashflow,
   delivery vs payment.'
-version: 8.0.0-dev.13
-source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.13
+version: 8.0.0-dev.19
+source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.19
 license: Apache-2.0
 prefixes:
   common_domain_model: https://w3id.org/lmodel/common-domain-model/

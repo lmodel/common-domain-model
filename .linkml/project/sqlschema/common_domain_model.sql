@@ -4104,7 +4104,7 @@
 --     * Slot: id
 --     * Slot: deliveryMethod Description: Specifies a delivery method for the security transaction.
 --     * Slot: settlementDate_id Description: Specifies the settlement date of securities. In a repo transaction the purchase date would always be the effective date as specified under Economic Terms, the repurchase date would always be the termination date as specified under Economic Terms.
--- # Class: AssetPayout Description: Security finance payout specification in case the product payout involves some form of security collateral, as in a securities financing transaction. Plus additional description for ICMA.
+-- # Class: AssetPayout Description: A payout specification that references an asset and can represent the contractual rights, obligations, and economic exposure associated with that asset within a transaction.
 --     * Slot: id
 --     * Slot: tradeType Description: The trade type, eg repurchase transaction or buy/sell-back.
 --     * Slot: underlier_id Description: Specifies the Purchased Asset, usually a Security.
@@ -4468,7 +4468,7 @@
 --     * Slot: id
 -- # Class: TransferableProduct Description: A TransferableProduct is a type of financial product which can be held or transferred, represented as an Asset with the addition of specific EconomicTerms.
 --     * Slot: id
---     * Slot: productPartyRole Description: Overrides the parties on the trade to identify the party with the obligation to pay dividends or coupons, e.g issuer.
+--     * Slot: productPartyRole Description: Overrides the parties on the trade to identify the party with the obligation to pay dividends or coupons if applicable, e.g issuer. Not applicable for cash products which have no separate product role.
 --     * Slot: asset_id Description: An Asset is defined as something that can be owned and transferred in the financial markets.
 --     * Slot: economicTerms_id Description: The price forming features, including payouts and provisions.
 -- # Class: Underlier Description: The underlying financial product that will be physically or cash settled, which can be of any type, eg an asset such as cash or a security, a product, or the cash settlement of an index rate. Conditions are usually applied when used in a data type, such as a payout, to ensure this aligns with the use case.
@@ -8797,7 +8797,7 @@ CREATE INDEX "ix_TradeLot_id" ON "TradeLot" (id);
 
 CREATE TABLE "TransferableProduct" (
 	id INTEGER NOT NULL,
-	"productPartyRole" VARCHAR(6) NOT NULL,
+	"productPartyRole" VARCHAR(6),
 	asset_id INTEGER NOT NULL,
 	"economicTerms_id" INTEGER NOT NULL,
 	PRIMARY KEY (id),
@@ -10362,8 +10362,8 @@ CREATE TABLE "BusinessCenters_businessCenter" (
 	PRIMARY KEY ("BusinessCenters_id", "businessCenter"),
 	FOREIGN KEY("BusinessCenters_id") REFERENCES "BusinessCenters" (id)
 );
-CREATE INDEX "ix_BusinessCenters_businessCenter_businessCenter" ON "BusinessCenters_businessCenter" ("businessCenter");
 CREATE INDEX "ix_BusinessCenters_businessCenter_BusinessCenters_id" ON "BusinessCenters_businessCenter" ("BusinessCenters_id");
+CREATE INDEX "ix_BusinessCenters_businessCenter_businessCenter" ON "BusinessCenters_businessCenter" ("businessCenter");
 
 CREATE TABLE "BusinessCenters_commodityBusinessCalendar" (
 	"BusinessCenters_id" INTEGER,
@@ -10419,8 +10419,8 @@ CREATE TABLE "ScheduleWithInitialValue_datedValue" (
 	FOREIGN KEY("ScheduleWithInitialValue_id") REFERENCES "ScheduleWithInitialValue" (id),
 	FOREIGN KEY("datedValue_id") REFERENCES "DatedValue" (id)
 );
-CREATE INDEX "ix_ScheduleWithInitialValue_datedValue_datedValue_id" ON "ScheduleWithInitialValue_datedValue" ("datedValue_id");
 CREATE INDEX "ix_ScheduleWithInitialValue_datedValue_ScheduleWithInitialValue_id" ON "ScheduleWithInitialValue_datedValue" ("ScheduleWithInitialValue_id");
+CREATE INDEX "ix_ScheduleWithInitialValue_datedValue_datedValue_id" ON "ScheduleWithInitialValue_datedValue" ("datedValue_id");
 
 CREATE TABLE "CollateralTaxonomyValue_eu_EMIR_EligibleCollateral" (
 	"CollateralTaxonomyValue_id" INTEGER,
@@ -10465,8 +10465,8 @@ CREATE TABLE "TaxonomyValue_classification" (
 	FOREIGN KEY("TaxonomyValue_id") REFERENCES "TaxonomyValue" (id),
 	FOREIGN KEY(classification_id) REFERENCES "TaxonomyClassification" (id)
 );
-CREATE INDEX "ix_TaxonomyValue_classification_classification_id" ON "TaxonomyValue_classification" (classification_id);
 CREATE INDEX "ix_TaxonomyValue_classification_TaxonomyValue_id" ON "TaxonomyValue_classification" ("TaxonomyValue_id");
+CREATE INDEX "ix_TaxonomyValue_classification_classification_id" ON "TaxonomyValue_classification" (classification_id);
 
 CREATE TABLE "Address_street" (
 	"Address_id" INTEGER,
@@ -10503,8 +10503,8 @@ CREATE TABLE "ContactInformation_telephone" (
 	FOREIGN KEY("ContactInformation_id") REFERENCES "ContactInformation" (id),
 	FOREIGN KEY(telephone_id) REFERENCES "TelephoneNumber" (id)
 );
-CREATE INDEX "ix_ContactInformation_telephone_ContactInformation_id" ON "ContactInformation_telephone" ("ContactInformation_id");
 CREATE INDEX "ix_ContactInformation_telephone_telephone_id" ON "ContactInformation_telephone" (telephone_id);
+CREATE INDEX "ix_ContactInformation_telephone_ContactInformation_id" ON "ContactInformation_telephone" ("ContactInformation_id");
 
 CREATE TABLE "ContactInformation_address" (
 	"ContactInformation_id" INTEGER,
@@ -10513,8 +10513,8 @@ CREATE TABLE "ContactInformation_address" (
 	FOREIGN KEY("ContactInformation_id") REFERENCES "ContactInformation" (id),
 	FOREIGN KEY(address_id) REFERENCES "Address" (id)
 );
-CREATE INDEX "ix_ContactInformation_address_ContactInformation_id" ON "ContactInformation_address" ("ContactInformation_id");
 CREATE INDEX "ix_ContactInformation_address_address_id" ON "ContactInformation_address" (address_id);
+CREATE INDEX "ix_ContactInformation_address_ContactInformation_id" ON "ContactInformation_address" ("ContactInformation_id");
 
 CREATE TABLE "ContactInformation_webPage" (
 	"ContactInformation_id" INTEGER,
@@ -10532,8 +10532,8 @@ CREATE TABLE "LegalEntity_entityIdentifier" (
 	FOREIGN KEY("LegalEntity_id") REFERENCES "LegalEntity" (id),
 	FOREIGN KEY("entityIdentifier_id") REFERENCES "EntityIdentifier" (id)
 );
-CREATE INDEX "ix_LegalEntity_entityIdentifier_LegalEntity_id" ON "LegalEntity_entityIdentifier" ("LegalEntity_id");
 CREATE INDEX "ix_LegalEntity_entityIdentifier_entityIdentifier_id" ON "LegalEntity_entityIdentifier" ("entityIdentifier_id");
+CREATE INDEX "ix_LegalEntity_entityIdentifier_LegalEntity_id" ON "LegalEntity_entityIdentifier" ("LegalEntity_id");
 
 CREATE TABLE "Party_partyId" (
 	"Party_id" INTEGER,
@@ -10542,8 +10542,8 @@ CREATE TABLE "Party_partyId" (
 	FOREIGN KEY("Party_id") REFERENCES "Party" (id),
 	FOREIGN KEY("partyId_id") REFERENCES "PartyIdentifier" (id)
 );
-CREATE INDEX "ix_Party_partyId_Party_id" ON "Party_partyId" ("Party_id");
 CREATE INDEX "ix_Party_partyId_partyId_id" ON "Party_partyId" ("partyId_id");
+CREATE INDEX "ix_Party_partyId_Party_id" ON "Party_partyId" ("Party_id");
 
 CREATE TABLE "ReferenceBanks_referenceBank" (
 	"ReferenceBanks_id" INTEGER,
@@ -10561,8 +10561,8 @@ CREATE TABLE "AgreementEvent_intent" (
 	PRIMARY KEY ("AgreementEvent_id", intent),
 	FOREIGN KEY("AgreementEvent_id") REFERENCES "AgreementEvent" (id)
 );
-CREATE INDEX "ix_AgreementEvent_intent_intent" ON "AgreementEvent_intent" (intent);
 CREATE INDEX "ix_AgreementEvent_intent_AgreementEvent_id" ON "AgreementEvent_intent" ("AgreementEvent_id");
+CREATE INDEX "ix_AgreementEvent_intent_intent" ON "AgreementEvent_intent" (intent);
 
 CREATE TABLE "AgreementEventInstruction_intent" (
 	"AgreementEventInstruction_id" INTEGER,
@@ -10570,8 +10570,8 @@ CREATE TABLE "AgreementEventInstruction_intent" (
 	PRIMARY KEY ("AgreementEventInstruction_id", intent),
 	FOREIGN KEY("AgreementEventInstruction_id") REFERENCES "AgreementEventInstruction" (id)
 );
-CREATE INDEX "ix_AgreementEventInstruction_intent_AgreementEventInstruction_id" ON "AgreementEventInstruction_intent" ("AgreementEventInstruction_id");
 CREATE INDEX "ix_AgreementEventInstruction_intent_intent" ON "AgreementEventInstruction_intent" (intent);
+CREATE INDEX "ix_AgreementEventInstruction_intent_AgreementEventInstruction_id" ON "AgreementEventInstruction_intent" ("AgreementEventInstruction_id");
 
 CREATE TABLE "CalculateResetInstruction_payout" (
 	"CalculateResetInstruction_id" INTEGER,
@@ -10580,8 +10580,8 @@ CREATE TABLE "CalculateResetInstruction_payout" (
 	FOREIGN KEY("CalculateResetInstruction_id") REFERENCES "CalculateResetInstruction" (id),
 	FOREIGN KEY(payout_id) REFERENCES "Payout" (id)
 );
-CREATE INDEX "ix_CalculateResetInstruction_payout_CalculateResetInstruction_id" ON "CalculateResetInstruction_payout" ("CalculateResetInstruction_id");
 CREATE INDEX "ix_CalculateResetInstruction_payout_payout_id" ON "CalculateResetInstruction_payout" (payout_id);
+CREATE INDEX "ix_CalculateResetInstruction_payout_CalculateResetInstruction_id" ON "CalculateResetInstruction_payout" ("CalculateResetInstruction_id");
 
 CREATE TABLE "SplitInstruction_breakdown" (
 	"SplitInstruction_id" INTEGER,
@@ -10590,8 +10590,8 @@ CREATE TABLE "SplitInstruction_breakdown" (
 	FOREIGN KEY("SplitInstruction_id") REFERENCES "SplitInstruction" (id),
 	FOREIGN KEY(breakdown_id) REFERENCES "PrimitiveInstruction" (id)
 );
-CREATE INDEX "ix_SplitInstruction_breakdown_breakdown_id" ON "SplitInstruction_breakdown" (breakdown_id);
 CREATE INDEX "ix_SplitInstruction_breakdown_SplitInstruction_id" ON "SplitInstruction_breakdown" ("SplitInstruction_id");
+CREATE INDEX "ix_SplitInstruction_breakdown_breakdown_id" ON "SplitInstruction_breakdown" (breakdown_id);
 
 CREATE TABLE "CashCollateralValuationMethod_protectedParty" (
 	"CashCollateralValuationMethod_id" INTEGER,
@@ -10599,8 +10599,8 @@ CREATE TABLE "CashCollateralValuationMethod_protectedParty" (
 	PRIMARY KEY ("CashCollateralValuationMethod_id", "protectedParty"),
 	FOREIGN KEY("CashCollateralValuationMethod_id") REFERENCES "CashCollateralValuationMethod" (id)
 );
-CREATE INDEX "ix_CashCollateralValuationMethod_protectedParty_protectedParty" ON "CashCollateralValuationMethod_protectedParty" ("protectedParty");
 CREATE INDEX "ix_CashCollateralValuationMethod_protectedParty_CashCollateralValuationMethod_id" ON "CashCollateralValuationMethod_protectedParty" ("CashCollateralValuationMethod_id");
+CREATE INDEX "ix_CashCollateralValuationMethod_protectedParty_protectedParty" ON "CashCollateralValuationMethod_protectedParty" ("protectedParty");
 
 CREATE TABLE "CalculatedRateObservationDatesAndWeights_observationDates" (
 	"CalculatedRateObservationDatesAndWeights_id" INTEGER,
@@ -10626,8 +10626,8 @@ CREATE TABLE "CalculatedRateObservations_observationDates" (
 	PRIMARY KEY ("CalculatedRateObservations_id", "observationDates"),
 	FOREIGN KEY("CalculatedRateObservations_id") REFERENCES "CalculatedRateObservations" (id)
 );
-CREATE INDEX "ix_CalculatedRateObservations_observationDates_CalculatedRateObservations_id" ON "CalculatedRateObservations_observationDates" ("CalculatedRateObservations_id");
 CREATE INDEX "ix_CalculatedRateObservations_observationDates_observationDates" ON "CalculatedRateObservations_observationDates" ("observationDates");
+CREATE INDEX "ix_CalculatedRateObservations_observationDates_CalculatedRateObservations_id" ON "CalculatedRateObservations_observationDates" ("CalculatedRateObservations_id");
 
 CREATE TABLE "CalculatedRateObservations_weights" (
 	"CalculatedRateObservations_id" INTEGER,
@@ -10635,8 +10635,8 @@ CREATE TABLE "CalculatedRateObservations_weights" (
 	PRIMARY KEY ("CalculatedRateObservations_id", weights),
 	FOREIGN KEY("CalculatedRateObservations_id") REFERENCES "CalculatedRateObservations" (id)
 );
-CREATE INDEX "ix_CalculatedRateObservations_weights_weights" ON "CalculatedRateObservations_weights" (weights);
 CREATE INDEX "ix_CalculatedRateObservations_weights_CalculatedRateObservations_id" ON "CalculatedRateObservations_weights" ("CalculatedRateObservations_id");
+CREATE INDEX "ix_CalculatedRateObservations_weights_weights" ON "CalculatedRateObservations_weights" (weights);
 
 CREATE TABLE "CalculatedRateObservations_observedRates" (
 	"CalculatedRateObservations_id" INTEGER,
@@ -10644,8 +10644,8 @@ CREATE TABLE "CalculatedRateObservations_observedRates" (
 	PRIMARY KEY ("CalculatedRateObservations_id", "observedRates"),
 	FOREIGN KEY("CalculatedRateObservations_id") REFERENCES "CalculatedRateObservations" (id)
 );
-CREATE INDEX "ix_CalculatedRateObservations_observedRates_observedRates" ON "CalculatedRateObservations_observedRates" ("observedRates");
 CREATE INDEX "ix_CalculatedRateObservations_observedRates_CalculatedRateObservations_id" ON "CalculatedRateObservations_observedRates" ("CalculatedRateObservations_id");
+CREATE INDEX "ix_CalculatedRateObservations_observedRates_observedRates" ON "CalculatedRateObservations_observedRates" ("observedRates");
 
 CREATE TABLE "CalculatedRateObservations_processedRates" (
 	"CalculatedRateObservations_id" INTEGER,
@@ -10682,8 +10682,8 @@ CREATE TABLE "AveragingObservationList_averagingObservation" (
 	FOREIGN KEY("AveragingObservationList_id") REFERENCES "AveragingObservationList" (id),
 	FOREIGN KEY("averagingObservation_id") REFERENCES "WeightedAveragingObservation" (id)
 );
-CREATE INDEX "ix_AveragingObservationList_averagingObservation_averagingObservation_id" ON "AveragingObservationList_averagingObservation" ("averagingObservation_id");
 CREATE INDEX "ix_AveragingObservationList_averagingObservation_AveragingObservationList_id" ON "AveragingObservationList_averagingObservation" ("AveragingObservationList_id");
+CREATE INDEX "ix_AveragingObservationList_averagingObservation_averagingObservation_id" ON "AveragingObservationList_averagingObservation" ("averagingObservation_id");
 
 CREATE TABLE "AdjustObservationDatesInstruction_adjustedObservationDates" (
 	"AdjustObservationDatesInstruction_id" INTEGER,
@@ -10691,8 +10691,8 @@ CREATE TABLE "AdjustObservationDatesInstruction_adjustedObservationDates" (
 	PRIMARY KEY ("AdjustObservationDatesInstruction_id", "adjustedObservationDates"),
 	FOREIGN KEY("AdjustObservationDatesInstruction_id") REFERENCES "AdjustObservationDatesInstruction" (id)
 );
-CREATE INDEX "ix_AdjustObservationDatesInstruction_adjustedObservationDates_adjustedObservationDates" ON "AdjustObservationDatesInstruction_adjustedObservationDates" ("adjustedObservationDates");
 CREATE INDEX "ix_AdjustObservationDatesInstruction_adjustedObservationDates_AdjustObservationDatesInstruction_id" ON "AdjustObservationDatesInstruction_adjustedObservationDates" ("AdjustObservationDatesInstruction_id");
+CREATE INDEX "ix_AdjustObservationDatesInstruction_adjustedObservationDates_adjustedObservationDates" ON "AdjustObservationDatesInstruction_adjustedObservationDates" ("adjustedObservationDates");
 
 CREATE TABLE "AgreementName_contractualDefinitionsType" (
 	"AgreementName_id" INTEGER,
@@ -10720,8 +10720,8 @@ CREATE TABLE "AgreementName_contractualMatrix" (
 	FOREIGN KEY("AgreementName_id") REFERENCES "AgreementName" (id),
 	FOREIGN KEY("contractualMatrix_id") REFERENCES "ContractualMatrix" (id)
 );
-CREATE INDEX "ix_AgreementName_contractualMatrix_AgreementName_id" ON "AgreementName_contractualMatrix" ("AgreementName_id");
 CREATE INDEX "ix_AgreementName_contractualMatrix_contractualMatrix_id" ON "AgreementName_contractualMatrix" ("contractualMatrix_id");
+CREATE INDEX "ix_AgreementName_contractualMatrix_AgreementName_id" ON "AgreementName_contractualMatrix" ("AgreementName_id");
 
 CREATE TABLE "NoticeContactInformation_email" (
 	"NoticeContactInformation_id" INTEGER,
@@ -10739,8 +10739,8 @@ CREATE TABLE "NoticeContactInformation_telephone" (
 	FOREIGN KEY("NoticeContactInformation_id") REFERENCES "NoticeContactInformation" (id),
 	FOREIGN KEY(telephone_id) REFERENCES "TelephoneNumber" (id)
 );
-CREATE INDEX "ix_NoticeContactInformation_telephone_NoticeContactInformation_id" ON "NoticeContactInformation_telephone" ("NoticeContactInformation_id");
 CREATE INDEX "ix_NoticeContactInformation_telephone_telephone_id" ON "NoticeContactInformation_telephone" (telephone_id);
+CREATE INDEX "ix_NoticeContactInformation_telephone_NoticeContactInformation_id" ON "NoticeContactInformation_telephone" ("NoticeContactInformation_id");
 
 CREATE TABLE "NoticeContactInformation_address" (
 	"NoticeContactInformation_id" INTEGER,
@@ -10758,8 +10758,8 @@ CREATE TABLE "NoticeContactInformation_webPage" (
 	PRIMARY KEY ("NoticeContactInformation_id", "webPage"),
 	FOREIGN KEY("NoticeContactInformation_id") REFERENCES "NoticeContactInformation" (id)
 );
-CREATE INDEX "ix_NoticeContactInformation_webPage_webPage" ON "NoticeContactInformation_webPage" ("webPage");
 CREATE INDEX "ix_NoticeContactInformation_webPage_NoticeContactInformation_id" ON "NoticeContactInformation_webPage" ("NoticeContactInformation_id");
+CREATE INDEX "ix_NoticeContactInformation_webPage_webPage" ON "NoticeContactInformation_webPage" ("webPage");
 
 CREATE TABLE "TransferContactInformation_account" (
 	"TransferContactInformation_id" INTEGER,
@@ -10777,8 +10777,8 @@ CREATE TABLE "TransferContactInformation_email" (
 	PRIMARY KEY ("TransferContactInformation_id", email),
 	FOREIGN KEY("TransferContactInformation_id") REFERENCES "TransferContactInformation" (id)
 );
-CREATE INDEX "ix_TransferContactInformation_email_email" ON "TransferContactInformation_email" (email);
 CREATE INDEX "ix_TransferContactInformation_email_TransferContactInformation_id" ON "TransferContactInformation_email" ("TransferContactInformation_id");
+CREATE INDEX "ix_TransferContactInformation_email_email" ON "TransferContactInformation_email" (email);
 
 CREATE TABLE "TransferContactInformation_telephone" (
 	"TransferContactInformation_id" INTEGER,
@@ -10797,8 +10797,8 @@ CREATE TABLE "TransferContactInformation_address" (
 	FOREIGN KEY("TransferContactInformation_id") REFERENCES "TransferContactInformation" (id),
 	FOREIGN KEY(address_id) REFERENCES "Address" (id)
 );
-CREATE INDEX "ix_TransferContactInformation_address_address_id" ON "TransferContactInformation_address" (address_id);
 CREATE INDEX "ix_TransferContactInformation_address_TransferContactInformation_id" ON "TransferContactInformation_address" ("TransferContactInformation_id");
+CREATE INDEX "ix_TransferContactInformation_address_address_id" ON "TransferContactInformation_address" (address_id);
 
 CREATE TABLE "TransferContactInformation_webPage" (
 	"TransferContactInformation_id" INTEGER,
@@ -10806,8 +10806,8 @@ CREATE TABLE "TransferContactInformation_webPage" (
 	PRIMARY KEY ("TransferContactInformation_id", "webPage"),
 	FOREIGN KEY("TransferContactInformation_id") REFERENCES "TransferContactInformation" (id)
 );
-CREATE INDEX "ix_TransferContactInformation_webPage_webPage" ON "TransferContactInformation_webPage" ("webPage");
 CREATE INDEX "ix_TransferContactInformation_webPage_TransferContactInformation_id" ON "TransferContactInformation_webPage" ("TransferContactInformation_id");
+CREATE INDEX "ix_TransferContactInformation_webPage_webPage" ON "TransferContactInformation_webPage" ("webPage");
 
 CREATE TABLE "AggregationParameters_party" (
 	"AggregationParameters_id" INTEGER,
@@ -10816,8 +10816,8 @@ CREATE TABLE "AggregationParameters_party" (
 	FOREIGN KEY("AggregationParameters_id") REFERENCES "AggregationParameters" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_AggregationParameters_party_party_id" ON "AggregationParameters_party" (party_id);
 CREATE INDEX "ix_AggregationParameters_party_AggregationParameters_id" ON "AggregationParameters_party" ("AggregationParameters_id");
+CREATE INDEX "ix_AggregationParameters_party_party_id" ON "AggregationParameters_party" (party_id);
 
 CREATE TABLE "AggregationParameters_product" (
 	"AggregationParameters_id" INTEGER,
@@ -10826,8 +10826,8 @@ CREATE TABLE "AggregationParameters_product" (
 	FOREIGN KEY("AggregationParameters_id") REFERENCES "AggregationParameters" (id),
 	FOREIGN KEY(product_id) REFERENCES "NonTransferableProduct" (id)
 );
-CREATE INDEX "ix_AggregationParameters_product_product_id" ON "AggregationParameters_product" (product_id);
 CREATE INDEX "ix_AggregationParameters_product_AggregationParameters_id" ON "AggregationParameters_product" ("AggregationParameters_id");
+CREATE INDEX "ix_AggregationParameters_product_product_id" ON "AggregationParameters_product" (product_id);
 
 CREATE TABLE "AggregationParameters_productQualifier" (
 	"AggregationParameters_id" INTEGER,
@@ -10835,8 +10835,8 @@ CREATE TABLE "AggregationParameters_productQualifier" (
 	PRIMARY KEY ("AggregationParameters_id", "productQualifier"),
 	FOREIGN KEY("AggregationParameters_id") REFERENCES "AggregationParameters" (id)
 );
-CREATE INDEX "ix_AggregationParameters_productQualifier_productQualifier" ON "AggregationParameters_productQualifier" ("productQualifier");
 CREATE INDEX "ix_AggregationParameters_productQualifier_AggregationParameters_id" ON "AggregationParameters_productQualifier" ("AggregationParameters_id");
+CREATE INDEX "ix_AggregationParameters_productQualifier_productQualifier" ON "AggregationParameters_productQualifier" ("productQualifier");
 
 CREATE TABLE "MessageInformation_sentTo" (
 	"MessageInformation_id" INTEGER,
@@ -10863,8 +10863,8 @@ CREATE TABLE "ClauseLibraryVariableSet_variableSet" (
 	FOREIGN KEY("ClauseLibraryVariableSet_id") REFERENCES "ClauseLibraryVariableSet" (id),
 	FOREIGN KEY("variableSet_id") REFERENCES "ClauseLibraryVariableSet" (id)
 );
-CREATE INDEX "ix_ClauseLibraryVariableSet_variableSet_variableSet_id" ON "ClauseLibraryVariableSet_variableSet" ("variableSet_id");
 CREATE INDEX "ix_ClauseLibraryVariableSet_variableSet_ClauseLibraryVariableSet_id" ON "ClauseLibraryVariableSet_variableSet" ("ClauseLibraryVariableSet_id");
+CREATE INDEX "ix_ClauseLibraryVariableSet_variableSet_variableSet_id" ON "ClauseLibraryVariableSet_variableSet" ("variableSet_id");
 
 CREATE TABLE "AdditionalRepresentation_partyElection" (
 	"AdditionalRepresentation_id" INTEGER,
@@ -10873,8 +10873,8 @@ CREATE TABLE "AdditionalRepresentation_partyElection" (
 	FOREIGN KEY("AdditionalRepresentation_id") REFERENCES "AdditionalRepresentation" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "AdditionalRepresentationElection" (id)
 );
-CREATE INDEX "ix_AdditionalRepresentation_partyElection_AdditionalRepresentation_id" ON "AdditionalRepresentation_partyElection" ("AdditionalRepresentation_id");
 CREATE INDEX "ix_AdditionalRepresentation_partyElection_partyElection_id" ON "AdditionalRepresentation_partyElection" ("partyElection_id");
+CREATE INDEX "ix_AdditionalRepresentation_partyElection_AdditionalRepresentation_id" ON "AdditionalRepresentation_partyElection" ("AdditionalRepresentation_id");
 
 CREATE TABLE "BaseAndEligibleCurrency_eligibleCurrency" (
 	"BaseAndEligibleCurrency_id" INTEGER,
@@ -10882,8 +10882,8 @@ CREATE TABLE "BaseAndEligibleCurrency_eligibleCurrency" (
 	PRIMARY KEY ("BaseAndEligibleCurrency_id", "eligibleCurrency"),
 	FOREIGN KEY("BaseAndEligibleCurrency_id") REFERENCES "BaseAndEligibleCurrency" (id)
 );
-CREATE INDEX "ix_BaseAndEligibleCurrency_eligibleCurrency_eligibleCurrency" ON "BaseAndEligibleCurrency_eligibleCurrency" ("eligibleCurrency");
 CREATE INDEX "ix_BaseAndEligibleCurrency_eligibleCurrency_BaseAndEligibleCurrency_id" ON "BaseAndEligibleCurrency_eligibleCurrency" ("BaseAndEligibleCurrency_id");
+CREATE INDEX "ix_BaseAndEligibleCurrency_eligibleCurrency_eligibleCurrency" ON "BaseAndEligibleCurrency_eligibleCurrency" ("eligibleCurrency");
 
 CREATE TABLE "CollateralManagementAgreement_partyElection" (
 	"CollateralManagementAgreement_id" INTEGER,
@@ -10902,8 +10902,8 @@ CREATE TABLE "ControlAgreement_partyElection" (
 	FOREIGN KEY("ControlAgreement_id") REFERENCES "ControlAgreement" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "ControlAgreementElections" (id)
 );
-CREATE INDEX "ix_ControlAgreement_partyElection_partyElection_id" ON "ControlAgreement_partyElection" ("partyElection_id");
 CREATE INDEX "ix_ControlAgreement_partyElection_ControlAgreement_id" ON "ControlAgreement_partyElection" ("ControlAgreement_id");
+CREATE INDEX "ix_ControlAgreement_partyElection_partyElection_id" ON "ControlAgreement_partyElection" ("partyElection_id");
 
 CREATE TABLE "ControlAgreementNecEvent_controlAgreementNecEventElection" (
 	"ControlAgreementNecEvent_id" INTEGER,
@@ -10912,8 +10912,8 @@ CREATE TABLE "ControlAgreementNecEvent_controlAgreementNecEventElection" (
 	FOREIGN KEY("ControlAgreementNecEvent_id") REFERENCES "ControlAgreementNecEvent" (id),
 	FOREIGN KEY("controlAgreementNecEventElection_id") REFERENCES "ControlAgreementNecEventElection" (id)
 );
-CREATE INDEX "ix_ControlAgreementNecEvent_controlAgreementNecEventElection_controlAgreementNecEventElection_id" ON "ControlAgreementNecEvent_controlAgreementNecEventElection" ("controlAgreementNecEventElection_id");
 CREATE INDEX "ix_ControlAgreementNecEvent_controlAgreementNecEventElection_ControlAgreementNecEvent_id" ON "ControlAgreementNecEvent_controlAgreementNecEventElection" ("ControlAgreementNecEvent_id");
+CREATE INDEX "ix_ControlAgreementNecEvent_controlAgreementNecEventElection_controlAgreementNecEventElection_id" ON "ControlAgreementNecEvent_controlAgreementNecEventElection" ("controlAgreementNecEventElection_id");
 
 CREATE TABLE "CsaAdditionalTerminationEvent_applicableParty" (
 	"CsaAdditionalTerminationEvent_id" INTEGER,
@@ -10921,8 +10921,8 @@ CREATE TABLE "CsaAdditionalTerminationEvent_applicableParty" (
 	PRIMARY KEY ("CsaAdditionalTerminationEvent_id", "applicableParty"),
 	FOREIGN KEY("CsaAdditionalTerminationEvent_id") REFERENCES "CsaAdditionalTerminationEvent" (id)
 );
-CREATE INDEX "ix_CsaAdditionalTerminationEvent_applicableParty_CsaAdditionalTerminationEvent_id" ON "CsaAdditionalTerminationEvent_applicableParty" ("CsaAdditionalTerminationEvent_id");
 CREATE INDEX "ix_CsaAdditionalTerminationEvent_applicableParty_applicableParty" ON "CsaAdditionalTerminationEvent_applicableParty" ("applicableParty");
+CREATE INDEX "ix_CsaAdditionalTerminationEvent_applicableParty_CsaAdditionalTerminationEvent_id" ON "CsaAdditionalTerminationEvent_applicableParty" ("CsaAdditionalTerminationEvent_id");
 
 CREATE TABLE "CustodianRisk_partyElection" (
 	"CustodianRisk_id" INTEGER,
@@ -10931,8 +10931,8 @@ CREATE TABLE "CustodianRisk_partyElection" (
 	FOREIGN KEY("CustodianRisk_id") REFERENCES "CustodianRisk" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "CustodianRiskElection" (id)
 );
-CREATE INDEX "ix_CustodianRisk_partyElection_CustodianRisk_id" ON "CustodianRisk_partyElection" ("CustodianRisk_id");
 CREATE INDEX "ix_CustodianRisk_partyElection_partyElection_id" ON "CustodianRisk_partyElection" ("partyElection_id");
+CREATE INDEX "ix_CustodianRisk_partyElection_CustodianRisk_id" ON "CustodianRisk_partyElection" ("CustodianRisk_id");
 
 CREATE TABLE "EligibleCreditSupport_partyElection" (
 	"EligibleCreditSupport_id" INTEGER,
@@ -10941,8 +10941,8 @@ CREATE TABLE "EligibleCreditSupport_partyElection" (
 	FOREIGN KEY("EligibleCreditSupport_id") REFERENCES "EligibleCreditSupport" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "EligibleCollateralElection" (id)
 );
-CREATE INDEX "ix_EligibleCreditSupport_partyElection_EligibleCreditSupport_id" ON "EligibleCreditSupport_partyElection" ("EligibleCreditSupport_id");
 CREATE INDEX "ix_EligibleCreditSupport_partyElection_partyElection_id" ON "EligibleCreditSupport_partyElection" ("partyElection_id");
+CREATE INDEX "ix_EligibleCreditSupport_partyElection_EligibleCreditSupport_id" ON "EligibleCreditSupport_partyElection" ("EligibleCreditSupport_id");
 
 CREATE TABLE "ExcludedProducts_product" (
 	"ExcludedProducts_id" INTEGER,
@@ -10950,8 +10950,8 @@ CREATE TABLE "ExcludedProducts_product" (
 	PRIMARY KEY ("ExcludedProducts_id", product),
 	FOREIGN KEY("ExcludedProducts_id") REFERENCES "ExcludedProducts" (id)
 );
-CREATE INDEX "ix_ExcludedProducts_product_ExcludedProducts_id" ON "ExcludedProducts_product" ("ExcludedProducts_id");
 CREATE INDEX "ix_ExcludedProducts_product_product" ON "ExcludedProducts_product" (product);
+CREATE INDEX "ix_ExcludedProducts_product_ExcludedProducts_id" ON "ExcludedProducts_product" ("ExcludedProducts_id");
 
 CREATE TABLE "ExcludedProducts_branch" (
 	"ExcludedProducts_id" INTEGER,
@@ -10969,8 +10969,8 @@ CREATE TABLE "ExposureScope_partyElection" (
 	FOREIGN KEY("ExposureScope_id") REFERENCES "ExposureScope" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "LegacyExposureScopeElection" (id)
 );
-CREATE INDEX "ix_ExposureScope_partyElection_ExposureScope_id" ON "ExposureScope_partyElection" ("ExposureScope_id");
 CREATE INDEX "ix_ExposureScope_partyElection_partyElection_id" ON "ExposureScope_partyElection" ("partyElection_id");
+CREATE INDEX "ix_ExposureScope_partyElection_ExposureScope_id" ON "ExposureScope_partyElection" ("ExposureScope_id");
 
 CREATE TABLE "FrenchLawAddendum_partyElection" (
 	"FrenchLawAddendum_id" INTEGER,
@@ -10979,8 +10979,8 @@ CREATE TABLE "FrenchLawAddendum_partyElection" (
 	FOREIGN KEY("FrenchLawAddendum_id") REFERENCES "FrenchLawAddendum" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "FrenchLawAddendumElection" (id)
 );
-CREATE INDEX "ix_FrenchLawAddendum_partyElection_FrenchLawAddendum_id" ON "FrenchLawAddendum_partyElection" ("FrenchLawAddendum_id");
 CREATE INDEX "ix_FrenchLawAddendum_partyElection_partyElection_id" ON "FrenchLawAddendum_partyElection" ("partyElection_id");
+CREATE INDEX "ix_FrenchLawAddendum_partyElection_FrenchLawAddendum_id" ON "FrenchLawAddendum_partyElection" ("FrenchLawAddendum_id");
 
 CREATE TABLE "IneligibleCreditSupport_specifiedParty" (
 	"IneligibleCreditSupport_id" INTEGER,
@@ -10988,8 +10988,8 @@ CREATE TABLE "IneligibleCreditSupport_specifiedParty" (
 	PRIMARY KEY ("IneligibleCreditSupport_id", "specifiedParty"),
 	FOREIGN KEY("IneligibleCreditSupport_id") REFERENCES "IneligibleCreditSupport" (id)
 );
-CREATE INDEX "ix_IneligibleCreditSupport_specifiedParty_IneligibleCreditSupport_id" ON "IneligibleCreditSupport_specifiedParty" ("IneligibleCreditSupport_id");
 CREATE INDEX "ix_IneligibleCreditSupport_specifiedParty_specifiedParty" ON "IneligibleCreditSupport_specifiedParty" ("specifiedParty");
+CREATE INDEX "ix_IneligibleCreditSupport_specifiedParty_IneligibleCreditSupport_id" ON "IneligibleCreditSupport_specifiedParty" ("IneligibleCreditSupport_id");
 
 CREATE TABLE "LegacyExposureScopeElection_excludedProducts" (
 	"LegacyExposureScopeElection_id" INTEGER,
@@ -10998,8 +10998,8 @@ CREATE TABLE "LegacyExposureScopeElection_excludedProducts" (
 	FOREIGN KEY("LegacyExposureScopeElection_id") REFERENCES "LegacyExposureScopeElection" (id),
 	FOREIGN KEY("excludedProducts_id") REFERENCES "ExcludedProducts" (id)
 );
-CREATE INDEX "ix_LegacyExposureScopeElection_excludedProducts_excludedProducts_id" ON "LegacyExposureScopeElection_excludedProducts" ("excludedProducts_id");
 CREATE INDEX "ix_LegacyExposureScopeElection_excludedProducts_LegacyExposureScopeElection_id" ON "LegacyExposureScopeElection_excludedProducts" ("LegacyExposureScopeElection_id");
+CREATE INDEX "ix_LegacyExposureScopeElection_excludedProducts_excludedProducts_id" ON "LegacyExposureScopeElection_excludedProducts" ("excludedProducts_id");
 
 CREATE TABLE "MinimumTransferAmountRatingsBased_variableSet" (
 	"MinimumTransferAmountRatingsBased_id" INTEGER,
@@ -11026,8 +11026,8 @@ CREATE TABLE "PostingObligations_securityProvider" (
 	PRIMARY KEY ("PostingObligations_id", "securityProvider"),
 	FOREIGN KEY("PostingObligations_id") REFERENCES "PostingObligations" (id)
 );
-CREATE INDEX "ix_PostingObligations_securityProvider_securityProvider" ON "PostingObligations_securityProvider" ("securityProvider");
 CREATE INDEX "ix_PostingObligations_securityProvider_PostingObligations_id" ON "PostingObligations_securityProvider" ("PostingObligations_id");
+CREATE INDEX "ix_PostingObligations_securityProvider_securityProvider" ON "PostingObligations_securityProvider" ("securityProvider");
 
 CREATE TABLE "PostingObligations_partyElection" (
 	"PostingObligations_id" INTEGER,
@@ -11036,8 +11036,8 @@ CREATE TABLE "PostingObligations_partyElection" (
 	FOREIGN KEY("PostingObligations_id") REFERENCES "PostingObligations" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "PostingObligationsElection" (id)
 );
-CREATE INDEX "ix_PostingObligations_partyElection_PostingObligations_id" ON "PostingObligations_partyElection" ("PostingObligations_id");
 CREATE INDEX "ix_PostingObligations_partyElection_partyElection_id" ON "PostingObligations_partyElection" ("partyElection_id");
+CREATE INDEX "ix_PostingObligations_partyElection_PostingObligations_id" ON "PostingObligations_partyElection" ("PostingObligations_id");
 
 CREATE TABLE "RecalculationOfValue_partyElection" (
 	"RecalculationOfValue_id" INTEGER,
@@ -11056,8 +11056,8 @@ CREATE TABLE "Regime_applicableRegime" (
 	FOREIGN KEY("Regime_id") REFERENCES "Regime" (id),
 	FOREIGN KEY("applicableRegime_id") REFERENCES "ApplicableRegime" (id)
 );
-CREATE INDEX "ix_Regime_applicableRegime_applicableRegime_id" ON "Regime_applicableRegime" ("applicableRegime_id");
 CREATE INDEX "ix_Regime_applicableRegime_Regime_id" ON "Regime_applicableRegime" ("Regime_id");
+CREATE INDEX "ix_Regime_applicableRegime_applicableRegime_id" ON "Regime_applicableRegime" ("applicableRegime_id");
 
 CREATE TABLE "SecuredPartyRightsEvent_securedPartyRightsEventElection" (
 	"SecuredPartyRightsEvent_id" INTEGER,
@@ -11066,8 +11066,8 @@ CREATE TABLE "SecuredPartyRightsEvent_securedPartyRightsEventElection" (
 	FOREIGN KEY("SecuredPartyRightsEvent_id") REFERENCES "SecuredPartyRightsEvent" (id),
 	FOREIGN KEY("securedPartyRightsEventElection_id") REFERENCES "SecuredPartyRightsEventElection" (id)
 );
-CREATE INDEX "ix_SecuredPartyRightsEvent_securedPartyRightsEventElection_securedPartyRightsEventElection_id" ON "SecuredPartyRightsEvent_securedPartyRightsEventElection" ("securedPartyRightsEventElection_id");
 CREATE INDEX "ix_SecuredPartyRightsEvent_securedPartyRightsEventElection_SecuredPartyRightsEvent_id" ON "SecuredPartyRightsEvent_securedPartyRightsEventElection" ("SecuredPartyRightsEvent_id");
+CREATE INDEX "ix_SecuredPartyRightsEvent_securedPartyRightsEventElection_securedPartyRightsEventElection_id" ON "SecuredPartyRightsEvent_securedPartyRightsEventElection" ("securedPartyRightsEventElection_id");
 
 CREATE TABLE "SecurityInterestForObligations_party" (
 	"SecurityInterestForObligations_id" INTEGER,
@@ -11075,8 +11075,8 @@ CREATE TABLE "SecurityInterestForObligations_party" (
 	PRIMARY KEY ("SecurityInterestForObligations_id", party),
 	FOREIGN KEY("SecurityInterestForObligations_id") REFERENCES "SecurityInterestForObligations" (id)
 );
-CREATE INDEX "ix_SecurityInterestForObligations_party_SecurityInterestForObligations_id" ON "SecurityInterestForObligations_party" ("SecurityInterestForObligations_id");
 CREATE INDEX "ix_SecurityInterestForObligations_party_party" ON "SecurityInterestForObligations_party" (party);
+CREATE INDEX "ix_SecurityInterestForObligations_party_SecurityInterestForObligations_id" ON "SecurityInterestForObligations_party" ("SecurityInterestForObligations_id");
 
 CREATE TABLE "SecurityProviderRightsEvent_partyElection" (
 	"SecurityProviderRightsEvent_id" INTEGER,
@@ -11095,8 +11095,8 @@ CREATE TABLE "SimmCalculationCurrency_partyElection" (
 	FOREIGN KEY("SimmCalculationCurrency_id") REFERENCES "SimmCalculationCurrency" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "CalculationCurrencyElection" (id)
 );
-CREATE INDEX "ix_SimmCalculationCurrency_partyElection_SimmCalculationCurrency_id" ON "SimmCalculationCurrency_partyElection" ("SimmCalculationCurrency_id");
 CREATE INDEX "ix_SimmCalculationCurrency_partyElection_partyElection_id" ON "SimmCalculationCurrency_partyElection" ("partyElection_id");
+CREATE INDEX "ix_SimmCalculationCurrency_partyElection_SimmCalculationCurrency_id" ON "SimmCalculationCurrency_partyElection" ("SimmCalculationCurrency_id");
 
 CREATE TABLE "SpecifiedConditionOrAccessCondition_partyElection" (
 	"SpecifiedConditionOrAccessCondition_id" INTEGER,
@@ -11114,8 +11114,8 @@ CREATE TABLE "SpecifiedOrAccessConditionPartyElection_specifiedOrAccessCondition
 	PRIMARY KEY ("SpecifiedOrAccessConditionPartyElection_id", "specifiedOrAccessCondition"),
 	FOREIGN KEY("SpecifiedOrAccessConditionPartyElection_id") REFERENCES "SpecifiedOrAccessConditionPartyElection" (id)
 );
-CREATE INDEX "ix_SpecifiedOrAccessConditionPartyElection_specifiedOrAccessCondition_specifiedOrAccessCondition" ON "SpecifiedOrAccessConditionPartyElection_specifiedOrAccessCondition" ("specifiedOrAccessCondition");
 CREATE INDEX "ix_SpecifiedOrAccessConditionPartyElection_specifiedOrAccessCondition_SpecifiedOrAccessConditionPartyElection_id" ON "SpecifiedOrAccessConditionPartyElection_specifiedOrAccessCondition" ("SpecifiedOrAccessConditionPartyElection_id");
+CREATE INDEX "ix_SpecifiedOrAccessConditionPartyElection_specifiedOrAccessCondition_specifiedOrAccessCondition" ON "SpecifiedOrAccessConditionPartyElection_specifiedOrAccessCondition" ("specifiedOrAccessCondition");
 
 CREATE TABLE "SpecifiedOrAccessConditionPartyElection_additionalTerminationEvent" (
 	"SpecifiedOrAccessConditionPartyElection_id" INTEGER,
@@ -11151,8 +11151,8 @@ CREATE TABLE "SubstitutedRegimeElection_regime" (
 	PRIMARY KEY ("SubstitutedRegimeElection_id", regime),
 	FOREIGN KEY("SubstitutedRegimeElection_id") REFERENCES "SubstitutedRegimeElection" (id)
 );
-CREATE INDEX "ix_SubstitutedRegimeElection_regime_SubstitutedRegimeElection_id" ON "SubstitutedRegimeElection_regime" ("SubstitutedRegimeElection_id");
 CREATE INDEX "ix_SubstitutedRegimeElection_regime_regime" ON "SubstitutedRegimeElection_regime" (regime);
+CREATE INDEX "ix_SubstitutedRegimeElection_regime_SubstitutedRegimeElection_id" ON "SubstitutedRegimeElection_regime" ("SubstitutedRegimeElection_id");
 
 CREATE TABLE "SubstitutedRegimeElection_additionalRegime" (
 	"SubstitutedRegimeElection_id" INTEGER,
@@ -11170,8 +11170,8 @@ CREATE TABLE "Substitution_partyElection" (
 	FOREIGN KEY("Substitution_id") REFERENCES "Substitution" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "SubstitutionPartyElection" (id)
 );
-CREATE INDEX "ix_Substitution_partyElection_partyElection_id" ON "Substitution_partyElection" ("partyElection_id");
 CREATE INDEX "ix_Substitution_partyElection_Substitution_id" ON "Substitution_partyElection" ("Substitution_id");
+CREATE INDEX "ix_Substitution_partyElection_partyElection_id" ON "Substitution_partyElection" ("partyElection_id");
 
 CREATE TABLE "TerminationCurrencyElection_party" (
 	"TerminationCurrencyElection_id" INTEGER,
@@ -11179,8 +11179,8 @@ CREATE TABLE "TerminationCurrencyElection_party" (
 	PRIMARY KEY ("TerminationCurrencyElection_id", party),
 	FOREIGN KEY("TerminationCurrencyElection_id") REFERENCES "TerminationCurrencyElection" (id)
 );
-CREATE INDEX "ix_TerminationCurrencyElection_party_TerminationCurrencyElection_id" ON "TerminationCurrencyElection_party" ("TerminationCurrencyElection_id");
 CREATE INDEX "ix_TerminationCurrencyElection_party_party" ON "TerminationCurrencyElection_party" (party);
+CREATE INDEX "ix_TerminationCurrencyElection_party_TerminationCurrencyElection_id" ON "TerminationCurrencyElection_party" ("TerminationCurrencyElection_id");
 
 CREATE TABLE "ThresholdMinimumTransferAmountBase_event" (
 	"ThresholdMinimumTransferAmountBase_id" INTEGER,
@@ -11188,8 +11188,8 @@ CREATE TABLE "ThresholdMinimumTransferAmountBase_event" (
 	PRIMARY KEY ("ThresholdMinimumTransferAmountBase_id", event),
 	FOREIGN KEY("ThresholdMinimumTransferAmountBase_id") REFERENCES "ThresholdMinimumTransferAmountBase" (id)
 );
-CREATE INDEX "ix_ThresholdMinimumTransferAmountBase_event_ThresholdMinimumTransferAmountBase_id" ON "ThresholdMinimumTransferAmountBase_event" ("ThresholdMinimumTransferAmountBase_id");
 CREATE INDEX "ix_ThresholdMinimumTransferAmountBase_event_event" ON "ThresholdMinimumTransferAmountBase_event" (event);
+CREATE INDEX "ix_ThresholdMinimumTransferAmountBase_event_ThresholdMinimumTransferAmountBase_id" ON "ThresholdMinimumTransferAmountBase_event" ("ThresholdMinimumTransferAmountBase_id");
 
 CREATE TABLE "ThresholdRatingsBased_variableSet" (
 	"ThresholdRatingsBased_id" INTEGER,
@@ -11198,8 +11198,8 @@ CREATE TABLE "ThresholdRatingsBased_variableSet" (
 	FOREIGN KEY("ThresholdRatingsBased_id") REFERENCES "ThresholdRatingsBased" (id),
 	FOREIGN KEY("variableSet_id") REFERENCES "CSAThresholdVariableSet" (id)
 );
-CREATE INDEX "ix_ThresholdRatingsBased_variableSet_ThresholdRatingsBased_id" ON "ThresholdRatingsBased_variableSet" ("ThresholdRatingsBased_id");
 CREATE INDEX "ix_ThresholdRatingsBased_variableSet_variableSet_id" ON "ThresholdRatingsBased_variableSet" ("variableSet_id");
+CREATE INDEX "ix_ThresholdRatingsBased_variableSet_ThresholdRatingsBased_id" ON "ThresholdRatingsBased_variableSet" ("ThresholdRatingsBased_id");
 
 CREATE TABLE "ThresholdRatingsBased_event" (
 	"ThresholdRatingsBased_id" INTEGER,
@@ -11235,8 +11235,8 @@ CREATE TABLE "ValuationCalculationDateLocationElection_businessCenter" (
 	PRIMARY KEY ("ValuationCalculationDateLocationElection_id", "businessCenter"),
 	FOREIGN KEY("ValuationCalculationDateLocationElection_id") REFERENCES "ValuationCalculationDateLocationElection" (id)
 );
-CREATE INDEX "ix_ValuationCalculationDateLocationElection_businessCenter_ValuationCalculationDateLocationElection_id" ON "ValuationCalculationDateLocationElection_businessCenter" ("ValuationCalculationDateLocationElection_id");
 CREATE INDEX "ix_ValuationCalculationDateLocationElection_businessCenter_businessCenter" ON "ValuationCalculationDateLocationElection_businessCenter" ("businessCenter");
+CREATE INDEX "ix_ValuationCalculationDateLocationElection_businessCenter_ValuationCalculationDateLocationElection_id" ON "ValuationCalculationDateLocationElection_businessCenter" ("ValuationCalculationDateLocationElection_id");
 
 CREATE TABLE "ValuationCalculationDateLocationElection_customLocation" (
 	"ValuationCalculationDateLocationElection_id" INTEGER,
@@ -11253,8 +11253,8 @@ CREATE TABLE "ValuationTime_location" (
 	PRIMARY KEY ("ValuationTime_id", location),
 	FOREIGN KEY("ValuationTime_id") REFERENCES "ValuationTime" (id)
 );
-CREATE INDEX "ix_ValuationTime_location_ValuationTime_id" ON "ValuationTime_location" ("ValuationTime_id");
 CREATE INDEX "ix_ValuationTime_location_location" ON "ValuationTime_location" (location);
+CREATE INDEX "ix_ValuationTime_location_ValuationTime_id" ON "ValuationTime_location" ("ValuationTime_id");
 
 CREATE TABLE "CreditEventUponMerger_partyElection" (
 	"CreditEventUponMerger_id" INTEGER,
@@ -11263,8 +11263,8 @@ CREATE TABLE "CreditEventUponMerger_partyElection" (
 	FOREIGN KEY("CreditEventUponMerger_id") REFERENCES "CreditEventUponMerger" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "CreditEventUponMergerElection" (id)
 );
-CREATE INDEX "ix_CreditEventUponMerger_partyElection_CreditEventUponMerger_id" ON "CreditEventUponMerger_partyElection" ("CreditEventUponMerger_id");
 CREATE INDEX "ix_CreditEventUponMerger_partyElection_partyElection_id" ON "CreditEventUponMerger_partyElection" ("partyElection_id");
+CREATE INDEX "ix_CreditEventUponMerger_partyElection_CreditEventUponMerger_id" ON "CreditEventUponMerger_partyElection" ("CreditEventUponMerger_id");
 
 CREATE TABLE "IsdaAdditionalTerminationEvent_partyElection" (
 	"IsdaAdditionalTerminationEvent_id" INTEGER,
@@ -11273,8 +11273,8 @@ CREATE TABLE "IsdaAdditionalTerminationEvent_partyElection" (
 	FOREIGN KEY("IsdaAdditionalTerminationEvent_id") REFERENCES "IsdaAdditionalTerminationEvent" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "AdditionalTerminationEventElection" (id)
 );
-CREATE INDEX "ix_IsdaAdditionalTerminationEvent_partyElection_IsdaAdditionalTerminationEvent_id" ON "IsdaAdditionalTerminationEvent_partyElection" ("IsdaAdditionalTerminationEvent_id");
 CREATE INDEX "ix_IsdaAdditionalTerminationEvent_partyElection_partyElection_id" ON "IsdaAdditionalTerminationEvent_partyElection" ("partyElection_id");
+CREATE INDEX "ix_IsdaAdditionalTerminationEvent_partyElection_IsdaAdditionalTerminationEvent_id" ON "IsdaAdditionalTerminationEvent_partyElection" ("IsdaAdditionalTerminationEvent_id");
 
 CREATE TABLE "EventsOfDefault_partyElection" (
 	"EventsOfDefault_id" INTEGER,
@@ -11283,8 +11283,8 @@ CREATE TABLE "EventsOfDefault_partyElection" (
 	FOREIGN KEY("EventsOfDefault_id") REFERENCES "EventsOfDefault" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "EventsOfDefaultElection" (id)
 );
-CREATE INDEX "ix_EventsOfDefault_partyElection_EventsOfDefault_id" ON "EventsOfDefault_partyElection" ("EventsOfDefault_id");
 CREATE INDEX "ix_EventsOfDefault_partyElection_partyElection_id" ON "EventsOfDefault_partyElection" ("partyElection_id");
+CREATE INDEX "ix_EventsOfDefault_partyElection_EventsOfDefault_id" ON "EventsOfDefault_partyElection" ("EventsOfDefault_id");
 
 CREATE TABLE "AdditionalDisruptionEvents_additionalBespokeTerms" (
 	"AdditionalDisruptionEvents_id" INTEGER,
@@ -11312,8 +11312,8 @@ CREATE TABLE "UnderlierSubstitutionProvision_whoMaySubstitute" (
 	PRIMARY KEY ("UnderlierSubstitutionProvision_id", "whoMaySubstitute"),
 	FOREIGN KEY("UnderlierSubstitutionProvision_id") REFERENCES "UnderlierSubstitutionProvision" (id)
 );
-CREATE INDEX "ix_UnderlierSubstitutionProvision_whoMaySubstitute_UnderlierSubstitutionProvision_id" ON "UnderlierSubstitutionProvision_whoMaySubstitute" ("UnderlierSubstitutionProvision_id");
 CREATE INDEX "ix_UnderlierSubstitutionProvision_whoMaySubstitute_whoMaySubstitute" ON "UnderlierSubstitutionProvision_whoMaySubstitute" ("whoMaySubstitute");
+CREATE INDEX "ix_UnderlierSubstitutionProvision_whoMaySubstitute_UnderlierSubstitutionProvision_id" ON "UnderlierSubstitutionProvision_whoMaySubstitute" ("UnderlierSubstitutionProvision_id");
 
 CREATE TABLE "UnderlierSubstitutionProvision_substitutionBeSpokeTerms" (
 	"UnderlierSubstitutionProvision_id" INTEGER,
@@ -11322,8 +11322,8 @@ CREATE TABLE "UnderlierSubstitutionProvision_substitutionBeSpokeTerms" (
 	FOREIGN KEY("UnderlierSubstitutionProvision_id") REFERENCES "UnderlierSubstitutionProvision" (id),
 	FOREIGN KEY("substitutionBeSpokeTerms_id") REFERENCES "Clause" (id)
 );
-CREATE INDEX "ix_UnderlierSubstitutionProvision_substitutionBeSpokeTerms_substitutionBeSpokeTerms_id" ON "UnderlierSubstitutionProvision_substitutionBeSpokeTerms" ("substitutionBeSpokeTerms_id");
 CREATE INDEX "ix_UnderlierSubstitutionProvision_substitutionBeSpokeTerms_UnderlierSubstitutionProvision_id" ON "UnderlierSubstitutionProvision_substitutionBeSpokeTerms" ("UnderlierSubstitutionProvision_id");
+CREATE INDEX "ix_UnderlierSubstitutionProvision_substitutionBeSpokeTerms_substitutionBeSpokeTerms_id" ON "UnderlierSubstitutionProvision_substitutionBeSpokeTerms" ("substitutionBeSpokeTerms_id");
 
 CREATE TABLE "Representations_additionalBespokeTerms" (
 	"Representations_id" INTEGER,
@@ -11332,8 +11332,8 @@ CREATE TABLE "Representations_additionalBespokeTerms" (
 	FOREIGN KEY("Representations_id") REFERENCES "Representations" (id),
 	FOREIGN KEY("additionalBespokeTerms_id") REFERENCES "Clause" (id)
 );
-CREATE INDEX "ix_Representations_additionalBespokeTerms_additionalBespokeTerms_id" ON "Representations_additionalBespokeTerms" ("additionalBespokeTerms_id");
 CREATE INDEX "ix_Representations_additionalBespokeTerms_Representations_id" ON "Representations_additionalBespokeTerms" ("Representations_id");
+CREATE INDEX "ix_Representations_additionalBespokeTerms_additionalBespokeTerms_id" ON "Representations_additionalBespokeTerms" ("additionalBespokeTerms_id");
 
 CREATE TABLE "PubliclyAvailableInformation_publicSource" (
 	"PubliclyAvailableInformation_id" INTEGER,
@@ -11371,8 +11371,8 @@ CREATE TABLE "FloatingRateDefinition_capRate" (
 	FOREIGN KEY("FloatingRateDefinition_id") REFERENCES "FloatingRateDefinition" (id),
 	FOREIGN KEY("capRate_id") REFERENCES "Strike" (id)
 );
-CREATE INDEX "ix_FloatingRateDefinition_capRate_capRate_id" ON "FloatingRateDefinition_capRate" ("capRate_id");
 CREATE INDEX "ix_FloatingRateDefinition_capRate_FloatingRateDefinition_id" ON "FloatingRateDefinition_capRate" ("FloatingRateDefinition_id");
+CREATE INDEX "ix_FloatingRateDefinition_capRate_capRate_id" ON "FloatingRateDefinition_capRate" ("capRate_id");
 
 CREATE TABLE "FloatingRateDefinition_floorRate" (
 	"FloatingRateDefinition_id" INTEGER,
@@ -11381,8 +11381,8 @@ CREATE TABLE "FloatingRateDefinition_floorRate" (
 	FOREIGN KEY("FloatingRateDefinition_id") REFERENCES "FloatingRateDefinition" (id),
 	FOREIGN KEY("floorRate_id") REFERENCES "Strike" (id)
 );
-CREATE INDEX "ix_FloatingRateDefinition_floorRate_FloatingRateDefinition_id" ON "FloatingRateDefinition_floorRate" ("FloatingRateDefinition_id");
 CREATE INDEX "ix_FloatingRateDefinition_floorRate_floorRate_id" ON "FloatingRateDefinition_floorRate" ("floorRate_id");
+CREATE INDEX "ix_FloatingRateDefinition_floorRate_FloatingRateDefinition_id" ON "FloatingRateDefinition_floorRate" ("FloatingRateDefinition_id");
 
 CREATE TABLE "AllCriteria_allCriteria" (
 	"AllCriteria_id" INTEGER,
@@ -11391,8 +11391,8 @@ CREATE TABLE "AllCriteria_allCriteria" (
 	FOREIGN KEY("AllCriteria_id") REFERENCES "AllCriteria" (id),
 	FOREIGN KEY("allCriteria_id") REFERENCES "CollateralCriteria" (id)
 );
-CREATE INDEX "ix_AllCriteria_allCriteria_AllCriteria_id" ON "AllCriteria_allCriteria" ("AllCriteria_id");
 CREATE INDEX "ix_AllCriteria_allCriteria_allCriteria_id" ON "AllCriteria_allCriteria" ("allCriteria_id");
+CREATE INDEX "ix_AllCriteria_allCriteria_AllCriteria_id" ON "AllCriteria_allCriteria" ("AllCriteria_id");
 
 CREATE TABLE "AnyCriteria_anyCriteria" (
 	"AnyCriteria_id" INTEGER,
@@ -11401,8 +11401,8 @@ CREATE TABLE "AnyCriteria_anyCriteria" (
 	FOREIGN KEY("AnyCriteria_id") REFERENCES "AnyCriteria" (id),
 	FOREIGN KEY("anyCriteria_id") REFERENCES "CollateralCriteria" (id)
 );
-CREATE INDEX "ix_AnyCriteria_anyCriteria_AnyCriteria_id" ON "AnyCriteria_anyCriteria" ("AnyCriteria_id");
 CREATE INDEX "ix_AnyCriteria_anyCriteria_anyCriteria_id" ON "AnyCriteria_anyCriteria" ("anyCriteria_id");
+CREATE INDEX "ix_AnyCriteria_anyCriteria_AnyCriteria_id" ON "AnyCriteria_anyCriteria" ("AnyCriteria_id");
 
 CREATE TABLE "EligibleCollateralSpecification_party" (
 	"EligibleCollateralSpecification_id" INTEGER,
@@ -11411,8 +11411,8 @@ CREATE TABLE "EligibleCollateralSpecification_party" (
 	FOREIGN KEY("EligibleCollateralSpecification_id") REFERENCES "EligibleCollateralSpecification" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_EligibleCollateralSpecification_party_EligibleCollateralSpecification_id" ON "EligibleCollateralSpecification_party" ("EligibleCollateralSpecification_id");
 CREATE INDEX "ix_EligibleCollateralSpecification_party_party_id" ON "EligibleCollateralSpecification_party" (party_id);
+CREATE INDEX "ix_EligibleCollateralSpecification_party_EligibleCollateralSpecification_id" ON "EligibleCollateralSpecification_party" ("EligibleCollateralSpecification_id");
 
 CREATE TABLE "ListingExchange_exchange" (
 	"ListingExchange_id" INTEGER,
@@ -11420,8 +11420,8 @@ CREATE TABLE "ListingExchange_exchange" (
 	PRIMARY KEY ("ListingExchange_id", exchange),
 	FOREIGN KEY("ListingExchange_id") REFERENCES "ListingExchange" (id)
 );
-CREATE INDEX "ix_ListingExchange_exchange_exchange" ON "ListingExchange_exchange" (exchange);
 CREATE INDEX "ix_ListingExchange_exchange_ListingExchange_id" ON "ListingExchange_exchange" ("ListingExchange_id");
+CREATE INDEX "ix_ListingExchange_exchange_exchange" ON "ListingExchange_exchange" (exchange);
 
 CREATE TABLE "ListingSector_sector" (
 	"ListingSector_id" INTEGER,
@@ -11439,8 +11439,8 @@ CREATE TABLE "CancelableProvisionAdjustedDates_cancellationEvent" (
 	FOREIGN KEY("CancelableProvisionAdjustedDates_id") REFERENCES "CancelableProvisionAdjustedDates" (id),
 	FOREIGN KEY("cancellationEvent_id") REFERENCES "CancellationEvent" (id)
 );
-CREATE INDEX "ix_CancelableProvisionAdjustedDates_cancellationEvent_CancelableProvisionAdjustedDates_id" ON "CancelableProvisionAdjustedDates_cancellationEvent" ("CancelableProvisionAdjustedDates_id");
 CREATE INDEX "ix_CancelableProvisionAdjustedDates_cancellationEvent_cancellationEvent_id" ON "CancelableProvisionAdjustedDates_cancellationEvent" ("cancellationEvent_id");
+CREATE INDEX "ix_CancelableProvisionAdjustedDates_cancellationEvent_CancelableProvisionAdjustedDates_id" ON "CancelableProvisionAdjustedDates_cancellationEvent" ("CancelableProvisionAdjustedDates_id");
 
 CREATE TABLE "EconomicTerms_payout" (
 	"EconomicTerms_id" INTEGER,
@@ -11459,8 +11459,8 @@ CREATE TABLE "ExtendibleProvisionAdjustedDates_extensionEvent" (
 	FOREIGN KEY("ExtendibleProvisionAdjustedDates_id") REFERENCES "ExtendibleProvisionAdjustedDates" (id),
 	FOREIGN KEY("extensionEvent_id") REFERENCES "ExtensionEvent" (id)
 );
-CREATE INDEX "ix_ExtendibleProvisionAdjustedDates_extensionEvent_ExtendibleProvisionAdjustedDates_id" ON "ExtendibleProvisionAdjustedDates_extensionEvent" ("ExtendibleProvisionAdjustedDates_id");
 CREATE INDEX "ix_ExtendibleProvisionAdjustedDates_extensionEvent_extensionEvent_id" ON "ExtendibleProvisionAdjustedDates_extensionEvent" ("extensionEvent_id");
+CREATE INDEX "ix_ExtendibleProvisionAdjustedDates_extensionEvent_ExtendibleProvisionAdjustedDates_id" ON "ExtendibleProvisionAdjustedDates_extensionEvent" ("ExtendibleProvisionAdjustedDates_id");
 
 CREATE TABLE "NonTransferableProduct_identifier" (
 	"NonTransferableProduct_id" INTEGER,
@@ -11479,8 +11479,8 @@ CREATE TABLE "OptionalEarlyTerminationAdjustedDates_earlyTerminationEvent" (
 	FOREIGN KEY("OptionalEarlyTerminationAdjustedDates_id") REFERENCES "OptionalEarlyTerminationAdjustedDates" (id),
 	FOREIGN KEY("earlyTerminationEvent_id") REFERENCES "EarlyTerminationEvent" (id)
 );
-CREATE INDEX "ix_OptionalEarlyTerminationAdjustedDates_earlyTerminationEvent_earlyTerminationEvent_id" ON "OptionalEarlyTerminationAdjustedDates_earlyTerminationEvent" ("earlyTerminationEvent_id");
 CREATE INDEX "ix_OptionalEarlyTerminationAdjustedDates_earlyTerminationEvent_OptionalEarlyTerminationAdjustedDates_id" ON "OptionalEarlyTerminationAdjustedDates_earlyTerminationEvent" ("OptionalEarlyTerminationAdjustedDates_id");
+CREATE INDEX "ix_OptionalEarlyTerminationAdjustedDates_earlyTerminationEvent_earlyTerminationEvent_id" ON "OptionalEarlyTerminationAdjustedDates_earlyTerminationEvent" ("earlyTerminationEvent_id");
 
 CREATE TABLE "AdjustableDate" (
 	id INTEGER NOT NULL,
@@ -11859,7 +11859,7 @@ CREATE INDEX "ix_IndexBase_id" ON "IndexBase" (id);
 
 CREATE TABLE "InflationIndex" (
 	id INTEGER NOT NULL,
-	"inflationRateIndex" VARCHAR(14) NOT NULL,
+	"inflationRateIndex" VARCHAR(15) NOT NULL,
 	name TEXT,
 	"assetClass" VARCHAR(15),
 	"isExchangeListed" BOOLEAN,
@@ -12541,8 +12541,8 @@ CREATE TABLE "Measure_datedValue" (
 	FOREIGN KEY("Measure_id") REFERENCES "Measure" (id),
 	FOREIGN KEY("datedValue_id") REFERENCES "DatedValue" (id)
 );
-CREATE INDEX "ix_Measure_datedValue_datedValue_id" ON "Measure_datedValue" ("datedValue_id");
 CREATE INDEX "ix_Measure_datedValue_Measure_id" ON "Measure_datedValue" ("Measure_id");
+CREATE INDEX "ix_Measure_datedValue_datedValue_id" ON "Measure_datedValue" ("datedValue_id");
 
 CREATE TABLE "MeasureBase_datedValue" (
 	"MeasureBase_id" INTEGER,
@@ -12589,8 +12589,8 @@ CREATE TABLE "ProductTaxonomy_secondaryAssetClass" (
 	PRIMARY KEY ("ProductTaxonomy_id", "secondaryAssetClass"),
 	FOREIGN KEY("ProductTaxonomy_id") REFERENCES "ProductTaxonomy" (id)
 );
-CREATE INDEX "ix_ProductTaxonomy_secondaryAssetClass_secondaryAssetClass" ON "ProductTaxonomy_secondaryAssetClass" ("secondaryAssetClass");
 CREATE INDEX "ix_ProductTaxonomy_secondaryAssetClass_ProductTaxonomy_id" ON "ProductTaxonomy_secondaryAssetClass" ("ProductTaxonomy_id");
+CREATE INDEX "ix_ProductTaxonomy_secondaryAssetClass_secondaryAssetClass" ON "ProductTaxonomy_secondaryAssetClass" ("secondaryAssetClass");
 
 CREATE TABLE "CodeList_codes" (
 	"CodeList_id" INTEGER,
@@ -12619,8 +12619,8 @@ CREATE TABLE "LocationIdentifier_assignedIdentifier" (
 	FOREIGN KEY("LocationIdentifier_id") REFERENCES "LocationIdentifier" (id),
 	FOREIGN KEY("assignedIdentifier_id") REFERENCES "AssignedIdentifier" (id)
 );
-CREATE INDEX "ix_LocationIdentifier_assignedIdentifier_LocationIdentifier_id" ON "LocationIdentifier_assignedIdentifier" ("LocationIdentifier_id");
 CREATE INDEX "ix_LocationIdentifier_assignedIdentifier_assignedIdentifier_id" ON "LocationIdentifier_assignedIdentifier" ("assignedIdentifier_id");
+CREATE INDEX "ix_LocationIdentifier_assignedIdentifier_LocationIdentifier_id" ON "LocationIdentifier_assignedIdentifier" ("LocationIdentifier_id");
 
 CREATE TABLE "NaturalPerson_personId" (
 	"NaturalPerson_id" INTEGER,
@@ -12629,8 +12629,8 @@ CREATE TABLE "NaturalPerson_personId" (
 	FOREIGN KEY("NaturalPerson_id") REFERENCES "NaturalPerson" (id),
 	FOREIGN KEY("personId_id") REFERENCES "PersonIdentifier" (id)
 );
-CREATE INDEX "ix_NaturalPerson_personId_personId_id" ON "NaturalPerson_personId" ("personId_id");
 CREATE INDEX "ix_NaturalPerson_personId_NaturalPerson_id" ON "NaturalPerson_personId" ("NaturalPerson_id");
+CREATE INDEX "ix_NaturalPerson_personId_personId_id" ON "NaturalPerson_personId" ("personId_id");
 
 CREATE TABLE "NaturalPerson_middleName" (
 	"NaturalPerson_id" INTEGER,
@@ -12638,8 +12638,8 @@ CREATE TABLE "NaturalPerson_middleName" (
 	PRIMARY KEY ("NaturalPerson_id", "middleName"),
 	FOREIGN KEY("NaturalPerson_id") REFERENCES "NaturalPerson" (id)
 );
-CREATE INDEX "ix_NaturalPerson_middleName_middleName" ON "NaturalPerson_middleName" ("middleName");
 CREATE INDEX "ix_NaturalPerson_middleName_NaturalPerson_id" ON "NaturalPerson_middleName" ("NaturalPerson_id");
+CREATE INDEX "ix_NaturalPerson_middleName_middleName" ON "NaturalPerson_middleName" ("middleName");
 
 CREATE TABLE "NaturalPerson_initial" (
 	"NaturalPerson_id" INTEGER,
@@ -12677,8 +12677,8 @@ CREATE TABLE "ContingentTransfer_identifier" (
 	FOREIGN KEY("ContingentTransfer_id") REFERENCES "ContingentTransfer" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_ContingentTransfer_identifier_ContingentTransfer_id" ON "ContingentTransfer_identifier" ("ContingentTransfer_id");
 CREATE INDEX "ix_ContingentTransfer_identifier_identifier_id" ON "ContingentTransfer_identifier" (identifier_id);
+CREATE INDEX "ix_ContingentTransfer_identifier_ContingentTransfer_id" ON "ContingentTransfer_identifier" ("ContingentTransfer_id");
 
 CREATE TABLE "ExerciseInstruction_replacementTradeIdentifier" (
 	"ExerciseInstruction_id" INTEGER,
@@ -12687,8 +12687,8 @@ CREATE TABLE "ExerciseInstruction_replacementTradeIdentifier" (
 	FOREIGN KEY("ExerciseInstruction_id") REFERENCES "ExerciseInstruction" (id),
 	FOREIGN KEY("replacementTradeIdentifier_id") REFERENCES "TradeIdentifier" (id)
 );
-CREATE INDEX "ix_ExerciseInstruction_replacementTradeIdentifier_ExerciseInstruction_id" ON "ExerciseInstruction_replacementTradeIdentifier" ("ExerciseInstruction_id");
 CREATE INDEX "ix_ExerciseInstruction_replacementTradeIdentifier_replacementTradeIdentifier_id" ON "ExerciseInstruction_replacementTradeIdentifier" ("replacementTradeIdentifier_id");
+CREATE INDEX "ix_ExerciseInstruction_replacementTradeIdentifier_ExerciseInstruction_id" ON "ExerciseInstruction_replacementTradeIdentifier" ("ExerciseInstruction_id");
 
 CREATE TABLE "Lineage_portfolioStateReference" (
 	"Lineage_id" INTEGER,
@@ -12697,8 +12697,8 @@ CREATE TABLE "Lineage_portfolioStateReference" (
 	FOREIGN KEY("Lineage_id") REFERENCES "Lineage" (id),
 	FOREIGN KEY("portfolioStateReference_id") REFERENCES "PortfolioState" (id)
 );
-CREATE INDEX "ix_Lineage_portfolioStateReference_Lineage_id" ON "Lineage_portfolioStateReference" ("Lineage_id");
 CREATE INDEX "ix_Lineage_portfolioStateReference_portfolioStateReference_id" ON "Lineage_portfolioStateReference" ("portfolioStateReference_id");
+CREATE INDEX "ix_Lineage_portfolioStateReference_Lineage_id" ON "Lineage_portfolioStateReference" ("Lineage_id");
 
 CREATE TABLE "PositionIdentifier_assignedIdentifier" (
 	"PositionIdentifier_id" INTEGER,
@@ -12717,8 +12717,8 @@ CREATE TABLE "QuantityChangeInstruction_lotIdentifier" (
 	FOREIGN KEY("QuantityChangeInstruction_id") REFERENCES "QuantityChangeInstruction" (id),
 	FOREIGN KEY("lotIdentifier_id") REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_QuantityChangeInstruction_lotIdentifier_QuantityChangeInstruction_id" ON "QuantityChangeInstruction_lotIdentifier" ("QuantityChangeInstruction_id");
 CREATE INDEX "ix_QuantityChangeInstruction_lotIdentifier_lotIdentifier_id" ON "QuantityChangeInstruction_lotIdentifier" ("lotIdentifier_id");
+CREATE INDEX "ix_QuantityChangeInstruction_lotIdentifier_QuantityChangeInstruction_id" ON "QuantityChangeInstruction_lotIdentifier" ("QuantityChangeInstruction_id");
 
 CREATE TABLE "ScheduledTransfer_identifier" (
 	"ScheduledTransfer_id" INTEGER,
@@ -12727,8 +12727,8 @@ CREATE TABLE "ScheduledTransfer_identifier" (
 	FOREIGN KEY("ScheduledTransfer_id") REFERENCES "ScheduledTransfer" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_ScheduledTransfer_identifier_ScheduledTransfer_id" ON "ScheduledTransfer_identifier" ("ScheduledTransfer_id");
 CREATE INDEX "ix_ScheduledTransfer_identifier_identifier_id" ON "ScheduledTransfer_identifier" (identifier_id);
+CREATE INDEX "ix_ScheduledTransfer_identifier_ScheduledTransfer_id" ON "ScheduledTransfer_identifier" ("ScheduledTransfer_id");
 
 CREATE TABLE "SecurityLendingInvoice_billingSummary" (
 	"SecurityLendingInvoice_id" INTEGER,
@@ -12747,8 +12747,8 @@ CREATE TABLE "TermsChangeInstruction_ancillaryParty" (
 	FOREIGN KEY("TermsChangeInstruction_id") REFERENCES "TermsChangeInstruction" (id),
 	FOREIGN KEY("ancillaryParty_id") REFERENCES "AncillaryParty" (id)
 );
-CREATE INDEX "ix_TermsChangeInstruction_ancillaryParty_TermsChangeInstruction_id" ON "TermsChangeInstruction_ancillaryParty" ("TermsChangeInstruction_id");
 CREATE INDEX "ix_TermsChangeInstruction_ancillaryParty_ancillaryParty_id" ON "TermsChangeInstruction_ancillaryParty" ("ancillaryParty_id");
+CREATE INDEX "ix_TermsChangeInstruction_ancillaryParty_TermsChangeInstruction_id" ON "TermsChangeInstruction_ancillaryParty" ("TermsChangeInstruction_id");
 
 CREATE TABLE "TradeIdentifier_assignedIdentifier" (
 	"TradeIdentifier_id" INTEGER,
@@ -12757,8 +12757,8 @@ CREATE TABLE "TradeIdentifier_assignedIdentifier" (
 	FOREIGN KEY("TradeIdentifier_id") REFERENCES "TradeIdentifier" (id),
 	FOREIGN KEY("assignedIdentifier_id") REFERENCES "AssignedIdentifier" (id)
 );
-CREATE INDEX "ix_TradeIdentifier_assignedIdentifier_assignedIdentifier_id" ON "TradeIdentifier_assignedIdentifier" ("assignedIdentifier_id");
 CREATE INDEX "ix_TradeIdentifier_assignedIdentifier_TradeIdentifier_id" ON "TradeIdentifier_assignedIdentifier" ("TradeIdentifier_id");
+CREATE INDEX "ix_TradeIdentifier_assignedIdentifier_assignedIdentifier_id" ON "TradeIdentifier_assignedIdentifier" ("assignedIdentifier_id");
 
 CREATE TABLE "TransferInstruction_transferState" (
 	"TransferInstruction_id" INTEGER,
@@ -12776,8 +12776,8 @@ CREATE TABLE "FallbackReferencePrice_fallBackSettlementRateOption" (
 	PRIMARY KEY ("FallbackReferencePrice_id", "fallBackSettlementRateOption"),
 	FOREIGN KEY("FallbackReferencePrice_id") REFERENCES "FallbackReferencePrice" (id)
 );
-CREATE INDEX "ix_FallbackReferencePrice_fallBackSettlementRateOption_fallBackSettlementRateOption" ON "FallbackReferencePrice_fallBackSettlementRateOption" ("fallBackSettlementRateOption");
 CREATE INDEX "ix_FallbackReferencePrice_fallBackSettlementRateOption_FallbackReferencePrice_id" ON "FallbackReferencePrice_fallBackSettlementRateOption" ("FallbackReferencePrice_id");
+CREATE INDEX "ix_FallbackReferencePrice_fallBackSettlementRateOption_fallBackSettlementRateOption" ON "FallbackReferencePrice_fallBackSettlementRateOption" ("fallBackSettlementRateOption");
 
 CREATE TABLE "CalculatedRateDetails_weightedRates" (
 	"CalculatedRateDetails_id" INTEGER,
@@ -12785,8 +12785,8 @@ CREATE TABLE "CalculatedRateDetails_weightedRates" (
 	PRIMARY KEY ("CalculatedRateDetails_id", "weightedRates"),
 	FOREIGN KEY("CalculatedRateDetails_id") REFERENCES "CalculatedRateDetails" (id)
 );
-CREATE INDEX "ix_CalculatedRateDetails_weightedRates_CalculatedRateDetails_id" ON "CalculatedRateDetails_weightedRates" ("CalculatedRateDetails_id");
 CREATE INDEX "ix_CalculatedRateDetails_weightedRates_weightedRates" ON "CalculatedRateDetails_weightedRates" ("weightedRates");
+CREATE INDEX "ix_CalculatedRateDetails_weightedRates_CalculatedRateDetails_id" ON "CalculatedRateDetails_weightedRates" ("CalculatedRateDetails_id");
 
 CREATE TABLE "CalculatedRateDetails_growthFactor" (
 	"CalculatedRateDetails_id" INTEGER,
@@ -12803,8 +12803,8 @@ CREATE TABLE "CalculatedRateDetails_compoundedGrowth" (
 	PRIMARY KEY ("CalculatedRateDetails_id", "compoundedGrowth"),
 	FOREIGN KEY("CalculatedRateDetails_id") REFERENCES "CalculatedRateDetails" (id)
 );
-CREATE INDEX "ix_CalculatedRateDetails_compoundedGrowth_CalculatedRateDetails_id" ON "CalculatedRateDetails_compoundedGrowth" ("CalculatedRateDetails_id");
 CREATE INDEX "ix_CalculatedRateDetails_compoundedGrowth_compoundedGrowth" ON "CalculatedRateDetails_compoundedGrowth" ("compoundedGrowth");
+CREATE INDEX "ix_CalculatedRateDetails_compoundedGrowth_CalculatedRateDetails_id" ON "CalculatedRateDetails_compoundedGrowth" ("CalculatedRateDetails_id");
 
 CREATE TABLE "AveragingPeriod_schedule" (
 	"AveragingPeriod_id" INTEGER,
@@ -12813,8 +12813,8 @@ CREATE TABLE "AveragingPeriod_schedule" (
 	FOREIGN KEY("AveragingPeriod_id") REFERENCES "AveragingPeriod" (id),
 	FOREIGN KEY(schedule_id) REFERENCES "AveragingSchedule" (id)
 );
-CREATE INDEX "ix_AveragingPeriod_schedule_AveragingPeriod_id" ON "AveragingPeriod_schedule" ("AveragingPeriod_id");
 CREATE INDEX "ix_AveragingPeriod_schedule_schedule_id" ON "AveragingPeriod_schedule" (schedule_id);
+CREATE INDEX "ix_AveragingPeriod_schedule_AveragingPeriod_id" ON "AveragingPeriod_schedule" ("AveragingPeriod_id");
 
 CREATE TABLE "NoticeContactInformation_naturalPerson" (
 	"NoticeContactInformation_id" INTEGER,
@@ -12823,8 +12823,8 @@ CREATE TABLE "NoticeContactInformation_naturalPerson" (
 	FOREIGN KEY("NoticeContactInformation_id") REFERENCES "NoticeContactInformation" (id),
 	FOREIGN KEY("naturalPerson_id") REFERENCES "NaturalPerson" (id)
 );
-CREATE INDEX "ix_NoticeContactInformation_naturalPerson_naturalPerson_id" ON "NoticeContactInformation_naturalPerson" ("naturalPerson_id");
 CREATE INDEX "ix_NoticeContactInformation_naturalPerson_NoticeContactInformation_id" ON "NoticeContactInformation_naturalPerson" ("NoticeContactInformation_id");
+CREATE INDEX "ix_NoticeContactInformation_naturalPerson_naturalPerson_id" ON "NoticeContactInformation_naturalPerson" ("naturalPerson_id");
 
 CREATE TABLE "NoticeInformationElection_additionalContactInformation" (
 	"NoticeInformationElection_id" INTEGER,
@@ -12843,8 +12843,8 @@ CREATE TABLE "AvailableInventory_party" (
 	FOREIGN KEY("AvailableInventory_id") REFERENCES "AvailableInventory" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_AvailableInventory_party_party_id" ON "AvailableInventory_party" (party_id);
 CREATE INDEX "ix_AvailableInventory_party_AvailableInventory_id" ON "AvailableInventory_party" ("AvailableInventory_id");
+CREATE INDEX "ix_AvailableInventory_party_party_id" ON "AvailableInventory_party" (party_id);
 
 CREATE TABLE "AvailableInventory_partyRole" (
 	"AvailableInventory_id" INTEGER,
@@ -12853,8 +12853,8 @@ CREATE TABLE "AvailableInventory_partyRole" (
 	FOREIGN KEY("AvailableInventory_id") REFERENCES "AvailableInventory" (id),
 	FOREIGN KEY("partyRole_id") REFERENCES "PartyRole" (id)
 );
-CREATE INDEX "ix_AvailableInventory_partyRole_partyRole_id" ON "AvailableInventory_partyRole" ("partyRole_id");
 CREATE INDEX "ix_AvailableInventory_partyRole_AvailableInventory_id" ON "AvailableInventory_partyRole" ("AvailableInventory_id");
+CREATE INDEX "ix_AvailableInventory_partyRole_partyRole_id" ON "AvailableInventory_partyRole" ("partyRole_id");
 
 CREATE TABLE "SecurityLocate_party" (
 	"SecurityLocate_id" INTEGER,
@@ -12863,8 +12863,8 @@ CREATE TABLE "SecurityLocate_party" (
 	FOREIGN KEY("SecurityLocate_id") REFERENCES "SecurityLocate" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_SecurityLocate_party_party_id" ON "SecurityLocate_party" (party_id);
 CREATE INDEX "ix_SecurityLocate_party_SecurityLocate_id" ON "SecurityLocate_party" ("SecurityLocate_id");
+CREATE INDEX "ix_SecurityLocate_party_party_id" ON "SecurityLocate_party" (party_id);
 
 CREATE TABLE "SecurityLocate_partyRole" (
 	"SecurityLocate_id" INTEGER,
@@ -12873,8 +12873,8 @@ CREATE TABLE "SecurityLocate_partyRole" (
 	FOREIGN KEY("SecurityLocate_id") REFERENCES "SecurityLocate" (id),
 	FOREIGN KEY("partyRole_id") REFERENCES "PartyRole" (id)
 );
-CREATE INDEX "ix_SecurityLocate_partyRole_SecurityLocate_id" ON "SecurityLocate_partyRole" ("SecurityLocate_id");
 CREATE INDEX "ix_SecurityLocate_partyRole_partyRole_id" ON "SecurityLocate_partyRole" ("partyRole_id");
+CREATE INDEX "ix_SecurityLocate_partyRole_SecurityLocate_id" ON "SecurityLocate_partyRole" ("SecurityLocate_id");
 
 CREATE TABLE "PartyCustomisedWorkflow_customisedWorkflow" (
 	"PartyCustomisedWorkflow_id" INTEGER,
@@ -12893,8 +12893,8 @@ CREATE TABLE "WorkflowState_partyCustomisedWorkflow" (
 	FOREIGN KEY("WorkflowState_id") REFERENCES "WorkflowState" (id),
 	FOREIGN KEY("partyCustomisedWorkflow_id") REFERENCES "PartyCustomisedWorkflow" (id)
 );
-CREATE INDEX "ix_WorkflowState_partyCustomisedWorkflow_WorkflowState_id" ON "WorkflowState_partyCustomisedWorkflow" ("WorkflowState_id");
 CREATE INDEX "ix_WorkflowState_partyCustomisedWorkflow_partyCustomisedWorkflow_id" ON "WorkflowState_partyCustomisedWorkflow" ("partyCustomisedWorkflow_id");
+CREATE INDEX "ix_WorkflowState_partyCustomisedWorkflow_WorkflowState_id" ON "WorkflowState_partyCustomisedWorkflow" ("WorkflowState_id");
 
 CREATE TABLE "ClauseLibraryClause_counterparty" (
 	"ClauseLibraryClause_id" INTEGER,
@@ -12911,8 +12911,8 @@ CREATE TABLE "ClauseLibraryClause_otherParty" (
 	PRIMARY KEY ("ClauseLibraryClause_id", "otherParty"),
 	FOREIGN KEY("ClauseLibraryClause_id") REFERENCES "ClauseLibraryClause" (id)
 );
-CREATE INDEX "ix_ClauseLibraryClause_otherParty_otherParty" ON "ClauseLibraryClause_otherParty" ("otherParty");
 CREATE INDEX "ix_ClauseLibraryClause_otherParty_ClauseLibraryClause_id" ON "ClauseLibraryClause_otherParty" ("ClauseLibraryClause_id");
+CREATE INDEX "ix_ClauseLibraryClause_otherParty_otherParty" ON "ClauseLibraryClause_otherParty" ("otherParty");
 
 CREATE TABLE "ClauseLibraryClause_variant" (
 	"ClauseLibraryClause_id" INTEGER,
@@ -12949,8 +12949,8 @@ CREATE TABLE "ClauseLibraryClauseVariant_variableSet" (
 	FOREIGN KEY("ClauseLibraryClauseVariant_id") REFERENCES "ClauseLibraryClauseVariant" (id),
 	FOREIGN KEY("variableSet_id") REFERENCES "ClauseLibraryVariableSet" (id)
 );
-CREATE INDEX "ix_ClauseLibraryClauseVariant_variableSet_variableSet_id" ON "ClauseLibraryClauseVariant_variableSet" ("variableSet_id");
 CREATE INDEX "ix_ClauseLibraryClauseVariant_variableSet_ClauseLibraryClauseVariant_id" ON "ClauseLibraryClauseVariant_variableSet" ("ClauseLibraryClauseVariant_id");
+CREATE INDEX "ix_ClauseLibraryClauseVariant_variableSet_variableSet_id" ON "ClauseLibraryClauseVariant_variableSet" ("variableSet_id");
 
 CREATE TABLE "ClauseLibrarySchedule_clause" (
 	"ClauseLibrarySchedule_id" INTEGER,
@@ -12959,8 +12959,8 @@ CREATE TABLE "ClauseLibrarySchedule_clause" (
 	FOREIGN KEY("ClauseLibrarySchedule_id") REFERENCES "ClauseLibrarySchedule" (id),
 	FOREIGN KEY(clause_id) REFERENCES "ClauseLibraryClause" (id)
 );
-CREATE INDEX "ix_ClauseLibrarySchedule_clause_ClauseLibrarySchedule_id" ON "ClauseLibrarySchedule_clause" ("ClauseLibrarySchedule_id");
 CREATE INDEX "ix_ClauseLibrarySchedule_clause_clause_id" ON "ClauseLibrarySchedule_clause" (clause_id);
+CREATE INDEX "ix_ClauseLibrarySchedule_clause_ClauseLibrarySchedule_id" ON "ClauseLibrarySchedule_clause" ("ClauseLibrarySchedule_id");
 
 CREATE TABLE "AddressesForTransfer_partyElection" (
 	"AddressesForTransfer_id" INTEGER,
@@ -12979,8 +12979,8 @@ CREATE TABLE "ApplicableRegime_regimeTerms" (
 	FOREIGN KEY("ApplicableRegime_id") REFERENCES "ApplicableRegime" (id),
 	FOREIGN KEY("regimeTerms_id") REFERENCES "RegimeTerms" (id)
 );
-CREATE INDEX "ix_ApplicableRegime_regimeTerms_regimeTerms_id" ON "ApplicableRegime_regimeTerms" ("regimeTerms_id");
 CREATE INDEX "ix_ApplicableRegime_regimeTerms_ApplicableRegime_id" ON "ApplicableRegime_regimeTerms" ("ApplicableRegime_id");
+CREATE INDEX "ix_ApplicableRegime_regimeTerms_regimeTerms_id" ON "ApplicableRegime_regimeTerms" ("regimeTerms_id");
 
 CREATE TABLE "CoveredTransactions_coveredTransactions" (
 	"CoveredTransactions_id" INTEGER,
@@ -12989,8 +12989,8 @@ CREATE TABLE "CoveredTransactions_coveredTransactions" (
 	FOREIGN KEY("CoveredTransactions_id") REFERENCES "CoveredTransactions" (id),
 	FOREIGN KEY("coveredTransactions_id") REFERENCES "ProductTaxonomy" (id)
 );
-CREATE INDEX "ix_CoveredTransactions_coveredTransactions_CoveredTransactions_id" ON "CoveredTransactions_coveredTransactions" ("CoveredTransactions_id");
 CREATE INDEX "ix_CoveredTransactions_coveredTransactions_coveredTransactions_id" ON "CoveredTransactions_coveredTransactions" ("coveredTransactions_id");
+CREATE INDEX "ix_CoveredTransactions_coveredTransactions_CoveredTransactions_id" ON "CoveredTransactions_coveredTransactions" ("CoveredTransactions_id");
 
 CREATE TABLE "CoveredTransactions_bespokeCoveredTransactions" (
 	"CoveredTransactions_id" INTEGER,
@@ -12998,8 +12998,8 @@ CREATE TABLE "CoveredTransactions_bespokeCoveredTransactions" (
 	PRIMARY KEY ("CoveredTransactions_id", "bespokeCoveredTransactions"),
 	FOREIGN KEY("CoveredTransactions_id") REFERENCES "CoveredTransactions" (id)
 );
-CREATE INDEX "ix_CoveredTransactions_bespokeCoveredTransactions_CoveredTransactions_id" ON "CoveredTransactions_bespokeCoveredTransactions" ("CoveredTransactions_id");
 CREATE INDEX "ix_CoveredTransactions_bespokeCoveredTransactions_bespokeCoveredTransactions" ON "CoveredTransactions_bespokeCoveredTransactions" ("bespokeCoveredTransactions");
+CREATE INDEX "ix_CoveredTransactions_bespokeCoveredTransactions_CoveredTransactions_id" ON "CoveredTransactions_bespokeCoveredTransactions" ("CoveredTransactions_id");
 
 CREATE TABLE "CoveredTransactions_additionalObligations" (
 	"CoveredTransactions_id" INTEGER,
@@ -13008,8 +13008,8 @@ CREATE TABLE "CoveredTransactions_additionalObligations" (
 	FOREIGN KEY("CoveredTransactions_id") REFERENCES "CoveredTransactions" (id),
 	FOREIGN KEY("additionalObligations_id") REFERENCES "AdditionalObligations" (id)
 );
-CREATE INDEX "ix_CoveredTransactions_additionalObligations_CoveredTransactions_id" ON "CoveredTransactions_additionalObligations" ("CoveredTransactions_id");
 CREATE INDEX "ix_CoveredTransactions_additionalObligations_additionalObligations_id" ON "CoveredTransactions_additionalObligations" ("additionalObligations_id");
+CREATE INDEX "ix_CoveredTransactions_additionalObligations_CoveredTransactions_id" ON "CoveredTransactions_additionalObligations" ("CoveredTransactions_id");
 
 CREATE TABLE "CreditSupportDocument_creditSupportDocumentElection" (
 	"CreditSupportDocument_id" INTEGER,
@@ -13018,8 +13018,8 @@ CREATE TABLE "CreditSupportDocument_creditSupportDocumentElection" (
 	FOREIGN KEY("CreditSupportDocument_id") REFERENCES "CreditSupportDocument" (id),
 	FOREIGN KEY("creditSupportDocumentElection_id") REFERENCES "CreditSupportDocumentElection" (id)
 );
-CREATE INDEX "ix_CreditSupportDocument_creditSupportDocumentElection_CreditSupportDocument_id" ON "CreditSupportDocument_creditSupportDocumentElection" ("CreditSupportDocument_id");
 CREATE INDEX "ix_CreditSupportDocument_creditSupportDocumentElection_creditSupportDocumentElection_id" ON "CreditSupportDocument_creditSupportDocumentElection" ("creditSupportDocumentElection_id");
+CREATE INDEX "ix_CreditSupportDocument_creditSupportDocumentElection_CreditSupportDocument_id" ON "CreditSupportDocument_creditSupportDocumentElection" ("CreditSupportDocument_id");
 
 CREATE TABLE "CreditSupportDocumentElection_creditSupportDocumentTypes" (
 	"CreditSupportDocumentElection_id" INTEGER,
@@ -13038,8 +13038,8 @@ CREATE TABLE "CreditSupportProvider_creditSupportProviderElection" (
 	FOREIGN KEY("CreditSupportProvider_id") REFERENCES "CreditSupportProvider" (id),
 	FOREIGN KEY("creditSupportProviderElection_id") REFERENCES "CreditSupportProviderElection" (id)
 );
-CREATE INDEX "ix_CreditSupportProvider_creditSupportProviderElection_creditSupportProviderElection_id" ON "CreditSupportProvider_creditSupportProviderElection" ("creditSupportProviderElection_id");
 CREATE INDEX "ix_CreditSupportProvider_creditSupportProviderElection_CreditSupportProvider_id" ON "CreditSupportProvider_creditSupportProviderElection" ("CreditSupportProvider_id");
+CREATE INDEX "ix_CreditSupportProvider_creditSupportProviderElection_creditSupportProviderElection_id" ON "CreditSupportProvider_creditSupportProviderElection" ("creditSupportProviderElection_id");
 
 CREATE TABLE "CreditSupportProviderElection_creditSupportProvider" (
 	"CreditSupportProviderElection_id" INTEGER,
@@ -13048,8 +13048,8 @@ CREATE TABLE "CreditSupportProviderElection_creditSupportProvider" (
 	FOREIGN KEY("CreditSupportProviderElection_id") REFERENCES "CreditSupportProviderElection" (id),
 	FOREIGN KEY("creditSupportProvider_id") REFERENCES "LegalEntity" (id)
 );
-CREATE INDEX "ix_CreditSupportProviderElection_creditSupportProvider_CreditSupportProviderElection_id" ON "CreditSupportProviderElection_creditSupportProvider" ("CreditSupportProviderElection_id");
 CREATE INDEX "ix_CreditSupportProviderElection_creditSupportProvider_creditSupportProvider_id" ON "CreditSupportProviderElection_creditSupportProvider" ("creditSupportProvider_id");
+CREATE INDEX "ix_CreditSupportProviderElection_creditSupportProvider_CreditSupportProviderElection_id" ON "CreditSupportProviderElection_creditSupportProvider" ("CreditSupportProviderElection_id");
 
 CREATE TABLE "Custodian_partyElection" (
 	"Custodian_id" INTEGER,
@@ -13068,8 +13068,8 @@ CREATE TABLE "DemandsAndNotices_partyElection" (
 	FOREIGN KEY("DemandsAndNotices_id") REFERENCES "DemandsAndNotices" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "NoticeInformationElection" (id)
 );
-CREATE INDEX "ix_DemandsAndNotices_partyElection_DemandsAndNotices_id" ON "DemandsAndNotices_partyElection" ("DemandsAndNotices_id");
 CREATE INDEX "ix_DemandsAndNotices_partyElection_partyElection_id" ON "DemandsAndNotices_partyElection" ("partyElection_id");
+CREATE INDEX "ix_DemandsAndNotices_partyElection_DemandsAndNotices_id" ON "DemandsAndNotices_partyElection" ("DemandsAndNotices_id");
 
 CREATE TABLE "LegacyIndependentAmountRatingsBased_variableSet" (
 	"LegacyIndependentAmountRatingsBased_id" INTEGER,
@@ -13078,8 +13078,8 @@ CREATE TABLE "LegacyIndependentAmountRatingsBased_variableSet" (
 	FOREIGN KEY("LegacyIndependentAmountRatingsBased_id") REFERENCES "LegacyIndependentAmountRatingsBased" (id),
 	FOREIGN KEY("variableSet_id") REFERENCES "RatingAgencyAmount" (id)
 );
-CREATE INDEX "ix_LegacyIndependentAmountRatingsBased_variableSet_LegacyIndependentAmountRatingsBased_id" ON "LegacyIndependentAmountRatingsBased_variableSet" ("LegacyIndependentAmountRatingsBased_id");
 CREATE INDEX "ix_LegacyIndependentAmountRatingsBased_variableSet_variableSet_id" ON "LegacyIndependentAmountRatingsBased_variableSet" ("variableSet_id");
+CREATE INDEX "ix_LegacyIndependentAmountRatingsBased_variableSet_LegacyIndependentAmountRatingsBased_id" ON "LegacyIndependentAmountRatingsBased_variableSet" ("LegacyIndependentAmountRatingsBased_id");
 
 CREATE TABLE "LegacyIndependentAmountRatingsXExposure_highestLowestVariableSet" (
 	"LegacyIndependentAmountRatingsXExposure_id" INTEGER,
@@ -13118,8 +13118,8 @@ CREATE TABLE "PartyAgreementIdentifier_documentIdentifier" (
 	FOREIGN KEY("PartyAgreementIdentifier_id") REFERENCES "PartyAgreementIdentifier" (id),
 	FOREIGN KEY("documentIdentifier_id") REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_PartyAgreementIdentifier_documentIdentifier_PartyAgreementIdentifier_id" ON "PartyAgreementIdentifier_documentIdentifier" ("PartyAgreementIdentifier_id");
 CREATE INDEX "ix_PartyAgreementIdentifier_documentIdentifier_documentIdentifier_id" ON "PartyAgreementIdentifier_documentIdentifier" ("documentIdentifier_id");
+CREATE INDEX "ix_PartyAgreementIdentifier_documentIdentifier_PartyAgreementIdentifier_id" ON "PartyAgreementIdentifier_documentIdentifier" ("PartyAgreementIdentifier_id");
 
 CREATE TABLE "ProcessAgent_partyElection" (
 	"ProcessAgent_id" INTEGER,
@@ -13128,8 +13128,8 @@ CREATE TABLE "ProcessAgent_partyElection" (
 	FOREIGN KEY("ProcessAgent_id") REFERENCES "ProcessAgent" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "ProcessAgentElection" (id)
 );
-CREATE INDEX "ix_ProcessAgent_partyElection_partyElection_id" ON "ProcessAgent_partyElection" ("partyElection_id");
 CREATE INDEX "ix_ProcessAgent_partyElection_ProcessAgent_id" ON "ProcessAgent_partyElection" ("ProcessAgent_id");
+CREATE INDEX "ix_ProcessAgent_partyElection_partyElection_id" ON "ProcessAgent_partyElection" ("partyElection_id");
 
 CREATE TABLE "TerminationCurrencyAmendment_partyElection" (
 	"TerminationCurrencyAmendment_id" INTEGER,
@@ -13138,8 +13138,8 @@ CREATE TABLE "TerminationCurrencyAmendment_partyElection" (
 	FOREIGN KEY("TerminationCurrencyAmendment_id") REFERENCES "TerminationCurrencyAmendment" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "TerminationCurrencyElection" (id)
 );
-CREATE INDEX "ix_TerminationCurrencyAmendment_partyElection_partyElection_id" ON "TerminationCurrencyAmendment_partyElection" ("partyElection_id");
 CREATE INDEX "ix_TerminationCurrencyAmendment_partyElection_TerminationCurrencyAmendment_id" ON "TerminationCurrencyAmendment_partyElection" ("TerminationCurrencyAmendment_id");
+CREATE INDEX "ix_TerminationCurrencyAmendment_partyElection_partyElection_id" ON "TerminationCurrencyAmendment_partyElection" ("partyElection_id");
 
 CREATE TABLE "AutomaticEarlyTermination_partyElection" (
 	"AutomaticEarlyTermination_id" INTEGER,
@@ -13148,8 +13148,8 @@ CREATE TABLE "AutomaticEarlyTermination_partyElection" (
 	FOREIGN KEY("AutomaticEarlyTermination_id") REFERENCES "AutomaticEarlyTermination" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "AutomaticEarlyTerminationElection" (id)
 );
-CREATE INDEX "ix_AutomaticEarlyTermination_partyElection_partyElection_id" ON "AutomaticEarlyTermination_partyElection" ("partyElection_id");
 CREATE INDEX "ix_AutomaticEarlyTermination_partyElection_AutomaticEarlyTermination_id" ON "AutomaticEarlyTermination_partyElection" ("AutomaticEarlyTermination_id");
+CREATE INDEX "ix_AutomaticEarlyTermination_partyElection_partyElection_id" ON "AutomaticEarlyTermination_partyElection" ("partyElection_id");
 
 CREATE TABLE "SpecifiedEntities_specifiedEntity" (
 	"SpecifiedEntities_id" INTEGER,
@@ -13207,8 +13207,8 @@ CREATE TABLE "DeterminationRolesAndTerms_whoToDetermine" (
 	PRIMARY KEY ("DeterminationRolesAndTerms_id", "whoToDetermine"),
 	FOREIGN KEY("DeterminationRolesAndTerms_id") REFERENCES "DeterminationRolesAndTerms" (id)
 );
-CREATE INDEX "ix_DeterminationRolesAndTerms_whoToDetermine_whoToDetermine" ON "DeterminationRolesAndTerms_whoToDetermine" ("whoToDetermine");
 CREATE INDEX "ix_DeterminationRolesAndTerms_whoToDetermine_DeterminationRolesAndTerms_id" ON "DeterminationRolesAndTerms_whoToDetermine" ("DeterminationRolesAndTerms_id");
+CREATE INDEX "ix_DeterminationRolesAndTerms_whoToDetermine_whoToDetermine" ON "DeterminationRolesAndTerms_whoToDetermine" ("whoToDetermine");
 
 CREATE TABLE "CreditEventNotice_notifyingParty" (
 	"CreditEventNotice_id" INTEGER,
@@ -13216,8 +13216,8 @@ CREATE TABLE "CreditEventNotice_notifyingParty" (
 	PRIMARY KEY ("CreditEventNotice_id", "notifyingParty"),
 	FOREIGN KEY("CreditEventNotice_id") REFERENCES "CreditEventNotice" (id)
 );
-CREATE INDEX "ix_CreditEventNotice_notifyingParty_notifyingParty" ON "CreditEventNotice_notifyingParty" ("notifyingParty");
 CREATE INDEX "ix_CreditEventNotice_notifyingParty_CreditEventNotice_id" ON "CreditEventNotice_notifyingParty" ("CreditEventNotice_id");
+CREATE INDEX "ix_CreditEventNotice_notifyingParty_notifyingParty" ON "CreditEventNotice_notifyingParty" ("notifyingParty");
 
 CREATE TABLE "BasketReferenceInformation_basketId" (
 	"BasketReferenceInformation_id" INTEGER,
@@ -13244,8 +13244,8 @@ CREATE TABLE "EligibleCollateralSpecification_identifier" (
 	FOREIGN KEY("EligibleCollateralSpecification_id") REFERENCES "EligibleCollateralSpecification" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_EligibleCollateralSpecification_identifier_identifier_id" ON "EligibleCollateralSpecification_identifier" (identifier_id);
 CREATE INDEX "ix_EligibleCollateralSpecification_identifier_EligibleCollateralSpecification_id" ON "EligibleCollateralSpecification_identifier" ("EligibleCollateralSpecification_id");
+CREATE INDEX "ix_EligibleCollateralSpecification_identifier_identifier_id" ON "EligibleCollateralSpecification_identifier" (identifier_id);
 
 CREATE TABLE "EligibleCollateralSpecification_counterparty" (
 	"EligibleCollateralSpecification_id" INTEGER,
@@ -13254,8 +13254,8 @@ CREATE TABLE "EligibleCollateralSpecification_counterparty" (
 	FOREIGN KEY("EligibleCollateralSpecification_id") REFERENCES "EligibleCollateralSpecification" (id),
 	FOREIGN KEY(counterparty_id) REFERENCES "Counterparty" (id)
 );
-CREATE INDEX "ix_EligibleCollateralSpecification_counterparty_EligibleCollateralSpecification_id" ON "EligibleCollateralSpecification_counterparty" ("EligibleCollateralSpecification_id");
 CREATE INDEX "ix_EligibleCollateralSpecification_counterparty_counterparty_id" ON "EligibleCollateralSpecification_counterparty" (counterparty_id);
+CREATE INDEX "ix_EligibleCollateralSpecification_counterparty_EligibleCollateralSpecification_id" ON "EligibleCollateralSpecification_counterparty" ("EligibleCollateralSpecification_id");
 
 CREATE TABLE "EligibleCollateralSpecification_partyRole" (
 	"EligibleCollateralSpecification_id" INTEGER,
@@ -13264,8 +13264,8 @@ CREATE TABLE "EligibleCollateralSpecification_partyRole" (
 	FOREIGN KEY("EligibleCollateralSpecification_id") REFERENCES "EligibleCollateralSpecification" (id),
 	FOREIGN KEY("partyRole_id") REFERENCES "PartyRole" (id)
 );
-CREATE INDEX "ix_EligibleCollateralSpecification_partyRole_partyRole_id" ON "EligibleCollateralSpecification_partyRole" ("partyRole_id");
 CREATE INDEX "ix_EligibleCollateralSpecification_partyRole_EligibleCollateralSpecification_id" ON "EligibleCollateralSpecification_partyRole" ("EligibleCollateralSpecification_id");
+CREATE INDEX "ix_EligibleCollateralSpecification_partyRole_partyRole_id" ON "EligibleCollateralSpecification_partyRole" ("partyRole_id");
 
 CREATE TABLE "NonTransferableProduct_taxonomy" (
 	"NonTransferableProduct_id" INTEGER,
@@ -13284,8 +13284,8 @@ CREATE TABLE "PassThrough_passThroughItem" (
 	FOREIGN KEY("PassThrough_id") REFERENCES "PassThrough" (id),
 	FOREIGN KEY("passThroughItem_id") REFERENCES "PassThroughItem" (id)
 );
-CREATE INDEX "ix_PassThrough_passThroughItem_passThroughItem_id" ON "PassThrough_passThroughItem" ("passThroughItem_id");
 CREATE INDEX "ix_PassThrough_passThroughItem_PassThrough_id" ON "PassThrough_passThroughItem" ("PassThrough_id");
+CREATE INDEX "ix_PassThrough_passThroughItem_passThroughItem_id" ON "PassThrough_passThroughItem" ("passThroughItem_id");
 
 CREATE TABLE "TradableProduct_tradeLot" (
 	"TradableProduct_id" INTEGER,
@@ -13314,8 +13314,8 @@ CREATE TABLE "TradableProduct_ancillaryParty" (
 	FOREIGN KEY("TradableProduct_id") REFERENCES "TradableProduct" (id),
 	FOREIGN KEY("ancillaryParty_id") REFERENCES "AncillaryParty" (id)
 );
-CREATE INDEX "ix_TradableProduct_ancillaryParty_TradableProduct_id" ON "TradableProduct_ancillaryParty" ("TradableProduct_id");
 CREATE INDEX "ix_TradableProduct_ancillaryParty_ancillaryParty_id" ON "TradableProduct_ancillaryParty" ("ancillaryParty_id");
+CREATE INDEX "ix_TradableProduct_ancillaryParty_TradableProduct_id" ON "TradableProduct_ancillaryParty" ("TradableProduct_id");
 
 CREATE TABLE "TradeLot_lotIdentifier" (
 	"TradeLot_id" INTEGER,
@@ -13942,8 +13942,8 @@ CREATE TABLE "AdjustableDates_unadjustedDate" (
 	PRIMARY KEY ("AdjustableDates_id", "unadjustedDate"),
 	FOREIGN KEY("AdjustableDates_id") REFERENCES "AdjustableDates" (id)
 );
-CREATE INDEX "ix_AdjustableDates_unadjustedDate_unadjustedDate" ON "AdjustableDates_unadjustedDate" ("unadjustedDate");
 CREATE INDEX "ix_AdjustableDates_unadjustedDate_AdjustableDates_id" ON "AdjustableDates_unadjustedDate" ("AdjustableDates_id");
+CREATE INDEX "ix_AdjustableDates_unadjustedDate_unadjustedDate" ON "AdjustableDates_unadjustedDate" ("unadjustedDate");
 
 CREATE TABLE "AdjustableDates_adjustedDate" (
 	"AdjustableDates_id" INTEGER,
@@ -13961,8 +13961,8 @@ CREATE TABLE "NonNegativeQuantity_datedValue" (
 	FOREIGN KEY("NonNegativeQuantity_id") REFERENCES "NonNegativeQuantity" (id),
 	FOREIGN KEY("datedValue_id") REFERENCES "DatedValue" (id)
 );
-CREATE INDEX "ix_NonNegativeQuantity_datedValue_NonNegativeQuantity_id" ON "NonNegativeQuantity_datedValue" ("NonNegativeQuantity_id");
 CREATE INDEX "ix_NonNegativeQuantity_datedValue_datedValue_id" ON "NonNegativeQuantity_datedValue" ("datedValue_id");
+CREATE INDEX "ix_NonNegativeQuantity_datedValue_NonNegativeQuantity_id" ON "NonNegativeQuantity_datedValue" ("NonNegativeQuantity_id");
 
 CREATE TABLE "NonNegativeQuantitySchedule_datedValue" (
 	"NonNegativeQuantitySchedule_id" INTEGER,
@@ -13991,8 +13991,8 @@ CREATE TABLE "QuantitySchedule_datedValue" (
 	FOREIGN KEY("QuantitySchedule_id") REFERENCES "QuantitySchedule" (id),
 	FOREIGN KEY("datedValue_id") REFERENCES "DatedValue" (id)
 );
-CREATE INDEX "ix_QuantitySchedule_datedValue_QuantitySchedule_id" ON "QuantitySchedule_datedValue" ("QuantitySchedule_id");
 CREATE INDEX "ix_QuantitySchedule_datedValue_datedValue_id" ON "QuantitySchedule_datedValue" ("datedValue_id");
+CREATE INDEX "ix_QuantitySchedule_datedValue_QuantitySchedule_id" ON "QuantitySchedule_datedValue" ("QuantitySchedule_id");
 
 CREATE TABLE "AssetBase_identifier" (
 	"AssetBase_id" INTEGER,
@@ -14001,8 +14001,8 @@ CREATE TABLE "AssetBase_identifier" (
 	FOREIGN KEY("AssetBase_id") REFERENCES "AssetBase" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "AssetIdentifier" (id)
 );
-CREATE INDEX "ix_AssetBase_identifier_identifier_id" ON "AssetBase_identifier" (identifier_id);
 CREATE INDEX "ix_AssetBase_identifier_AssetBase_id" ON "AssetBase_identifier" ("AssetBase_id");
+CREATE INDEX "ix_AssetBase_identifier_identifier_id" ON "AssetBase_identifier" (identifier_id);
 
 CREATE TABLE "AssetBase_taxonomy" (
 	"AssetBase_id" INTEGER,
@@ -14011,8 +14011,8 @@ CREATE TABLE "AssetBase_taxonomy" (
 	FOREIGN KEY("AssetBase_id") REFERENCES "AssetBase" (id),
 	FOREIGN KEY(taxonomy_id) REFERENCES "Taxonomy" (id)
 );
-CREATE INDEX "ix_AssetBase_taxonomy_AssetBase_id" ON "AssetBase_taxonomy" ("AssetBase_id");
 CREATE INDEX "ix_AssetBase_taxonomy_taxonomy_id" ON "AssetBase_taxonomy" (taxonomy_id);
+CREATE INDEX "ix_AssetBase_taxonomy_AssetBase_id" ON "AssetBase_taxonomy" ("AssetBase_id");
 
 CREATE TABLE "AssetBase_party" (
 	"AssetBase_id" INTEGER,
@@ -14021,8 +14021,8 @@ CREATE TABLE "AssetBase_party" (
 	FOREIGN KEY("AssetBase_id") REFERENCES "AssetBase" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_AssetBase_party_AssetBase_id" ON "AssetBase_party" ("AssetBase_id");
 CREATE INDEX "ix_AssetBase_party_party_id" ON "AssetBase_party" (party_id);
+CREATE INDEX "ix_AssetBase_party_AssetBase_id" ON "AssetBase_party" ("AssetBase_id");
 
 CREATE TABLE "AssetBase_ancillaryPartyRole" (
 	"AssetBase_id" INTEGER,
@@ -14051,8 +14051,8 @@ CREATE TABLE "Cash_taxonomy" (
 	FOREIGN KEY("Cash_id") REFERENCES "Cash" (id),
 	FOREIGN KEY(taxonomy_id) REFERENCES "Taxonomy" (id)
 );
-CREATE INDEX "ix_Cash_taxonomy_Cash_id" ON "Cash_taxonomy" ("Cash_id");
 CREATE INDEX "ix_Cash_taxonomy_taxonomy_id" ON "Cash_taxonomy" (taxonomy_id);
+CREATE INDEX "ix_Cash_taxonomy_Cash_id" ON "Cash_taxonomy" ("Cash_id");
 
 CREATE TABLE "Cash_party" (
 	"Cash_id" INTEGER,
@@ -14121,8 +14121,8 @@ CREATE TABLE "InstrumentBase_identifier" (
 	FOREIGN KEY("InstrumentBase_id") REFERENCES "InstrumentBase" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "AssetIdentifier" (id)
 );
-CREATE INDEX "ix_InstrumentBase_identifier_identifier_id" ON "InstrumentBase_identifier" (identifier_id);
 CREATE INDEX "ix_InstrumentBase_identifier_InstrumentBase_id" ON "InstrumentBase_identifier" ("InstrumentBase_id");
+CREATE INDEX "ix_InstrumentBase_identifier_identifier_id" ON "InstrumentBase_identifier" (identifier_id);
 
 CREATE TABLE "InstrumentBase_taxonomy" (
 	"InstrumentBase_id" INTEGER,
@@ -14161,8 +14161,8 @@ CREATE TABLE "ListedDerivative_identifier" (
 	FOREIGN KEY("ListedDerivative_id") REFERENCES "ListedDerivative" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "AssetIdentifier" (id)
 );
-CREATE INDEX "ix_ListedDerivative_identifier_identifier_id" ON "ListedDerivative_identifier" (identifier_id);
 CREATE INDEX "ix_ListedDerivative_identifier_ListedDerivative_id" ON "ListedDerivative_identifier" ("ListedDerivative_id");
+CREATE INDEX "ix_ListedDerivative_identifier_identifier_id" ON "ListedDerivative_identifier" (identifier_id);
 
 CREATE TABLE "ListedDerivative_taxonomy" (
 	"ListedDerivative_id" INTEGER,
@@ -14201,8 +14201,8 @@ CREATE TABLE "Loan_identifier" (
 	FOREIGN KEY("Loan_id") REFERENCES "Loan" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "AssetIdentifier" (id)
 );
-CREATE INDEX "ix_Loan_identifier_identifier_id" ON "Loan_identifier" (identifier_id);
 CREATE INDEX "ix_Loan_identifier_Loan_id" ON "Loan_identifier" ("Loan_id");
+CREATE INDEX "ix_Loan_identifier_identifier_id" ON "Loan_identifier" (identifier_id);
 
 CREATE TABLE "Loan_taxonomy" (
 	"Loan_id" INTEGER,
@@ -14261,8 +14261,8 @@ CREATE TABLE "Security_party" (
 	FOREIGN KEY("Security_id") REFERENCES "Security" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_Security_party_Security_id" ON "Security_party" ("Security_id");
 CREATE INDEX "ix_Security_party_party_id" ON "Security_party" (party_id);
+CREATE INDEX "ix_Security_party_Security_id" ON "Security_party" ("Security_id");
 
 CREATE TABLE "Security_ancillaryPartyRole" (
 	"Security_id" INTEGER,
@@ -14290,8 +14290,8 @@ CREATE TABLE "Party_businessUnit" (
 	FOREIGN KEY("Party_id") REFERENCES "Party" (id),
 	FOREIGN KEY("businessUnit_id") REFERENCES "BusinessUnit" (id)
 );
-CREATE INDEX "ix_Party_businessUnit_Party_id" ON "Party_businessUnit" ("Party_id");
 CREATE INDEX "ix_Party_businessUnit_businessUnit_id" ON "Party_businessUnit" ("businessUnit_id");
+CREATE INDEX "ix_Party_businessUnit_Party_id" ON "Party_businessUnit" ("Party_id");
 
 CREATE TABLE "Party_personRole" (
 	"Party_id" INTEGER,
@@ -14300,8 +14300,8 @@ CREATE TABLE "Party_personRole" (
 	FOREIGN KEY("Party_id") REFERENCES "Party" (id),
 	FOREIGN KEY("personRole_id") REFERENCES "NaturalPersonRole" (id)
 );
-CREATE INDEX "ix_Party_personRole_personRole_id" ON "Party_personRole" ("personRole_id");
 CREATE INDEX "ix_Party_personRole_Party_id" ON "Party_personRole" ("Party_id");
+CREATE INDEX "ix_Party_personRole_personRole_id" ON "Party_personRole" ("personRole_id");
 
 CREATE TABLE "PartyChangeInstruction_tradeId" (
 	"PartyChangeInstruction_id" INTEGER,
@@ -14310,8 +14310,8 @@ CREATE TABLE "PartyChangeInstruction_tradeId" (
 	FOREIGN KEY("PartyChangeInstruction_id") REFERENCES "PartyChangeInstruction" (id),
 	FOREIGN KEY("tradeId_id") REFERENCES "TradeIdentifier" (id)
 );
-CREATE INDEX "ix_PartyChangeInstruction_tradeId_PartyChangeInstruction_id" ON "PartyChangeInstruction_tradeId" ("PartyChangeInstruction_id");
 CREATE INDEX "ix_PartyChangeInstruction_tradeId_tradeId_id" ON "PartyChangeInstruction_tradeId" ("tradeId_id");
+CREATE INDEX "ix_PartyChangeInstruction_tradeId_PartyChangeInstruction_id" ON "PartyChangeInstruction_tradeId" ("PartyChangeInstruction_id");
 
 CREATE TABLE "ReturnInstruction_quantity" (
 	"ReturnInstruction_id" INTEGER,
@@ -14320,8 +14320,8 @@ CREATE TABLE "ReturnInstruction_quantity" (
 	FOREIGN KEY("ReturnInstruction_id") REFERENCES "ReturnInstruction" (id),
 	FOREIGN KEY(quantity_id) REFERENCES "Quantity" (id)
 );
-CREATE INDEX "ix_ReturnInstruction_quantity_quantity_id" ON "ReturnInstruction_quantity" (quantity_id);
 CREATE INDEX "ix_ReturnInstruction_quantity_ReturnInstruction_id" ON "ReturnInstruction_quantity" ("ReturnInstruction_id");
+CREATE INDEX "ix_ReturnInstruction_quantity_quantity_id" ON "ReturnInstruction_quantity" (quantity_id);
 
 CREATE TABLE "AssetFloatingRateIndex_identifier" (
 	"AssetFloatingRateIndex_id" INTEGER,
@@ -14350,8 +14350,8 @@ CREATE TABLE "AssetFloatingRateIndex_party" (
 	FOREIGN KEY("AssetFloatingRateIndex_id") REFERENCES "AssetFloatingRateIndex" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_AssetFloatingRateIndex_party_party_id" ON "AssetFloatingRateIndex_party" (party_id);
 CREATE INDEX "ix_AssetFloatingRateIndex_party_AssetFloatingRateIndex_id" ON "AssetFloatingRateIndex_party" ("AssetFloatingRateIndex_id");
+CREATE INDEX "ix_AssetFloatingRateIndex_party_party_id" ON "AssetFloatingRateIndex_party" (party_id);
 
 CREATE TABLE "AssetFloatingRateIndex_ancillaryPartyRole" (
 	"AssetFloatingRateIndex_id" INTEGER,
@@ -14360,8 +14360,8 @@ CREATE TABLE "AssetFloatingRateIndex_ancillaryPartyRole" (
 	FOREIGN KEY("AssetFloatingRateIndex_id") REFERENCES "AssetFloatingRateIndex" (id),
 	FOREIGN KEY("ancillaryPartyRole_id") REFERENCES "AssetAncillaryPartyRole" (id)
 );
-CREATE INDEX "ix_AssetFloatingRateIndex_ancillaryPartyRole_AssetFloatingRateIndex_id" ON "AssetFloatingRateIndex_ancillaryPartyRole" ("AssetFloatingRateIndex_id");
 CREATE INDEX "ix_AssetFloatingRateIndex_ancillaryPartyRole_ancillaryPartyRole_id" ON "AssetFloatingRateIndex_ancillaryPartyRole" ("ancillaryPartyRole_id");
+CREATE INDEX "ix_AssetFloatingRateIndex_ancillaryPartyRole_AssetFloatingRateIndex_id" ON "AssetFloatingRateIndex_ancillaryPartyRole" ("AssetFloatingRateIndex_id");
 
 CREATE TABLE "Basket_identifier" (
 	"Basket_id" INTEGER,
@@ -14370,8 +14370,8 @@ CREATE TABLE "Basket_identifier" (
 	FOREIGN KEY("Basket_id") REFERENCES "Basket" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "AssetIdentifier" (id)
 );
-CREATE INDEX "ix_Basket_identifier_Basket_id" ON "Basket_identifier" ("Basket_id");
 CREATE INDEX "ix_Basket_identifier_identifier_id" ON "Basket_identifier" (identifier_id);
+CREATE INDEX "ix_Basket_identifier_Basket_id" ON "Basket_identifier" ("Basket_id");
 
 CREATE TABLE "Basket_taxonomy" (
 	"Basket_id" INTEGER,
@@ -14380,8 +14380,8 @@ CREATE TABLE "Basket_taxonomy" (
 	FOREIGN KEY("Basket_id") REFERENCES "Basket" (id),
 	FOREIGN KEY(taxonomy_id) REFERENCES "Taxonomy" (id)
 );
-CREATE INDEX "ix_Basket_taxonomy_Basket_id" ON "Basket_taxonomy" ("Basket_id");
 CREATE INDEX "ix_Basket_taxonomy_taxonomy_id" ON "Basket_taxonomy" (taxonomy_id);
+CREATE INDEX "ix_Basket_taxonomy_Basket_id" ON "Basket_taxonomy" ("Basket_id");
 
 CREATE TABLE "Basket_party" (
 	"Basket_id" INTEGER,
@@ -14390,8 +14390,8 @@ CREATE TABLE "Basket_party" (
 	FOREIGN KEY("Basket_id") REFERENCES "Basket" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_Basket_party_party_id" ON "Basket_party" (party_id);
 CREATE INDEX "ix_Basket_party_Basket_id" ON "Basket_party" ("Basket_id");
+CREATE INDEX "ix_Basket_party_party_id" ON "Basket_party" (party_id);
 
 CREATE TABLE "Basket_ancillaryPartyRole" (
 	"Basket_id" INTEGER,
@@ -14410,8 +14410,8 @@ CREATE TABLE "CreditIndex_identifier" (
 	FOREIGN KEY("CreditIndex_id") REFERENCES "CreditIndex" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "AssetIdentifier" (id)
 );
-CREATE INDEX "ix_CreditIndex_identifier_CreditIndex_id" ON "CreditIndex_identifier" ("CreditIndex_id");
 CREATE INDEX "ix_CreditIndex_identifier_identifier_id" ON "CreditIndex_identifier" (identifier_id);
+CREATE INDEX "ix_CreditIndex_identifier_CreditIndex_id" ON "CreditIndex_identifier" ("CreditIndex_id");
 
 CREATE TABLE "CreditIndex_taxonomy" (
 	"CreditIndex_id" INTEGER,
@@ -14430,8 +14430,8 @@ CREATE TABLE "CreditIndex_party" (
 	FOREIGN KEY("CreditIndex_id") REFERENCES "CreditIndex" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_CreditIndex_party_CreditIndex_id" ON "CreditIndex_party" ("CreditIndex_id");
 CREATE INDEX "ix_CreditIndex_party_party_id" ON "CreditIndex_party" (party_id);
+CREATE INDEX "ix_CreditIndex_party_CreditIndex_id" ON "CreditIndex_party" ("CreditIndex_id");
 
 CREATE TABLE "CreditIndex_ancillaryPartyRole" (
 	"CreditIndex_id" INTEGER,
@@ -14450,8 +14450,8 @@ CREATE TABLE "EquityIndex_identifier" (
 	FOREIGN KEY("EquityIndex_id") REFERENCES "EquityIndex" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "AssetIdentifier" (id)
 );
-CREATE INDEX "ix_EquityIndex_identifier_identifier_id" ON "EquityIndex_identifier" (identifier_id);
 CREATE INDEX "ix_EquityIndex_identifier_EquityIndex_id" ON "EquityIndex_identifier" ("EquityIndex_id");
+CREATE INDEX "ix_EquityIndex_identifier_identifier_id" ON "EquityIndex_identifier" (identifier_id);
 
 CREATE TABLE "EquityIndex_taxonomy" (
 	"EquityIndex_id" INTEGER,
@@ -14500,8 +14500,8 @@ CREATE TABLE "ForeignExchangeRateIndex_taxonomy" (
 	FOREIGN KEY("ForeignExchangeRateIndex_id") REFERENCES "ForeignExchangeRateIndex" (id),
 	FOREIGN KEY(taxonomy_id) REFERENCES "Taxonomy" (id)
 );
-CREATE INDEX "ix_ForeignExchangeRateIndex_taxonomy_taxonomy_id" ON "ForeignExchangeRateIndex_taxonomy" (taxonomy_id);
 CREATE INDEX "ix_ForeignExchangeRateIndex_taxonomy_ForeignExchangeRateIndex_id" ON "ForeignExchangeRateIndex_taxonomy" ("ForeignExchangeRateIndex_id");
+CREATE INDEX "ix_ForeignExchangeRateIndex_taxonomy_taxonomy_id" ON "ForeignExchangeRateIndex_taxonomy" (taxonomy_id);
 
 CREATE TABLE "ForeignExchangeRateIndex_party" (
 	"ForeignExchangeRateIndex_id" INTEGER,
@@ -14510,8 +14510,8 @@ CREATE TABLE "ForeignExchangeRateIndex_party" (
 	FOREIGN KEY("ForeignExchangeRateIndex_id") REFERENCES "ForeignExchangeRateIndex" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_ForeignExchangeRateIndex_party_ForeignExchangeRateIndex_id" ON "ForeignExchangeRateIndex_party" ("ForeignExchangeRateIndex_id");
 CREATE INDEX "ix_ForeignExchangeRateIndex_party_party_id" ON "ForeignExchangeRateIndex_party" (party_id);
+CREATE INDEX "ix_ForeignExchangeRateIndex_party_ForeignExchangeRateIndex_id" ON "ForeignExchangeRateIndex_party" ("ForeignExchangeRateIndex_id");
 
 CREATE TABLE "ForeignExchangeRateIndex_ancillaryPartyRole" (
 	"ForeignExchangeRateIndex_id" INTEGER,
@@ -14520,8 +14520,8 @@ CREATE TABLE "ForeignExchangeRateIndex_ancillaryPartyRole" (
 	FOREIGN KEY("ForeignExchangeRateIndex_id") REFERENCES "ForeignExchangeRateIndex" (id),
 	FOREIGN KEY("ancillaryPartyRole_id") REFERENCES "AssetAncillaryPartyRole" (id)
 );
-CREATE INDEX "ix_ForeignExchangeRateIndex_ancillaryPartyRole_ForeignExchangeRateIndex_id" ON "ForeignExchangeRateIndex_ancillaryPartyRole" ("ForeignExchangeRateIndex_id");
 CREATE INDEX "ix_ForeignExchangeRateIndex_ancillaryPartyRole_ancillaryPartyRole_id" ON "ForeignExchangeRateIndex_ancillaryPartyRole" ("ancillaryPartyRole_id");
+CREATE INDEX "ix_ForeignExchangeRateIndex_ancillaryPartyRole_ForeignExchangeRateIndex_id" ON "ForeignExchangeRateIndex_ancillaryPartyRole" ("ForeignExchangeRateIndex_id");
 
 CREATE TABLE "IndexBase_identifier" (
 	"IndexBase_id" INTEGER,
@@ -14540,8 +14540,8 @@ CREATE TABLE "IndexBase_taxonomy" (
 	FOREIGN KEY("IndexBase_id") REFERENCES "IndexBase" (id),
 	FOREIGN KEY(taxonomy_id) REFERENCES "Taxonomy" (id)
 );
-CREATE INDEX "ix_IndexBase_taxonomy_IndexBase_id" ON "IndexBase_taxonomy" ("IndexBase_id");
 CREATE INDEX "ix_IndexBase_taxonomy_taxonomy_id" ON "IndexBase_taxonomy" (taxonomy_id);
+CREATE INDEX "ix_IndexBase_taxonomy_IndexBase_id" ON "IndexBase_taxonomy" ("IndexBase_id");
 
 CREATE TABLE "IndexBase_party" (
 	"IndexBase_id" INTEGER,
@@ -14550,8 +14550,8 @@ CREATE TABLE "IndexBase_party" (
 	FOREIGN KEY("IndexBase_id") REFERENCES "IndexBase" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_IndexBase_party_party_id" ON "IndexBase_party" (party_id);
 CREATE INDEX "ix_IndexBase_party_IndexBase_id" ON "IndexBase_party" ("IndexBase_id");
+CREATE INDEX "ix_IndexBase_party_party_id" ON "IndexBase_party" (party_id);
 
 CREATE TABLE "IndexBase_ancillaryPartyRole" (
 	"IndexBase_id" INTEGER,
@@ -14560,8 +14560,8 @@ CREATE TABLE "IndexBase_ancillaryPartyRole" (
 	FOREIGN KEY("IndexBase_id") REFERENCES "IndexBase" (id),
 	FOREIGN KEY("ancillaryPartyRole_id") REFERENCES "AssetAncillaryPartyRole" (id)
 );
-CREATE INDEX "ix_IndexBase_ancillaryPartyRole_IndexBase_id" ON "IndexBase_ancillaryPartyRole" ("IndexBase_id");
 CREATE INDEX "ix_IndexBase_ancillaryPartyRole_ancillaryPartyRole_id" ON "IndexBase_ancillaryPartyRole" ("ancillaryPartyRole_id");
+CREATE INDEX "ix_IndexBase_ancillaryPartyRole_IndexBase_id" ON "IndexBase_ancillaryPartyRole" ("IndexBase_id");
 
 CREATE TABLE "InflationIndex_identifier" (
 	"InflationIndex_id" INTEGER,
@@ -14580,8 +14580,8 @@ CREATE TABLE "InflationIndex_taxonomy" (
 	FOREIGN KEY("InflationIndex_id") REFERENCES "InflationIndex" (id),
 	FOREIGN KEY(taxonomy_id) REFERENCES "Taxonomy" (id)
 );
-CREATE INDEX "ix_InflationIndex_taxonomy_InflationIndex_id" ON "InflationIndex_taxonomy" ("InflationIndex_id");
 CREATE INDEX "ix_InflationIndex_taxonomy_taxonomy_id" ON "InflationIndex_taxonomy" (taxonomy_id);
+CREATE INDEX "ix_InflationIndex_taxonomy_InflationIndex_id" ON "InflationIndex_taxonomy" ("InflationIndex_id");
 
 CREATE TABLE "InflationIndex_party" (
 	"InflationIndex_id" INTEGER,
@@ -14590,8 +14590,8 @@ CREATE TABLE "InflationIndex_party" (
 	FOREIGN KEY("InflationIndex_id") REFERENCES "InflationIndex" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_InflationIndex_party_party_id" ON "InflationIndex_party" (party_id);
 CREATE INDEX "ix_InflationIndex_party_InflationIndex_id" ON "InflationIndex_party" ("InflationIndex_id");
+CREATE INDEX "ix_InflationIndex_party_party_id" ON "InflationIndex_party" (party_id);
 
 CREATE TABLE "InflationIndex_ancillaryPartyRole" (
 	"InflationIndex_id" INTEGER,
@@ -14600,8 +14600,8 @@ CREATE TABLE "InflationIndex_ancillaryPartyRole" (
 	FOREIGN KEY("InflationIndex_id") REFERENCES "InflationIndex" (id),
 	FOREIGN KEY("ancillaryPartyRole_id") REFERENCES "AssetAncillaryPartyRole" (id)
 );
-CREATE INDEX "ix_InflationIndex_ancillaryPartyRole_InflationIndex_id" ON "InflationIndex_ancillaryPartyRole" ("InflationIndex_id");
 CREATE INDEX "ix_InflationIndex_ancillaryPartyRole_ancillaryPartyRole_id" ON "InflationIndex_ancillaryPartyRole" ("ancillaryPartyRole_id");
+CREATE INDEX "ix_InflationIndex_ancillaryPartyRole_InflationIndex_id" ON "InflationIndex_ancillaryPartyRole" ("InflationIndex_id");
 
 CREATE TABLE "Money_datedValue" (
 	"Money_id" INTEGER,
@@ -14620,8 +14620,8 @@ CREATE TABLE "OtherIndex_identifier" (
 	FOREIGN KEY("OtherIndex_id") REFERENCES "OtherIndex" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "AssetIdentifier" (id)
 );
-CREATE INDEX "ix_OtherIndex_identifier_OtherIndex_id" ON "OtherIndex_identifier" ("OtherIndex_id");
 CREATE INDEX "ix_OtherIndex_identifier_identifier_id" ON "OtherIndex_identifier" (identifier_id);
+CREATE INDEX "ix_OtherIndex_identifier_OtherIndex_id" ON "OtherIndex_identifier" ("OtherIndex_id");
 
 CREATE TABLE "OtherIndex_taxonomy" (
 	"OtherIndex_id" INTEGER,
@@ -14630,8 +14630,8 @@ CREATE TABLE "OtherIndex_taxonomy" (
 	FOREIGN KEY("OtherIndex_id") REFERENCES "OtherIndex" (id),
 	FOREIGN KEY(taxonomy_id) REFERENCES "Taxonomy" (id)
 );
-CREATE INDEX "ix_OtherIndex_taxonomy_OtherIndex_id" ON "OtherIndex_taxonomy" ("OtherIndex_id");
 CREATE INDEX "ix_OtherIndex_taxonomy_taxonomy_id" ON "OtherIndex_taxonomy" (taxonomy_id);
+CREATE INDEX "ix_OtherIndex_taxonomy_OtherIndex_id" ON "OtherIndex_taxonomy" ("OtherIndex_id");
 
 CREATE TABLE "OtherIndex_party" (
 	"OtherIndex_id" INTEGER,
@@ -14640,8 +14640,8 @@ CREATE TABLE "OtherIndex_party" (
 	FOREIGN KEY("OtherIndex_id") REFERENCES "OtherIndex" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_OtherIndex_party_party_id" ON "OtherIndex_party" (party_id);
 CREATE INDEX "ix_OtherIndex_party_OtherIndex_id" ON "OtherIndex_party" ("OtherIndex_id");
+CREATE INDEX "ix_OtherIndex_party_party_id" ON "OtherIndex_party" (party_id);
 
 CREATE TABLE "OtherIndex_ancillaryPartyRole" (
 	"OtherIndex_id" INTEGER,
@@ -14660,8 +14660,8 @@ CREATE TABLE "FloatingRateIndexCalculationDefaults_fixing" (
 	FOREIGN KEY("FloatingRateIndexCalculationDefaults_id") REFERENCES "FloatingRateIndexCalculationDefaults" (id),
 	FOREIGN KEY(fixing_id) REFERENCES "FloatingRateIndexFixingDetails" (id)
 );
-CREATE INDEX "ix_FloatingRateIndexCalculationDefaults_fixing_FloatingRateIndexCalculationDefaults_id" ON "FloatingRateIndexCalculationDefaults_fixing" ("FloatingRateIndexCalculationDefaults_id");
 CREATE INDEX "ix_FloatingRateIndexCalculationDefaults_fixing_fixing_id" ON "FloatingRateIndexCalculationDefaults_fixing" (fixing_id);
+CREATE INDEX "ix_FloatingRateIndexCalculationDefaults_fixing_FloatingRateIndexCalculationDefaults_id" ON "FloatingRateIndexCalculationDefaults_fixing" ("FloatingRateIndexCalculationDefaults_id");
 
 CREATE TABLE "FloatingRateIndexMap_index" (
 	"FloatingRateIndexMap_id" INTEGER,
@@ -14669,8 +14669,8 @@ CREATE TABLE "FloatingRateIndexMap_index" (
 	PRIMARY KEY ("FloatingRateIndexMap_id", "index"),
 	FOREIGN KEY("FloatingRateIndexMap_id") REFERENCES "FloatingRateIndexMap" (id)
 );
-CREATE INDEX "ix_FloatingRateIndexMap_index_index" ON "FloatingRateIndexMap_index" ("index");
 CREATE INDEX "ix_FloatingRateIndexMap_index_FloatingRateIndexMap_id" ON "FloatingRateIndexMap_index" ("FloatingRateIndexMap_id");
+CREATE INDEX "ix_FloatingRateIndexMap_index_index" ON "FloatingRateIndexMap_index" ("index");
 
 CREATE TABLE "ObservationSchedule_observationDate" (
 	"ObservationSchedule_id" INTEGER,
@@ -14679,8 +14679,8 @@ CREATE TABLE "ObservationSchedule_observationDate" (
 	FOREIGN KEY("ObservationSchedule_id") REFERENCES "ObservationSchedule" (id),
 	FOREIGN KEY("observationDate_id") REFERENCES "ObservationDate" (id)
 );
-CREATE INDEX "ix_ObservationSchedule_observationDate_observationDate_id" ON "ObservationSchedule_observationDate" ("observationDate_id");
 CREATE INDEX "ix_ObservationSchedule_observationDate_ObservationSchedule_id" ON "ObservationSchedule_observationDate" ("ObservationSchedule_id");
+CREATE INDEX "ix_ObservationSchedule_observationDate_observationDate_id" ON "ObservationSchedule_observationDate" ("observationDate_id");
 
 CREATE TABLE "ParametricDates_dayOfWeek" (
 	"ParametricDates_id" INTEGER,
@@ -14698,8 +14698,8 @@ CREATE TABLE "LegalAgreementBase_identifier" (
 	FOREIGN KEY("LegalAgreementBase_id") REFERENCES "LegalAgreementBase" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_LegalAgreementBase_identifier_identifier_id" ON "LegalAgreementBase_identifier" (identifier_id);
 CREATE INDEX "ix_LegalAgreementBase_identifier_LegalAgreementBase_id" ON "LegalAgreementBase_identifier" ("LegalAgreementBase_id");
+CREATE INDEX "ix_LegalAgreementBase_identifier_identifier_id" ON "LegalAgreementBase_identifier" (identifier_id);
 
 CREATE TABLE "LegalAgreementBase_contractualParty" (
 	"LegalAgreementBase_id" INTEGER,
@@ -14708,8 +14708,8 @@ CREATE TABLE "LegalAgreementBase_contractualParty" (
 	FOREIGN KEY("LegalAgreementBase_id") REFERENCES "LegalAgreementBase" (id),
 	FOREIGN KEY("contractualParty_id") REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_LegalAgreementBase_contractualParty_LegalAgreementBase_id" ON "LegalAgreementBase_contractualParty" ("LegalAgreementBase_id");
 CREATE INDEX "ix_LegalAgreementBase_contractualParty_contractualParty_id" ON "LegalAgreementBase_contractualParty" ("contractualParty_id");
+CREATE INDEX "ix_LegalAgreementBase_contractualParty_LegalAgreementBase_id" ON "LegalAgreementBase_contractualParty" ("LegalAgreementBase_id");
 
 CREATE TABLE "LegalAgreementBase_otherParty" (
 	"LegalAgreementBase_id" INTEGER,
@@ -14718,8 +14718,8 @@ CREATE TABLE "LegalAgreementBase_otherParty" (
 	FOREIGN KEY("LegalAgreementBase_id") REFERENCES "LegalAgreementBase" (id),
 	FOREIGN KEY("otherParty_id") REFERENCES "PartyRole" (id)
 );
-CREATE INDEX "ix_LegalAgreementBase_otherParty_LegalAgreementBase_id" ON "LegalAgreementBase_otherParty" ("LegalAgreementBase_id");
 CREATE INDEX "ix_LegalAgreementBase_otherParty_otherParty_id" ON "LegalAgreementBase_otherParty" ("otherParty_id");
+CREATE INDEX "ix_LegalAgreementBase_otherParty_LegalAgreementBase_id" ON "LegalAgreementBase_otherParty" ("LegalAgreementBase_id");
 
 CREATE TABLE "LegalAgreementBase_attachment" (
 	"LegalAgreementBase_id" INTEGER,
@@ -14738,8 +14738,8 @@ CREATE TABLE "CreditLimitInformation_limitApplicable" (
 	FOREIGN KEY("CreditLimitInformation_id") REFERENCES "CreditLimitInformation" (id),
 	FOREIGN KEY("limitApplicable_id") REFERENCES "LimitApplicableExtended" (id)
 );
-CREATE INDEX "ix_CreditLimitInformation_limitApplicable_limitApplicable_id" ON "CreditLimitInformation_limitApplicable" ("limitApplicable_id");
 CREATE INDEX "ix_CreditLimitInformation_limitApplicable_CreditLimitInformation_id" ON "CreditLimitInformation_limitApplicable" ("CreditLimitInformation_id");
+CREATE INDEX "ix_CreditLimitInformation_limitApplicable_limitApplicable_id" ON "CreditLimitInformation_limitApplicable" ("limitApplicable_id");
 
 CREATE TABLE "CreditSupportObligationsVariationMargin_majorCurrency" (
 	"CreditSupportObligationsVariationMargin_id" INTEGER,
@@ -14747,8 +14747,8 @@ CREATE TABLE "CreditSupportObligationsVariationMargin_majorCurrency" (
 	PRIMARY KEY ("CreditSupportObligationsVariationMargin_id", "majorCurrency"),
 	FOREIGN KEY("CreditSupportObligationsVariationMargin_id") REFERENCES "CreditSupportObligationsVariationMargin" (id)
 );
-CREATE INDEX "ix_CreditSupportObligationsVariationMargin_majorCurrency_CreditSupportObligationsVariationMargin_id" ON "CreditSupportObligationsVariationMargin_majorCurrency" ("CreditSupportObligationsVariationMargin_id");
 CREATE INDEX "ix_CreditSupportObligationsVariationMargin_majorCurrency_majorCurrency" ON "CreditSupportObligationsVariationMargin_majorCurrency" ("majorCurrency");
+CREATE INDEX "ix_CreditSupportObligationsVariationMargin_majorCurrency_CreditSupportObligationsVariationMargin_id" ON "CreditSupportObligationsVariationMargin_majorCurrency" ("CreditSupportObligationsVariationMargin_id");
 
 CREATE TABLE "EligibleCollateralElection_eligibleCollateral" (
 	"EligibleCollateralElection_id" INTEGER,
@@ -14757,8 +14757,8 @@ CREATE TABLE "EligibleCollateralElection_eligibleCollateral" (
 	FOREIGN KEY("EligibleCollateralElection_id") REFERENCES "EligibleCollateralElection" (id),
 	FOREIGN KEY("eligibleCollateral_id") REFERENCES "EligibleCollateralCriteria" (id)
 );
-CREATE INDEX "ix_EligibleCollateralElection_eligibleCollateral_eligibleCollateral_id" ON "EligibleCollateralElection_eligibleCollateral" ("eligibleCollateral_id");
 CREATE INDEX "ix_EligibleCollateralElection_eligibleCollateral_EligibleCollateralElection_id" ON "EligibleCollateralElection_eligibleCollateral" ("EligibleCollateralElection_id");
+CREATE INDEX "ix_EligibleCollateralElection_eligibleCollateral_eligibleCollateral_id" ON "EligibleCollateralElection_eligibleCollateral" ("eligibleCollateral_id");
 
 CREATE TABLE "PostingObligationsElection_eligibleCollateral" (
 	"PostingObligationsElection_id" INTEGER,
@@ -14777,8 +14777,8 @@ CREATE TABLE "RatingAgencyAmount_ratingVariableSet" (
 	FOREIGN KEY("RatingAgencyAmount_id") REFERENCES "RatingAgencyAmount" (id),
 	FOREIGN KEY("ratingVariableSet_id") REFERENCES "CreditNotation" (id)
 );
-CREATE INDEX "ix_RatingAgencyAmount_ratingVariableSet_ratingVariableSet_id" ON "RatingAgencyAmount_ratingVariableSet" ("ratingVariableSet_id");
 CREATE INDEX "ix_RatingAgencyAmount_ratingVariableSet_RatingAgencyAmount_id" ON "RatingAgencyAmount_ratingVariableSet" ("RatingAgencyAmount_id");
+CREATE INDEX "ix_RatingAgencyAmount_ratingVariableSet_ratingVariableSet_id" ON "RatingAgencyAmount_ratingVariableSet" ("ratingVariableSet_id");
 
 CREATE TABLE "RatingMultiplier_ratingVariableSet" (
 	"RatingMultiplier_id" INTEGER,
@@ -14787,8 +14787,8 @@ CREATE TABLE "RatingMultiplier_ratingVariableSet" (
 	FOREIGN KEY("RatingMultiplier_id") REFERENCES "RatingMultiplier" (id),
 	FOREIGN KEY("ratingVariableSet_id") REFERENCES "CreditNotation" (id)
 );
-CREATE INDEX "ix_RatingMultiplier_ratingVariableSet_RatingMultiplier_id" ON "RatingMultiplier_ratingVariableSet" ("RatingMultiplier_id");
 CREATE INDEX "ix_RatingMultiplier_ratingVariableSet_ratingVariableSet_id" ON "RatingMultiplier_ratingVariableSet" ("ratingVariableSet_id");
+CREATE INDEX "ix_RatingMultiplier_ratingVariableSet_RatingMultiplier_id" ON "RatingMultiplier_ratingVariableSet" ("RatingMultiplier_id");
 
 CREATE TABLE "SensitivityMethodologies_partyElection" (
 	"SensitivityMethodologies_id" INTEGER,
@@ -14797,8 +14797,8 @@ CREATE TABLE "SensitivityMethodologies_partyElection" (
 	FOREIGN KEY("SensitivityMethodologies_id") REFERENCES "SensitivityMethodologies" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "SensitivityMethodologiesPartyElection" (id)
 );
-CREATE INDEX "ix_SensitivityMethodologies_partyElection_SensitivityMethodologies_id" ON "SensitivityMethodologies_partyElection" ("SensitivityMethodologies_id");
 CREATE INDEX "ix_SensitivityMethodologies_partyElection_partyElection_id" ON "SensitivityMethodologies_partyElection" ("partyElection_id");
+CREATE INDEX "ix_SensitivityMethodologies_partyElection_SensitivityMethodologies_id" ON "SensitivityMethodologies_partyElection" ("SensitivityMethodologies_id");
 
 CREATE TABLE "MasterAgreement_specifiedEntities" (
 	"MasterAgreement_id" INTEGER,
@@ -14807,8 +14807,8 @@ CREATE TABLE "MasterAgreement_specifiedEntities" (
 	FOREIGN KEY("MasterAgreement_id") REFERENCES "MasterAgreement" (id),
 	FOREIGN KEY("specifiedEntities_id") REFERENCES "SpecifiedEntities" (id)
 );
-CREATE INDEX "ix_MasterAgreement_specifiedEntities_specifiedEntities_id" ON "MasterAgreement_specifiedEntities" ("specifiedEntities_id");
 CREATE INDEX "ix_MasterAgreement_specifiedEntities_MasterAgreement_id" ON "MasterAgreement_specifiedEntities" ("MasterAgreement_id");
+CREATE INDEX "ix_MasterAgreement_specifiedEntities_specifiedEntities_id" ON "MasterAgreement_specifiedEntities" ("specifiedEntities_id");
 
 CREATE TABLE "EquityAdditionalTerms_determinationTerms" (
 	"EquityAdditionalTerms_id" INTEGER,
@@ -14836,8 +14836,8 @@ CREATE TABLE "CollateralInterestHandlingParameters_paymentBusinessCenter" (
 	PRIMARY KEY ("CollateralInterestHandlingParameters_id", "paymentBusinessCenter"),
 	FOREIGN KEY("CollateralInterestHandlingParameters_id") REFERENCES "CollateralInterestHandlingParameters" (id)
 );
-CREATE INDEX "ix_CollateralInterestHandlingParameters_paymentBusinessCenter_CollateralInterestHandlingParameters_id" ON "CollateralInterestHandlingParameters_paymentBusinessCenter" ("CollateralInterestHandlingParameters_id");
 CREATE INDEX "ix_CollateralInterestHandlingParameters_paymentBusinessCenter_paymentBusinessCenter" ON "CollateralInterestHandlingParameters_paymentBusinessCenter" ("paymentBusinessCenter");
+CREATE INDEX "ix_CollateralInterestHandlingParameters_paymentBusinessCenter_CollateralInterestHandlingParameters_id" ON "CollateralInterestHandlingParameters_paymentBusinessCenter" ("CollateralInterestHandlingParameters_id");
 
 CREATE TABLE "CollateralProvisions_eligibleCollateral" (
 	"CollateralProvisions_id" INTEGER,
@@ -14855,8 +14855,8 @@ CREATE TABLE "ConcentrationLimitCriteria_appliesTo" (
 	PRIMARY KEY ("ConcentrationLimitCriteria_id", "appliesTo"),
 	FOREIGN KEY("ConcentrationLimitCriteria_id") REFERENCES "ConcentrationLimitCriteria" (id)
 );
-CREATE INDEX "ix_ConcentrationLimitCriteria_appliesTo_ConcentrationLimitCriteria_id" ON "ConcentrationLimitCriteria_appliesTo" ("ConcentrationLimitCriteria_id");
 CREATE INDEX "ix_ConcentrationLimitCriteria_appliesTo_appliesTo" ON "ConcentrationLimitCriteria_appliesTo" ("appliesTo");
+CREATE INDEX "ix_ConcentrationLimitCriteria_appliesTo_ConcentrationLimitCriteria_id" ON "ConcentrationLimitCriteria_appliesTo" ("ConcentrationLimitCriteria_id");
 
 CREATE TABLE "EligibleCollateralCriteria_appliesTo" (
 	"EligibleCollateralCriteria_id" INTEGER,
@@ -14884,8 +14884,8 @@ CREATE TABLE "ShapingProvision_shapeSchedule" (
 	FOREIGN KEY("ShapingProvision_id") REFERENCES "ShapingProvision" (id),
 	FOREIGN KEY("shapeSchedule_id") REFERENCES "Money" (id)
 );
-CREATE INDEX "ix_ShapingProvision_shapeSchedule_ShapingProvision_id" ON "ShapingProvision_shapeSchedule" ("ShapingProvision_id");
 CREATE INDEX "ix_ShapingProvision_shapeSchedule_shapeSchedule_id" ON "ShapingProvision_shapeSchedule" ("shapeSchedule_id");
+CREATE INDEX "ix_ShapingProvision_shapeSchedule_ShapingProvision_id" ON "ShapingProvision_shapeSchedule" ("ShapingProvision_id");
 
 CREATE TABLE "Quanto_fxRate" (
 	"Quanto_id" INTEGER,
@@ -15591,8 +15591,8 @@ CREATE TABLE "FloatingRateIndexMappings_mapsFrom" (
 	FOREIGN KEY("FloatingRateIndexMappings_id") REFERENCES "FloatingRateIndexMappings" (id),
 	FOREIGN KEY("mapsFrom_id") REFERENCES "FloatingRateIndexMap" (id)
 );
-CREATE INDEX "ix_FloatingRateIndexMappings_mapsFrom_mapsFrom_id" ON "FloatingRateIndexMappings_mapsFrom" ("mapsFrom_id");
 CREATE INDEX "ix_FloatingRateIndexMappings_mapsFrom_FloatingRateIndexMappings_id" ON "FloatingRateIndexMappings_mapsFrom" ("FloatingRateIndexMappings_id");
+CREATE INDEX "ix_FloatingRateIndexMappings_mapsFrom_mapsFrom_id" ON "FloatingRateIndexMappings_mapsFrom" ("mapsFrom_id");
 
 CREATE TABLE "PaymentCalculationPeriod_calculationPeriod" (
 	"PaymentCalculationPeriod_id" INTEGER,
@@ -15601,8 +15601,8 @@ CREATE TABLE "PaymentCalculationPeriod_calculationPeriod" (
 	FOREIGN KEY("PaymentCalculationPeriod_id") REFERENCES "PaymentCalculationPeriod" (id),
 	FOREIGN KEY("calculationPeriod_id") REFERENCES "CalculationPeriod" (id)
 );
-CREATE INDEX "ix_PaymentCalculationPeriod_calculationPeriod_calculationPeriod_id" ON "PaymentCalculationPeriod_calculationPeriod" ("calculationPeriod_id");
 CREATE INDEX "ix_PaymentCalculationPeriod_calculationPeriod_PaymentCalculationPeriod_id" ON "PaymentCalculationPeriod_calculationPeriod" ("PaymentCalculationPeriod_id");
+CREATE INDEX "ix_PaymentCalculationPeriod_calculationPeriod_calculationPeriod_id" ON "PaymentCalculationPeriod_calculationPeriod" ("calculationPeriod_id");
 
 CREATE TABLE "Inventory_inventoryRecord" (
 	"Inventory_id" INTEGER,
@@ -15611,8 +15611,8 @@ CREATE TABLE "Inventory_inventoryRecord" (
 	FOREIGN KEY("Inventory_id") REFERENCES "Inventory" (id),
 	FOREIGN KEY("inventoryRecord_id") REFERENCES "InventoryRecord" (id)
 );
-CREATE INDEX "ix_Inventory_inventoryRecord_inventoryRecord_id" ON "Inventory_inventoryRecord" ("inventoryRecord_id");
 CREATE INDEX "ix_Inventory_inventoryRecord_Inventory_id" ON "Inventory_inventoryRecord" ("Inventory_id");
+CREATE INDEX "ix_Inventory_inventoryRecord_inventoryRecord_id" ON "Inventory_inventoryRecord" ("inventoryRecord_id");
 
 CREATE TABLE "AllDirectionRating_allDirectionRating" (
 	"AllDirectionRating_id" INTEGER,
@@ -15621,8 +15621,8 @@ CREATE TABLE "AllDirectionRating_allDirectionRating" (
 	FOREIGN KEY("AllDirectionRating_id") REFERENCES "AllDirectionRating" (id),
 	FOREIGN KEY("allDirectionRating_id") REFERENCES "DirectionRatingSet" (id)
 );
-CREATE INDEX "ix_AllDirectionRating_allDirectionRating_allDirectionRating_id" ON "AllDirectionRating_allDirectionRating" ("allDirectionRating_id");
 CREATE INDEX "ix_AllDirectionRating_allDirectionRating_AllDirectionRating_id" ON "AllDirectionRating_allDirectionRating" ("AllDirectionRating_id");
+CREATE INDEX "ix_AllDirectionRating_allDirectionRating_allDirectionRating_id" ON "AllDirectionRating_allDirectionRating" ("allDirectionRating_id");
 
 CREATE TABLE "AnyDirectionRating_anyDirectionRating" (
 	"AnyDirectionRating_id" INTEGER,
@@ -15631,8 +15631,8 @@ CREATE TABLE "AnyDirectionRating_anyDirectionRating" (
 	FOREIGN KEY("AnyDirectionRating_id") REFERENCES "AnyDirectionRating" (id),
 	FOREIGN KEY("anyDirectionRating_id") REFERENCES "DirectionRatingSet" (id)
 );
-CREATE INDEX "ix_AnyDirectionRating_anyDirectionRating_AnyDirectionRating_id" ON "AnyDirectionRating_anyDirectionRating" ("AnyDirectionRating_id");
 CREATE INDEX "ix_AnyDirectionRating_anyDirectionRating_anyDirectionRating_id" ON "AnyDirectionRating_anyDirectionRating" ("anyDirectionRating_id");
+CREATE INDEX "ix_AnyDirectionRating_anyDirectionRating_AnyDirectionRating_id" ON "AnyDirectionRating_anyDirectionRating" ("AnyDirectionRating_id");
 
 CREATE TABLE "CSAIndependentAmount_partyElection" (
 	"CSAIndependentAmount_id" INTEGER,
@@ -15641,8 +15641,8 @@ CREATE TABLE "CSAIndependentAmount_partyElection" (
 	FOREIGN KEY("CSAIndependentAmount_id") REFERENCES "CSAIndependentAmount" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "LegacyIndependentAmountParty" (id)
 );
-CREATE INDEX "ix_CSAIndependentAmount_partyElection_CSAIndependentAmount_id" ON "CSAIndependentAmount_partyElection" ("CSAIndependentAmount_id");
 CREATE INDEX "ix_CSAIndependentAmount_partyElection_partyElection_id" ON "CSAIndependentAmount_partyElection" ("partyElection_id");
+CREATE INDEX "ix_CSAIndependentAmount_partyElection_CSAIndependentAmount_id" ON "CSAIndependentAmount_partyElection" ("CSAIndependentAmount_id");
 
 CREATE TABLE "DirectionRatingMultiplier_variableSet" (
 	"DirectionRatingMultiplier_id" INTEGER,
@@ -15700,8 +15700,8 @@ CREATE TABLE "AssetDeliveryInformation_location" (
 	FOREIGN KEY("AssetDeliveryInformation_id") REFERENCES "AssetDeliveryInformation" (id),
 	FOREIGN KEY(location_id) REFERENCES "LocationIdentifier" (id)
 );
-CREATE INDEX "ix_AssetDeliveryInformation_location_location_id" ON "AssetDeliveryInformation_location" (location_id);
 CREATE INDEX "ix_AssetDeliveryInformation_location_AssetDeliveryInformation_id" ON "AssetDeliveryInformation_location" ("AssetDeliveryInformation_id");
+CREATE INDEX "ix_AssetDeliveryInformation_location_location_id" ON "AssetDeliveryInformation_location" (location_id);
 
 CREATE TABLE "AssetDeliveryInformation_commodityGrade" (
 	"AssetDeliveryInformation_id" INTEGER,
@@ -15709,8 +15709,8 @@ CREATE TABLE "AssetDeliveryInformation_commodityGrade" (
 	PRIMARY KEY ("AssetDeliveryInformation_id", "commodityGrade"),
 	FOREIGN KEY("AssetDeliveryInformation_id") REFERENCES "AssetDeliveryInformation" (id)
 );
-CREATE INDEX "ix_AssetDeliveryInformation_commodityGrade_AssetDeliveryInformation_id" ON "AssetDeliveryInformation_commodityGrade" ("AssetDeliveryInformation_id");
 CREATE INDEX "ix_AssetDeliveryInformation_commodityGrade_commodityGrade" ON "AssetDeliveryInformation_commodityGrade" ("commodityGrade");
+CREATE INDEX "ix_AssetDeliveryInformation_commodityGrade_AssetDeliveryInformation_id" ON "AssetDeliveryInformation_commodityGrade" ("AssetDeliveryInformation_id");
 
 CREATE TABLE "CashflowRepresentation_paymentCalculationPeriod" (
 	"CashflowRepresentation_id" INTEGER,
@@ -15719,8 +15719,8 @@ CREATE TABLE "CashflowRepresentation_paymentCalculationPeriod" (
 	FOREIGN KEY("CashflowRepresentation_id") REFERENCES "CashflowRepresentation" (id),
 	FOREIGN KEY("paymentCalculationPeriod_id") REFERENCES "PaymentCalculationPeriod" (id)
 );
-CREATE INDEX "ix_CashflowRepresentation_paymentCalculationPeriod_paymentCalculationPeriod_id" ON "CashflowRepresentation_paymentCalculationPeriod" ("paymentCalculationPeriod_id");
 CREATE INDEX "ix_CashflowRepresentation_paymentCalculationPeriod_CashflowRepresentation_id" ON "CashflowRepresentation_paymentCalculationPeriod" ("CashflowRepresentation_id");
+CREATE INDEX "ix_CashflowRepresentation_paymentCalculationPeriod_paymentCalculationPeriod_id" ON "CashflowRepresentation_paymentCalculationPeriod" ("paymentCalculationPeriod_id");
 
 CREATE TABLE "StubValue_floatingRate" (
 	"StubValue_id" INTEGER,
@@ -15729,8 +15729,8 @@ CREATE TABLE "StubValue_floatingRate" (
 	FOREIGN KEY("StubValue_id") REFERENCES "StubValue" (id),
 	FOREIGN KEY("floatingRate_id") REFERENCES "StubFloatingRate" (id)
 );
-CREATE INDEX "ix_StubValue_floatingRate_floatingRate_id" ON "StubValue_floatingRate" ("floatingRate_id");
 CREATE INDEX "ix_StubValue_floatingRate_StubValue_id" ON "StubValue_floatingRate" ("StubValue_id");
+CREATE INDEX "ix_StubValue_floatingRate_floatingRate_id" ON "StubValue_floatingRate" ("floatingRate_id");
 
 CREATE TABLE "Collateral_portfolioIdentifier" (
 	"Collateral_id" INTEGER,
@@ -15759,8 +15759,8 @@ CREATE TABLE "PerformancePayout_fxFeature" (
 	FOREIGN KEY("PerformancePayout_id") REFERENCES "PerformancePayout" (id),
 	FOREIGN KEY("fxFeature_id") REFERENCES "FxFeature" (id)
 );
-CREATE INDEX "ix_PerformancePayout_fxFeature_PerformancePayout_id" ON "PerformancePayout_fxFeature" ("PerformancePayout_id");
 CREATE INDEX "ix_PerformancePayout_fxFeature_fxFeature_id" ON "PerformancePayout_fxFeature" ("fxFeature_id");
+CREATE INDEX "ix_PerformancePayout_fxFeature_PerformancePayout_id" ON "PerformancePayout_fxFeature" ("PerformancePayout_id");
 
 CREATE TABLE "PerformancePayout_initialValuationPrice" (
 	"PerformancePayout_id" INTEGER,
@@ -15769,8 +15769,8 @@ CREATE TABLE "PerformancePayout_initialValuationPrice" (
 	FOREIGN KEY("PerformancePayout_id") REFERENCES "PerformancePayout" (id),
 	FOREIGN KEY("initialValuationPrice_id") REFERENCES "PriceSchedule" (id)
 );
-CREATE INDEX "ix_PerformancePayout_initialValuationPrice_PerformancePayout_id" ON "PerformancePayout_initialValuationPrice" ("PerformancePayout_id");
 CREATE INDEX "ix_PerformancePayout_initialValuationPrice_initialValuationPrice_id" ON "PerformancePayout_initialValuationPrice" ("initialValuationPrice_id");
+CREATE INDEX "ix_PerformancePayout_initialValuationPrice_PerformancePayout_id" ON "PerformancePayout_initialValuationPrice" ("PerformancePayout_id");
 
 CREATE TABLE "PerformancePayout_interimValuationPrice" (
 	"PerformancePayout_id" INTEGER,
@@ -15789,8 +15789,8 @@ CREATE TABLE "PerformancePayout_finalValuationPrice" (
 	FOREIGN KEY("PerformancePayout_id") REFERENCES "PerformancePayout" (id),
 	FOREIGN KEY("finalValuationPrice_id") REFERENCES "PriceSchedule" (id)
 );
-CREATE INDEX "ix_PerformancePayout_finalValuationPrice_finalValuationPrice_id" ON "PerformancePayout_finalValuationPrice" ("finalValuationPrice_id");
 CREATE INDEX "ix_PerformancePayout_finalValuationPrice_PerformancePayout_id" ON "PerformancePayout_finalValuationPrice" ("PerformancePayout_id");
+CREATE INDEX "ix_PerformancePayout_finalValuationPrice_finalValuationPrice_id" ON "PerformancePayout_finalValuationPrice" ("finalValuationPrice_id");
 
 CREATE TABLE "AdjustableRelativeOrPeriodicDates" (
 	id INTEGER NOT NULL,
@@ -16710,8 +16710,8 @@ CREATE TABLE "CalculationPeriodDates_stubPeriodType" (
 	PRIMARY KEY ("CalculationPeriodDates_id", "stubPeriodType"),
 	FOREIGN KEY("CalculationPeriodDates_id") REFERENCES "CalculationPeriodDates" (id)
 );
-CREATE INDEX "ix_CalculationPeriodDates_stubPeriodType_CalculationPeriodDates_id" ON "CalculationPeriodDates_stubPeriodType" ("CalculationPeriodDates_id");
 CREATE INDEX "ix_CalculationPeriodDates_stubPeriodType_stubPeriodType" ON "CalculationPeriodDates_stubPeriodType" ("stubPeriodType");
+CREATE INDEX "ix_CalculationPeriodDates_stubPeriodType_CalculationPeriodDates_id" ON "CalculationPeriodDates_stubPeriodType" ("CalculationPeriodDates_id");
 
 CREATE TABLE "DateRelativeToCalculationPeriodDates_calculationPeriodDatesReference" (
 	"DateRelativeToCalculationPeriodDates_id" INTEGER,
@@ -16720,8 +16720,8 @@ CREATE TABLE "DateRelativeToCalculationPeriodDates_calculationPeriodDatesReferen
 	FOREIGN KEY("DateRelativeToCalculationPeriodDates_id") REFERENCES "DateRelativeToCalculationPeriodDates" (id),
 	FOREIGN KEY("calculationPeriodDatesReference_id") REFERENCES "CalculationPeriodDates" (id)
 );
-CREATE INDEX "ix_DateRelativeToCalculationPeriodDates_calculationPeriodDatesReference_calculationPeriodDatesReference_id" ON "DateRelativeToCalculationPeriodDates_calculationPeriodDatesReference" ("calculationPeriodDatesReference_id");
 CREATE INDEX "ix_DateRelativeToCalculationPeriodDates_calculationPeriodDatesReference_DateRelativeToCalculationPeriodDates_id" ON "DateRelativeToCalculationPeriodDates_calculationPeriodDatesReference" ("DateRelativeToCalculationPeriodDates_id");
+CREATE INDEX "ix_DateRelativeToCalculationPeriodDates_calculationPeriodDatesReference_calculationPeriodDatesReference_id" ON "DateRelativeToCalculationPeriodDates_calculationPeriodDatesReference" ("calculationPeriodDatesReference_id");
 
 CREATE TABLE "CalculateResetValueInstruction_observedRateDates" (
 	"CalculateResetValueInstruction_id" INTEGER,
@@ -16740,8 +16740,8 @@ CREATE TABLE "AllEligibilityToHoldCollateralCriteria_allCriteria" (
 	FOREIGN KEY("AllEligibilityToHoldCollateralCriteria_id") REFERENCES "AllEligibilityToHoldCollateralCriteria" (id),
 	FOREIGN KEY("allCriteria_id") REFERENCES "EligibilityToHoldCollateralCriteria" (id)
 );
-CREATE INDEX "ix_AllEligibilityToHoldCollateralCriteria_allCriteria_allCriteria_id" ON "AllEligibilityToHoldCollateralCriteria_allCriteria" ("allCriteria_id");
 CREATE INDEX "ix_AllEligibilityToHoldCollateralCriteria_allCriteria_AllEligibilityToHoldCollateralCriteria_id" ON "AllEligibilityToHoldCollateralCriteria_allCriteria" ("AllEligibilityToHoldCollateralCriteria_id");
+CREATE INDEX "ix_AllEligibilityToHoldCollateralCriteria_allCriteria_allCriteria_id" ON "AllEligibilityToHoldCollateralCriteria_allCriteria" ("allCriteria_id");
 
 CREATE TABLE "AnyEligibilityToHoldCollateralCriteria_anyCriteria" (
 	"AnyEligibilityToHoldCollateralCriteria_id" INTEGER,
@@ -16760,8 +16760,8 @@ CREATE TABLE "MinimumTransferAmount_partyElection" (
 	FOREIGN KEY("MinimumTransferAmount_id") REFERENCES "MinimumTransferAmount" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "MinimumTransferAmountElection" (id)
 );
-CREATE INDEX "ix_MinimumTransferAmount_partyElection_partyElection_id" ON "MinimumTransferAmount_partyElection" ("partyElection_id");
 CREATE INDEX "ix_MinimumTransferAmount_partyElection_MinimumTransferAmount_id" ON "MinimumTransferAmount_partyElection" ("MinimumTransferAmount_id");
+CREATE INDEX "ix_MinimumTransferAmount_partyElection_partyElection_id" ON "MinimumTransferAmount_partyElection" ("partyElection_id");
 
 CREATE TABLE "Threshold_partyElection" (
 	"Threshold_id" INTEGER,
@@ -16770,8 +16770,8 @@ CREATE TABLE "Threshold_partyElection" (
 	FOREIGN KEY("Threshold_id") REFERENCES "Threshold" (id),
 	FOREIGN KEY("partyElection_id") REFERENCES "ThresholdElection" (id)
 );
-CREATE INDEX "ix_Threshold_partyElection_partyElection_id" ON "Threshold_partyElection" ("partyElection_id");
 CREATE INDEX "ix_Threshold_partyElection_Threshold_id" ON "Threshold_partyElection" ("Threshold_id");
+CREATE INDEX "ix_Threshold_partyElection_partyElection_id" ON "Threshold_partyElection" ("partyElection_id");
 
 CREATE TABLE "AssetDeliveryProfile_block" (
 	"AssetDeliveryProfile_id" INTEGER,
@@ -16780,8 +16780,8 @@ CREATE TABLE "AssetDeliveryProfile_block" (
 	FOREIGN KEY("AssetDeliveryProfile_id") REFERENCES "AssetDeliveryProfile" (id),
 	FOREIGN KEY(block_id) REFERENCES "AssetDeliveryProfileBlock" (id)
 );
-CREATE INDEX "ix_AssetDeliveryProfile_block_block_id" ON "AssetDeliveryProfile_block" (block_id);
 CREATE INDEX "ix_AssetDeliveryProfile_block_AssetDeliveryProfile_id" ON "AssetDeliveryProfile_block" ("AssetDeliveryProfile_id");
+CREATE INDEX "ix_AssetDeliveryProfile_block_block_id" ON "AssetDeliveryProfile_block" (block_id);
 
 CREATE TABLE "AssetDeliveryProfileBlock_dayOfWeek" (
 	"AssetDeliveryProfileBlock_id" INTEGER,
@@ -16789,8 +16789,8 @@ CREATE TABLE "AssetDeliveryProfileBlock_dayOfWeek" (
 	PRIMARY KEY ("AssetDeliveryProfileBlock_id", "dayOfWeek"),
 	FOREIGN KEY("AssetDeliveryProfileBlock_id") REFERENCES "AssetDeliveryProfileBlock" (id)
 );
-CREATE INDEX "ix_AssetDeliveryProfileBlock_dayOfWeek_AssetDeliveryProfileBlock_id" ON "AssetDeliveryProfileBlock_dayOfWeek" ("AssetDeliveryProfileBlock_id");
 CREATE INDEX "ix_AssetDeliveryProfileBlock_dayOfWeek_dayOfWeek" ON "AssetDeliveryProfileBlock_dayOfWeek" ("dayOfWeek");
+CREATE INDEX "ix_AssetDeliveryProfileBlock_dayOfWeek_AssetDeliveryProfileBlock_id" ON "AssetDeliveryProfileBlock_dayOfWeek" ("AssetDeliveryProfileBlock_id");
 
 CREATE TABLE "CalculationScheduleDeliveryPeriods_profile" (
 	"CalculationScheduleDeliveryPeriods_id" INTEGER,
@@ -16799,8 +16799,8 @@ CREATE TABLE "CalculationScheduleDeliveryPeriods_profile" (
 	FOREIGN KEY("CalculationScheduleDeliveryPeriods_id") REFERENCES "CalculationScheduleDeliveryPeriods" (id),
 	FOREIGN KEY(profile_id) REFERENCES "AssetDeliveryProfile" (id)
 );
-CREATE INDEX "ix_CalculationScheduleDeliveryPeriods_profile_profile_id" ON "CalculationScheduleDeliveryPeriods_profile" (profile_id);
 CREATE INDEX "ix_CalculationScheduleDeliveryPeriods_profile_CalculationScheduleDeliveryPeriods_id" ON "CalculationScheduleDeliveryPeriods_profile" ("CalculationScheduleDeliveryPeriods_id");
+CREATE INDEX "ix_CalculationScheduleDeliveryPeriods_profile_profile_id" ON "CalculationScheduleDeliveryPeriods_profile" (profile_id);
 
 CREATE TABLE "ReferenceInformation_referenceObligation" (
 	"ReferenceInformation_id" INTEGER,
@@ -16819,8 +16819,8 @@ CREATE TABLE "StubFloatingRate_spreadSchedule" (
 	FOREIGN KEY("StubFloatingRate_id") REFERENCES "StubFloatingRate" (id),
 	FOREIGN KEY("spreadSchedule_id") REFERENCES "SpreadSchedule" (id)
 );
-CREATE INDEX "ix_StubFloatingRate_spreadSchedule_StubFloatingRate_id" ON "StubFloatingRate_spreadSchedule" ("StubFloatingRate_id");
 CREATE INDEX "ix_StubFloatingRate_spreadSchedule_spreadSchedule_id" ON "StubFloatingRate_spreadSchedule" ("spreadSchedule_id");
+CREATE INDEX "ix_StubFloatingRate_spreadSchedule_StubFloatingRate_id" ON "StubFloatingRate_spreadSchedule" ("StubFloatingRate_id");
 
 CREATE TABLE "StubFloatingRate_capRateSchedule" (
 	"StubFloatingRate_id" INTEGER,
@@ -16829,8 +16829,8 @@ CREATE TABLE "StubFloatingRate_capRateSchedule" (
 	FOREIGN KEY("StubFloatingRate_id") REFERENCES "StubFloatingRate" (id),
 	FOREIGN KEY("capRateSchedule_id") REFERENCES "StrikeSchedule" (id)
 );
-CREATE INDEX "ix_StubFloatingRate_capRateSchedule_capRateSchedule_id" ON "StubFloatingRate_capRateSchedule" ("capRateSchedule_id");
 CREATE INDEX "ix_StubFloatingRate_capRateSchedule_StubFloatingRate_id" ON "StubFloatingRate_capRateSchedule" ("StubFloatingRate_id");
+CREATE INDEX "ix_StubFloatingRate_capRateSchedule_capRateSchedule_id" ON "StubFloatingRate_capRateSchedule" ("capRateSchedule_id");
 
 CREATE TABLE "StubFloatingRate_floorRateSchedule" (
 	"StubFloatingRate_id" INTEGER,
@@ -16849,8 +16849,8 @@ CREATE TABLE "ResolvablePriceQuantity_priceSchedule" (
 	FOREIGN KEY("ResolvablePriceQuantity_id") REFERENCES "ResolvablePriceQuantity" (id),
 	FOREIGN KEY("priceSchedule_id") REFERENCES "PriceSchedule" (id)
 );
-CREATE INDEX "ix_ResolvablePriceQuantity_priceSchedule_ResolvablePriceQuantity_id" ON "ResolvablePriceQuantity_priceSchedule" ("ResolvablePriceQuantity_id");
 CREATE INDEX "ix_ResolvablePriceQuantity_priceSchedule_priceSchedule_id" ON "ResolvablePriceQuantity_priceSchedule" ("priceSchedule_id");
+CREATE INDEX "ix_ResolvablePriceQuantity_priceSchedule_ResolvablePriceQuantity_id" ON "ResolvablePriceQuantity_priceSchedule" ("ResolvablePriceQuantity_id");
 
 CREATE TABLE "CancelableProvision_finalCalculationPeriodDateAdjustment" (
 	"CancelableProvision_id" INTEGER,
@@ -16869,8 +16869,8 @@ CREATE TABLE "ExerciseTerms_expirationDate" (
 	FOREIGN KEY("ExerciseTerms_id") REFERENCES "ExerciseTerms" (id),
 	FOREIGN KEY("expirationDate_id") REFERENCES "AdjustableOrRelativeDate" (id)
 );
-CREATE INDEX "ix_ExerciseTerms_expirationDate_expirationDate_id" ON "ExerciseTerms_expirationDate" ("expirationDate_id");
 CREATE INDEX "ix_ExerciseTerms_expirationDate_ExerciseTerms_id" ON "ExerciseTerms_expirationDate" ("ExerciseTerms_id");
+CREATE INDEX "ix_ExerciseTerms_expirationDate_expirationDate_id" ON "ExerciseTerms_expirationDate" ("expirationDate_id");
 
 CREATE TABLE "AdjustmentFactorCalculationTerms" (
 	id INTEGER NOT NULL,
@@ -17332,8 +17332,8 @@ CREATE TABLE "CreditEvent_publiclyAvailableInformation" (
 	FOREIGN KEY("CreditEvent_id") REFERENCES "CreditEvent" (id),
 	FOREIGN KEY("publiclyAvailableInformation_id") REFERENCES "Resource" (id)
 );
-CREATE INDEX "ix_CreditEvent_publiclyAvailableInformation_publiclyAvailableInformation_id" ON "CreditEvent_publiclyAvailableInformation" ("publiclyAvailableInformation_id");
 CREATE INDEX "ix_CreditEvent_publiclyAvailableInformation_CreditEvent_id" ON "CreditEvent_publiclyAvailableInformation" ("CreditEvent_id");
+CREATE INDEX "ix_CreditEvent_publiclyAvailableInformation_publiclyAvailableInformation_id" ON "CreditEvent_publiclyAvailableInformation" ("publiclyAvailableInformation_id");
 
 CREATE TABLE "DateRelativeToPaymentDates_paymentDatesReference" (
 	"DateRelativeToPaymentDates_id" INTEGER,
@@ -17352,8 +17352,8 @@ CREATE TABLE "PaymentDateSchedule_interimPaymentDates" (
 	FOREIGN KEY("PaymentDateSchedule_id") REFERENCES "PaymentDateSchedule" (id),
 	FOREIGN KEY("interimPaymentDates_id") REFERENCES "AdjustableRelativeOrPeriodicDates" (id)
 );
-CREATE INDEX "ix_PaymentDateSchedule_interimPaymentDates_PaymentDateSchedule_id" ON "PaymentDateSchedule_interimPaymentDates" ("PaymentDateSchedule_id");
 CREATE INDEX "ix_PaymentDateSchedule_interimPaymentDates_interimPaymentDates_id" ON "PaymentDateSchedule_interimPaymentDates" ("interimPaymentDates_id");
+CREATE INDEX "ix_PaymentDateSchedule_interimPaymentDates_PaymentDateSchedule_id" ON "PaymentDateSchedule_interimPaymentDates" ("PaymentDateSchedule_id");
 
 CREATE TABLE "DetermineUnadjustedObservationDatesInstruction_unadjustedObservationDates" (
 	"DetermineUnadjustedObservationDatesInstruction_id" INTEGER,
@@ -17361,8 +17361,8 @@ CREATE TABLE "DetermineUnadjustedObservationDatesInstruction_unadjustedObservati
 	PRIMARY KEY ("DetermineUnadjustedObservationDatesInstruction_id", "unadjustedObservationDates"),
 	FOREIGN KEY("DetermineUnadjustedObservationDatesInstruction_id") REFERENCES "DetermineUnadjustedObservationDatesInstruction" (id)
 );
-CREATE INDEX "ix_DetermineUnadjustedObservationDatesInstruction_unadjustedObservationDates_unadjustedObservationDates" ON "DetermineUnadjustedObservationDatesInstruction_unadjustedObservationDates" ("unadjustedObservationDates");
 CREATE INDEX "ix_DetermineUnadjustedObservationDatesInstruction_unadjustedObservationDates_DetermineUnadjustedObservationDatesInstruction_id" ON "DetermineUnadjustedObservationDatesInstruction_unadjustedObservationDates" ("DetermineUnadjustedObservationDatesInstruction_id");
+CREATE INDEX "ix_DetermineUnadjustedObservationDatesInstruction_unadjustedObservationDates_unadjustedObservationDates" ON "DetermineUnadjustedObservationDatesInstruction_unadjustedObservationDates" ("unadjustedObservationDates");
 
 CREATE TABLE "ResetInstructionState_unadjustedObservationDates" (
 	"ResetInstructionState_id" INTEGER,
@@ -17389,8 +17389,8 @@ CREATE TABLE "ResetInstructionState_observedRateDates" (
 	FOREIGN KEY("ResetInstructionState_id") REFERENCES "ResetInstructionState" (id),
 	FOREIGN KEY("observedRateDates_id") REFERENCES "DatedValue" (id)
 );
-CREATE INDEX "ix_ResetInstructionState_observedRateDates_ResetInstructionState_id" ON "ResetInstructionState_observedRateDates" ("ResetInstructionState_id");
 CREATE INDEX "ix_ResetInstructionState_observedRateDates_observedRateDates_id" ON "ResetInstructionState_observedRateDates" ("observedRateDates_id");
+CREATE INDEX "ix_ResetInstructionState_observedRateDates_ResetInstructionState_id" ON "ResetInstructionState_observedRateDates" ("ResetInstructionState_id");
 
 CREATE TABLE "EligibilityToHoldCollateral_eligibleLocation" (
 	"EligibilityToHoldCollateral_id" INTEGER,
@@ -17398,8 +17398,8 @@ CREATE TABLE "EligibilityToHoldCollateral_eligibleLocation" (
 	PRIMARY KEY ("EligibilityToHoldCollateral_id", "eligibleLocation"),
 	FOREIGN KEY("EligibilityToHoldCollateral_id") REFERENCES "EligibilityToHoldCollateral" (id)
 );
-CREATE INDEX "ix_EligibilityToHoldCollateral_eligibleLocation_EligibilityToHoldCollateral_id" ON "EligibilityToHoldCollateral_eligibleLocation" ("EligibilityToHoldCollateral_id");
 CREATE INDEX "ix_EligibilityToHoldCollateral_eligibleLocation_eligibleLocation" ON "EligibilityToHoldCollateral_eligibleLocation" ("eligibleLocation");
+CREATE INDEX "ix_EligibilityToHoldCollateral_eligibleLocation_EligibilityToHoldCollateral_id" ON "EligibilityToHoldCollateral_eligibleLocation" ("EligibilityToHoldCollateral_id");
 
 CREATE TABLE "SpecificInconvertibility_relevantClass" (
 	"SpecificInconvertibility_id" INTEGER,
@@ -17416,8 +17416,8 @@ CREATE TABLE "SpecificNonTransferability_relevantClass" (
 	PRIMARY KEY ("SpecificNonTransferability_id", "relevantClass"),
 	FOREIGN KEY("SpecificNonTransferability_id") REFERENCES "SpecificNonTransferability" (id)
 );
-CREATE INDEX "ix_SpecificNonTransferability_relevantClass_relevantClass" ON "SpecificNonTransferability_relevantClass" ("relevantClass");
 CREATE INDEX "ix_SpecificNonTransferability_relevantClass_SpecificNonTransferability_id" ON "SpecificNonTransferability_relevantClass" ("SpecificNonTransferability_id");
+CREATE INDEX "ix_SpecificNonTransferability_relevantClass_relevantClass" ON "SpecificNonTransferability_relevantClass" ("relevantClass");
 
 CREATE TABLE "Trigger_level" (
 	"Trigger_id" INTEGER,
@@ -17426,8 +17426,8 @@ CREATE TABLE "Trigger_level" (
 	FOREIGN KEY("Trigger_id") REFERENCES "Trigger" (id),
 	FOREIGN KEY(level_id) REFERENCES "PriceSchedule" (id)
 );
-CREATE INDEX "ix_Trigger_level_level_id" ON "Trigger_level" (level_id);
 CREATE INDEX "ix_Trigger_level_Trigger_id" ON "Trigger_level" ("Trigger_id");
+CREATE INDEX "ix_Trigger_level_level_id" ON "Trigger_level" (level_id);
 
 CREATE TABLE "GeneralTerms_additionalTerm" (
 	"GeneralTerms_id" INTEGER,
@@ -17435,8 +17435,8 @@ CREATE TABLE "GeneralTerms_additionalTerm" (
 	PRIMARY KEY ("GeneralTerms_id", "additionalTerm"),
 	FOREIGN KEY("GeneralTerms_id") REFERENCES "GeneralTerms" (id)
 );
-CREATE INDEX "ix_GeneralTerms_additionalTerm_additionalTerm" ON "GeneralTerms_additionalTerm" ("additionalTerm");
 CREATE INDEX "ix_GeneralTerms_additionalTerm_GeneralTerms_id" ON "GeneralTerms_additionalTerm" ("GeneralTerms_id");
+CREATE INDEX "ix_GeneralTerms_additionalTerm_additionalTerm" ON "GeneralTerms_additionalTerm" ("additionalTerm");
 
 CREATE TABLE "CheckEligibilityResult_matchingEligibleCriteria" (
 	"CheckEligibilityResult_id" INTEGER,
@@ -17455,8 +17455,8 @@ CREATE TABLE "CollateralTreatment_concentrationLimit" (
 	FOREIGN KEY("CollateralTreatment_id") REFERENCES "CollateralTreatment" (id),
 	FOREIGN KEY("concentrationLimit_id") REFERENCES "ConcentrationLimit" (id)
 );
-CREATE INDEX "ix_CollateralTreatment_concentrationLimit_concentrationLimit_id" ON "CollateralTreatment_concentrationLimit" ("concentrationLimit_id");
 CREATE INDEX "ix_CollateralTreatment_concentrationLimit_CollateralTreatment_id" ON "CollateralTreatment_concentrationLimit" ("CollateralTreatment_id");
+CREATE INDEX "ix_CollateralTreatment_concentrationLimit_concentrationLimit_id" ON "CollateralTreatment_concentrationLimit" ("concentrationLimit_id");
 
 CREATE TABLE "IndependentAmount_paymentDetail" (
 	"IndependentAmount_id" INTEGER,
@@ -17465,8 +17465,8 @@ CREATE TABLE "IndependentAmount_paymentDetail" (
 	FOREIGN KEY("IndependentAmount_id") REFERENCES "IndependentAmount" (id),
 	FOREIGN KEY("paymentDetail_id") REFERENCES "PaymentDetail" (id)
 );
-CREATE INDEX "ix_IndependentAmount_paymentDetail_IndependentAmount_id" ON "IndependentAmount_paymentDetail" ("IndependentAmount_id");
 CREATE INDEX "ix_IndependentAmount_paymentDetail_paymentDetail_id" ON "IndependentAmount_paymentDetail" ("paymentDetail_id");
+CREATE INDEX "ix_IndependentAmount_paymentDetail_IndependentAmount_id" ON "IndependentAmount_paymentDetail" ("IndependentAmount_id");
 
 CREATE TABLE "CalculationSchedule_schedulePeriod" (
 	"CalculationSchedule_id" INTEGER,
@@ -17475,8 +17475,8 @@ CREATE TABLE "CalculationSchedule_schedulePeriod" (
 	FOREIGN KEY("CalculationSchedule_id") REFERENCES "CalculationSchedule" (id),
 	FOREIGN KEY("schedulePeriod_id") REFERENCES "SchedulePeriod" (id)
 );
-CREATE INDEX "ix_CalculationSchedule_schedulePeriod_CalculationSchedule_id" ON "CalculationSchedule_schedulePeriod" ("CalculationSchedule_id");
 CREATE INDEX "ix_CalculationSchedule_schedulePeriod_schedulePeriod_id" ON "CalculationSchedule_schedulePeriod" ("schedulePeriod_id");
+CREATE INDEX "ix_CalculationSchedule_schedulePeriod_CalculationSchedule_id" ON "CalculationSchedule_schedulePeriod" ("CalculationSchedule_id");
 
 CREATE TABLE "OptionalEarlyTermination_exerciseNotice" (
 	"OptionalEarlyTermination_id" INTEGER,
@@ -17485,8 +17485,8 @@ CREATE TABLE "OptionalEarlyTermination_exerciseNotice" (
 	FOREIGN KEY("OptionalEarlyTermination_id") REFERENCES "OptionalEarlyTermination" (id),
 	FOREIGN KEY("exerciseNotice_id") REFERENCES "ExerciseNotice" (id)
 );
-CREATE INDEX "ix_OptionalEarlyTermination_exerciseNotice_exerciseNotice_id" ON "OptionalEarlyTermination_exerciseNotice" ("exerciseNotice_id");
 CREATE INDEX "ix_OptionalEarlyTermination_exerciseNotice_OptionalEarlyTermination_id" ON "OptionalEarlyTermination_exerciseNotice" ("OptionalEarlyTermination_id");
+CREATE INDEX "ix_OptionalEarlyTermination_exerciseNotice_exerciseNotice_id" ON "OptionalEarlyTermination_exerciseNotice" ("exerciseNotice_id");
 
 CREATE TABLE "AdjustmentFactor" (
 	id INTEGER NOT NULL,
@@ -17806,8 +17806,8 @@ CREATE TABLE "ExecutionInstruction_ancillaryParty" (
 	FOREIGN KEY("ExecutionInstruction_id") REFERENCES "ExecutionInstruction" (id),
 	FOREIGN KEY("ancillaryParty_id") REFERENCES "AncillaryParty" (id)
 );
-CREATE INDEX "ix_ExecutionInstruction_ancillaryParty_ExecutionInstruction_id" ON "ExecutionInstruction_ancillaryParty" ("ExecutionInstruction_id");
 CREATE INDEX "ix_ExecutionInstruction_ancillaryParty_ancillaryParty_id" ON "ExecutionInstruction_ancillaryParty" ("ancillaryParty_id");
+CREATE INDEX "ix_ExecutionInstruction_ancillaryParty_ExecutionInstruction_id" ON "ExecutionInstruction_ancillaryParty" ("ExecutionInstruction_id");
 
 CREATE TABLE "ExecutionInstruction_parties" (
 	"ExecutionInstruction_id" INTEGER,
@@ -17856,8 +17856,8 @@ CREATE TABLE "Lineage_eventReference" (
 	FOREIGN KEY("Lineage_id") REFERENCES "Lineage" (id),
 	FOREIGN KEY("eventReference_id") REFERENCES "WorkflowStep" (id)
 );
-CREATE INDEX "ix_Lineage_eventReference_eventReference_id" ON "Lineage_eventReference" ("eventReference_id");
 CREATE INDEX "ix_Lineage_eventReference_Lineage_id" ON "Lineage_eventReference" ("Lineage_id");
+CREATE INDEX "ix_Lineage_eventReference_eventReference_id" ON "Lineage_eventReference" ("eventReference_id");
 
 CREATE TABLE "PayoutTransferBase_identifier" (
 	"PayoutTransferBase_id" INTEGER,
@@ -17866,8 +17866,8 @@ CREATE TABLE "PayoutTransferBase_identifier" (
 	FOREIGN KEY("PayoutTransferBase_id") REFERENCES "PayoutTransferBase" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_PayoutTransferBase_identifier_PayoutTransferBase_id" ON "PayoutTransferBase_identifier" ("PayoutTransferBase_id");
 CREATE INDEX "ix_PayoutTransferBase_identifier_identifier_id" ON "PayoutTransferBase_identifier" (identifier_id);
+CREATE INDEX "ix_PayoutTransferBase_identifier_PayoutTransferBase_id" ON "PayoutTransferBase_identifier" ("PayoutTransferBase_id");
 
 CREATE TABLE "Trade_tradeIdentifier" (
 	"Trade_id" INTEGER,
@@ -17876,8 +17876,8 @@ CREATE TABLE "Trade_tradeIdentifier" (
 	FOREIGN KEY("Trade_id") REFERENCES "Trade" (id),
 	FOREIGN KEY("tradeIdentifier_id") REFERENCES "TradeIdentifier" (id)
 );
-CREATE INDEX "ix_Trade_tradeIdentifier_Trade_id" ON "Trade_tradeIdentifier" ("Trade_id");
 CREATE INDEX "ix_Trade_tradeIdentifier_tradeIdentifier_id" ON "Trade_tradeIdentifier" ("tradeIdentifier_id");
+CREATE INDEX "ix_Trade_tradeIdentifier_Trade_id" ON "Trade_tradeIdentifier" ("Trade_id");
 
 CREATE TABLE "Trade_party" (
 	"Trade_id" INTEGER,
@@ -17896,8 +17896,8 @@ CREATE TABLE "Trade_partyRole" (
 	FOREIGN KEY("Trade_id") REFERENCES "Trade" (id),
 	FOREIGN KEY("partyRole_id") REFERENCES "PartyRole" (id)
 );
-CREATE INDEX "ix_Trade_partyRole_partyRole_id" ON "Trade_partyRole" ("partyRole_id");
 CREATE INDEX "ix_Trade_partyRole_Trade_id" ON "Trade_partyRole" ("Trade_id");
+CREATE INDEX "ix_Trade_partyRole_partyRole_id" ON "Trade_partyRole" ("partyRole_id");
 
 CREATE TABLE "Trade_tradeLot" (
 	"Trade_id" INTEGER,
@@ -17906,8 +17906,8 @@ CREATE TABLE "Trade_tradeLot" (
 	FOREIGN KEY("Trade_id") REFERENCES "Trade" (id),
 	FOREIGN KEY("tradeLot_id") REFERENCES "TradeLot" (id)
 );
-CREATE INDEX "ix_Trade_tradeLot_Trade_id" ON "Trade_tradeLot" ("Trade_id");
 CREATE INDEX "ix_Trade_tradeLot_tradeLot_id" ON "Trade_tradeLot" ("tradeLot_id");
+CREATE INDEX "ix_Trade_tradeLot_Trade_id" ON "Trade_tradeLot" ("Trade_id");
 
 CREATE TABLE "Trade_counterparty" (
 	"Trade_id" INTEGER,
@@ -17916,8 +17916,8 @@ CREATE TABLE "Trade_counterparty" (
 	FOREIGN KEY("Trade_id") REFERENCES "Trade" (id),
 	FOREIGN KEY(counterparty_id) REFERENCES "Counterparty" (id)
 );
-CREATE INDEX "ix_Trade_counterparty_Trade_id" ON "Trade_counterparty" ("Trade_id");
 CREATE INDEX "ix_Trade_counterparty_counterparty_id" ON "Trade_counterparty" (counterparty_id);
+CREATE INDEX "ix_Trade_counterparty_Trade_id" ON "Trade_counterparty" ("Trade_id");
 
 CREATE TABLE "Trade_ancillaryParty" (
 	"Trade_id" INTEGER,
@@ -17946,8 +17946,8 @@ CREATE TABLE "UnscheduledTransfer_identifier" (
 	FOREIGN KEY("UnscheduledTransfer_id") REFERENCES "UnscheduledTransfer" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_UnscheduledTransfer_identifier_UnscheduledTransfer_id" ON "UnscheduledTransfer_identifier" ("UnscheduledTransfer_id");
 CREATE INDEX "ix_UnscheduledTransfer_identifier_identifier_id" ON "UnscheduledTransfer_identifier" (identifier_id);
+CREATE INDEX "ix_UnscheduledTransfer_identifier_UnscheduledTransfer_id" ON "UnscheduledTransfer_identifier" ("UnscheduledTransfer_id");
 
 CREATE TABLE "DateRelativeToValuationDates_valuationDatesReference" (
 	"DateRelativeToValuationDates_id" INTEGER,
@@ -17956,8 +17956,8 @@ CREATE TABLE "DateRelativeToValuationDates_valuationDatesReference" (
 	FOREIGN KEY("DateRelativeToValuationDates_id") REFERENCES "DateRelativeToValuationDates" (id),
 	FOREIGN KEY("valuationDatesReference_id") REFERENCES "PerformanceValuationDates" (id)
 );
-CREATE INDEX "ix_DateRelativeToValuationDates_valuationDatesReference_DateRelativeToValuationDates_id" ON "DateRelativeToValuationDates_valuationDatesReference" ("DateRelativeToValuationDates_id");
 CREATE INDEX "ix_DateRelativeToValuationDates_valuationDatesReference_valuationDatesReference_id" ON "DateRelativeToValuationDates_valuationDatesReference" ("valuationDatesReference_id");
+CREATE INDEX "ix_DateRelativeToValuationDates_valuationDatesReference_DateRelativeToValuationDates_id" ON "DateRelativeToValuationDates_valuationDatesReference" ("DateRelativeToValuationDates_id");
 
 CREATE TABLE "AggregationParameters_tradeReference" (
 	"AggregationParameters_id" INTEGER,
@@ -17976,8 +17976,8 @@ CREATE TABLE "CounterpartyPosition_positionIdentifier" (
 	FOREIGN KEY("CounterpartyPosition_id") REFERENCES "CounterpartyPosition" (id),
 	FOREIGN KEY("positionIdentifier_id") REFERENCES "PositionIdentifier" (id)
 );
-CREATE INDEX "ix_CounterpartyPosition_positionIdentifier_positionIdentifier_id" ON "CounterpartyPosition_positionIdentifier" ("positionIdentifier_id");
 CREATE INDEX "ix_CounterpartyPosition_positionIdentifier_CounterpartyPosition_id" ON "CounterpartyPosition_positionIdentifier" ("CounterpartyPosition_id");
+CREATE INDEX "ix_CounterpartyPosition_positionIdentifier_positionIdentifier_id" ON "CounterpartyPosition_positionIdentifier" ("positionIdentifier_id");
 
 CREATE TABLE "CounterpartyPosition_party" (
 	"CounterpartyPosition_id" INTEGER,
@@ -17996,8 +17996,8 @@ CREATE TABLE "CounterpartyPosition_partyRole" (
 	FOREIGN KEY("CounterpartyPosition_id") REFERENCES "CounterpartyPosition" (id),
 	FOREIGN KEY("partyRole_id") REFERENCES "PartyRole" (id)
 );
-CREATE INDEX "ix_CounterpartyPosition_partyRole_partyRole_id" ON "CounterpartyPosition_partyRole" ("partyRole_id");
 CREATE INDEX "ix_CounterpartyPosition_partyRole_CounterpartyPosition_id" ON "CounterpartyPosition_partyRole" ("CounterpartyPosition_id");
+CREATE INDEX "ix_CounterpartyPosition_partyRole_partyRole_id" ON "CounterpartyPosition_partyRole" ("partyRole_id");
 
 CREATE TABLE "Workflow_steps" (
 	"Workflow_id" INTEGER,
@@ -18006,8 +18006,8 @@ CREATE TABLE "Workflow_steps" (
 	FOREIGN KEY("Workflow_id") REFERENCES "Workflow" (id),
 	FOREIGN KEY(steps_id) REFERENCES "WorkflowStep" (id)
 );
-CREATE INDEX "ix_Workflow_steps_steps_id" ON "Workflow_steps" (steps_id);
 CREATE INDEX "ix_Workflow_steps_Workflow_id" ON "Workflow_steps" ("Workflow_id");
+CREATE INDEX "ix_Workflow_steps_steps_id" ON "Workflow_steps" (steps_id);
 
 CREATE TABLE "WorkflowStep_timestamp" (
 	"WorkflowStep_id" INTEGER,
@@ -18016,8 +18016,8 @@ CREATE TABLE "WorkflowStep_timestamp" (
 	FOREIGN KEY("WorkflowStep_id") REFERENCES "WorkflowStep" (id),
 	FOREIGN KEY(timestamp_id) REFERENCES "EventTimestamp" (id)
 );
-CREATE INDEX "ix_WorkflowStep_timestamp_WorkflowStep_id" ON "WorkflowStep_timestamp" ("WorkflowStep_id");
 CREATE INDEX "ix_WorkflowStep_timestamp_timestamp_id" ON "WorkflowStep_timestamp" (timestamp_id);
+CREATE INDEX "ix_WorkflowStep_timestamp_WorkflowStep_id" ON "WorkflowStep_timestamp" ("WorkflowStep_id");
 
 CREATE TABLE "WorkflowStep_approval" (
 	"WorkflowStep_id" INTEGER,
@@ -18036,8 +18036,8 @@ CREATE TABLE "WorkflowStep_eventIdentifier" (
 	FOREIGN KEY("WorkflowStep_id") REFERENCES "WorkflowStep" (id),
 	FOREIGN KEY("eventIdentifier_id") REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_WorkflowStep_eventIdentifier_WorkflowStep_id" ON "WorkflowStep_eventIdentifier" ("WorkflowStep_id");
 CREATE INDEX "ix_WorkflowStep_eventIdentifier_eventIdentifier_id" ON "WorkflowStep_eventIdentifier" ("eventIdentifier_id");
+CREATE INDEX "ix_WorkflowStep_eventIdentifier_WorkflowStep_id" ON "WorkflowStep_eventIdentifier" ("WorkflowStep_id");
 
 CREATE TABLE "WorkflowStep_party" (
 	"WorkflowStep_id" INTEGER,
@@ -18046,8 +18046,8 @@ CREATE TABLE "WorkflowStep_party" (
 	FOREIGN KEY("WorkflowStep_id") REFERENCES "WorkflowStep" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_WorkflowStep_party_WorkflowStep_id" ON "WorkflowStep_party" ("WorkflowStep_id");
 CREATE INDEX "ix_WorkflowStep_party_party_id" ON "WorkflowStep_party" (party_id);
+CREATE INDEX "ix_WorkflowStep_party_WorkflowStep_id" ON "WorkflowStep_party" ("WorkflowStep_id");
 
 CREATE TABLE "WorkflowStep_account" (
 	"WorkflowStep_id" INTEGER,
@@ -18095,8 +18095,8 @@ CREATE TABLE "SettlementTerms_cashSettlementTerms" (
 	FOREIGN KEY("SettlementTerms_id") REFERENCES "SettlementTerms" (id),
 	FOREIGN KEY("cashSettlementTerms_id") REFERENCES "CashSettlementTerms" (id)
 );
-CREATE INDEX "ix_SettlementTerms_cashSettlementTerms_SettlementTerms_id" ON "SettlementTerms_cashSettlementTerms" ("SettlementTerms_id");
 CREATE INDEX "ix_SettlementTerms_cashSettlementTerms_cashSettlementTerms_id" ON "SettlementTerms_cashSettlementTerms" ("cashSettlementTerms_id");
+CREATE INDEX "ix_SettlementTerms_cashSettlementTerms_SettlementTerms_id" ON "SettlementTerms_cashSettlementTerms" ("SettlementTerms_id");
 
 CREATE TABLE "Barrier_knockIn" (
 	"Barrier_id" INTEGER,
@@ -18487,8 +18487,8 @@ CREATE TABLE "CounterpartyPositionBusinessEvent_after" (
 	FOREIGN KEY("CounterpartyPositionBusinessEvent_id") REFERENCES "CounterpartyPositionBusinessEvent" (id),
 	FOREIGN KEY(after_id) REFERENCES "CounterpartyPositionState" (id)
 );
-CREATE INDEX "ix_CounterpartyPositionBusinessEvent_after_CounterpartyPositionBusinessEvent_id" ON "CounterpartyPositionBusinessEvent_after" ("CounterpartyPositionBusinessEvent_id");
 CREATE INDEX "ix_CounterpartyPositionBusinessEvent_after_after_id" ON "CounterpartyPositionBusinessEvent_after" (after_id);
+CREATE INDEX "ix_CounterpartyPositionBusinessEvent_after_CounterpartyPositionBusinessEvent_id" ON "CounterpartyPositionBusinessEvent_after" ("CounterpartyPositionBusinessEvent_id");
 
 CREATE TABLE "CounterpartyPositionState_valuationHistory" (
 	"CounterpartyPositionState_id" INTEGER,
@@ -18527,8 +18527,8 @@ CREATE TABLE "QuantityChangeInstruction_change" (
 	FOREIGN KEY("QuantityChangeInstruction_id") REFERENCES "QuantityChangeInstruction" (id),
 	FOREIGN KEY(change_id) REFERENCES "PriceQuantity" (id)
 );
-CREATE INDEX "ix_QuantityChangeInstruction_change_change_id" ON "QuantityChangeInstruction_change" (change_id);
 CREATE INDEX "ix_QuantityChangeInstruction_change_QuantityChangeInstruction_id" ON "QuantityChangeInstruction_change" ("QuantityChangeInstruction_id");
+CREATE INDEX "ix_QuantityChangeInstruction_change_change_id" ON "QuantityChangeInstruction_change" (change_id);
 
 CREATE TABLE "TradeState_resetHistory" (
 	"TradeState_id" INTEGER,
@@ -18537,8 +18537,8 @@ CREATE TABLE "TradeState_resetHistory" (
 	FOREIGN KEY("TradeState_id") REFERENCES "TradeState" (id),
 	FOREIGN KEY("resetHistory_id") REFERENCES "Reset" (id)
 );
-CREATE INDEX "ix_TradeState_resetHistory_TradeState_id" ON "TradeState_resetHistory" ("TradeState_id");
 CREATE INDEX "ix_TradeState_resetHistory_resetHistory_id" ON "TradeState_resetHistory" ("resetHistory_id");
+CREATE INDEX "ix_TradeState_resetHistory_TradeState_id" ON "TradeState_resetHistory" ("TradeState_id");
 
 CREATE TABLE "TradeState_transferHistory" (
 	"TradeState_id" INTEGER,
@@ -18547,8 +18547,8 @@ CREATE TABLE "TradeState_transferHistory" (
 	FOREIGN KEY("TradeState_id") REFERENCES "TradeState" (id),
 	FOREIGN KEY("transferHistory_id") REFERENCES "TransferState" (id)
 );
-CREATE INDEX "ix_TradeState_transferHistory_TradeState_id" ON "TradeState_transferHistory" ("TradeState_id");
 CREATE INDEX "ix_TradeState_transferHistory_transferHistory_id" ON "TradeState_transferHistory" ("transferHistory_id");
+CREATE INDEX "ix_TradeState_transferHistory_TradeState_id" ON "TradeState_transferHistory" ("TradeState_id");
 
 CREATE TABLE "TradeState_valuationHistory" (
 	"TradeState_id" INTEGER,
@@ -18557,8 +18557,8 @@ CREATE TABLE "TradeState_valuationHistory" (
 	FOREIGN KEY("TradeState_id") REFERENCES "TradeState" (id),
 	FOREIGN KEY("valuationHistory_id") REFERENCES "Valuation" (id)
 );
-CREATE INDEX "ix_TradeState_valuationHistory_valuationHistory_id" ON "TradeState_valuationHistory" ("valuationHistory_id");
 CREATE INDEX "ix_TradeState_valuationHistory_TradeState_id" ON "TradeState_valuationHistory" ("TradeState_id");
+CREATE INDEX "ix_TradeState_valuationHistory_valuationHistory_id" ON "TradeState_valuationHistory" ("valuationHistory_id");
 
 CREATE TABLE "Basket_basketConstituent" (
 	"Basket_id" INTEGER,
@@ -18577,8 +18577,8 @@ CREATE TABLE "BasketConstituent_quantity" (
 	FOREIGN KEY("BasketConstituent_id") REFERENCES "BasketConstituent" (id),
 	FOREIGN KEY(quantity_id) REFERENCES "NonNegativeQuantitySchedule" (id)
 );
-CREATE INDEX "ix_BasketConstituent_quantity_BasketConstituent_id" ON "BasketConstituent_quantity" ("BasketConstituent_id");
 CREATE INDEX "ix_BasketConstituent_quantity_quantity_id" ON "BasketConstituent_quantity" (quantity_id);
+CREATE INDEX "ix_BasketConstituent_quantity_BasketConstituent_id" ON "BasketConstituent_quantity" ("BasketConstituent_id");
 
 CREATE TABLE "BasketConstituent_initialValuationPrice" (
 	"BasketConstituent_id" INTEGER,
@@ -18587,8 +18587,8 @@ CREATE TABLE "BasketConstituent_initialValuationPrice" (
 	FOREIGN KEY("BasketConstituent_id") REFERENCES "BasketConstituent" (id),
 	FOREIGN KEY("initialValuationPrice_id") REFERENCES "PriceSchedule" (id)
 );
-CREATE INDEX "ix_BasketConstituent_initialValuationPrice_initialValuationPrice_id" ON "BasketConstituent_initialValuationPrice" ("initialValuationPrice_id");
 CREATE INDEX "ix_BasketConstituent_initialValuationPrice_BasketConstituent_id" ON "BasketConstituent_initialValuationPrice" ("BasketConstituent_id");
+CREATE INDEX "ix_BasketConstituent_initialValuationPrice_initialValuationPrice_id" ON "BasketConstituent_initialValuationPrice" ("initialValuationPrice_id");
 
 CREATE TABLE "BasketConstituent_interimValuationPrice" (
 	"BasketConstituent_id" INTEGER,
@@ -18597,8 +18597,8 @@ CREATE TABLE "BasketConstituent_interimValuationPrice" (
 	FOREIGN KEY("BasketConstituent_id") REFERENCES "BasketConstituent" (id),
 	FOREIGN KEY("interimValuationPrice_id") REFERENCES "PriceSchedule" (id)
 );
-CREATE INDEX "ix_BasketConstituent_interimValuationPrice_BasketConstituent_id" ON "BasketConstituent_interimValuationPrice" ("BasketConstituent_id");
 CREATE INDEX "ix_BasketConstituent_interimValuationPrice_interimValuationPrice_id" ON "BasketConstituent_interimValuationPrice" ("interimValuationPrice_id");
+CREATE INDEX "ix_BasketConstituent_interimValuationPrice_BasketConstituent_id" ON "BasketConstituent_interimValuationPrice" ("BasketConstituent_id");
 
 CREATE TABLE "BasketConstituent_finalValuationPrice" (
 	"BasketConstituent_id" INTEGER,
@@ -18617,8 +18617,8 @@ CREATE TABLE "PriceQuantity_price" (
 	FOREIGN KEY("PriceQuantity_id") REFERENCES "PriceQuantity" (id),
 	FOREIGN KEY(price_id) REFERENCES "PriceSchedule" (id)
 );
-CREATE INDEX "ix_PriceQuantity_price_price_id" ON "PriceQuantity_price" (price_id);
 CREATE INDEX "ix_PriceQuantity_price_PriceQuantity_id" ON "PriceQuantity_price" ("PriceQuantity_id");
+CREATE INDEX "ix_PriceQuantity_price_price_id" ON "PriceQuantity_price" (price_id);
 
 CREATE TABLE "CounterpartyPosition_tradeReference" (
 	"CounterpartyPosition_id" INTEGER,
@@ -18627,8 +18627,8 @@ CREATE TABLE "CounterpartyPosition_tradeReference" (
 	FOREIGN KEY("CounterpartyPosition_id") REFERENCES "CounterpartyPosition" (id),
 	FOREIGN KEY("tradeReference_id") REFERENCES "TradeState" (id)
 );
-CREATE INDEX "ix_CounterpartyPosition_tradeReference_CounterpartyPosition_id" ON "CounterpartyPosition_tradeReference" ("CounterpartyPosition_id");
 CREATE INDEX "ix_CounterpartyPosition_tradeReference_tradeReference_id" ON "CounterpartyPosition_tradeReference" ("tradeReference_id");
+CREATE INDEX "ix_CounterpartyPosition_tradeReference_CounterpartyPosition_id" ON "CounterpartyPosition_tradeReference" ("CounterpartyPosition_id");
 
 CREATE TABLE "ReferencePool_referencePoolItem" (
 	"ReferencePool_id" INTEGER,
@@ -18637,8 +18637,8 @@ CREATE TABLE "ReferencePool_referencePoolItem" (
 	FOREIGN KEY("ReferencePool_id") REFERENCES "ReferencePool" (id),
 	FOREIGN KEY("referencePoolItem_id") REFERENCES "ReferencePoolItem" (id)
 );
-CREATE INDEX "ix_ReferencePool_referencePoolItem_referencePoolItem_id" ON "ReferencePool_referencePoolItem" ("referencePoolItem_id");
 CREATE INDEX "ix_ReferencePool_referencePoolItem_ReferencePool_id" ON "ReferencePool_referencePoolItem" ("ReferencePool_id");
+CREATE INDEX "ix_ReferencePool_referencePoolItem_referencePoolItem_id" ON "ReferencePool_referencePoolItem" ("referencePoolItem_id");
 
 CREATE TABLE "DistributionAndInterestPayment_interestParameters" (
 	"DistributionAndInterestPayment_id" INTEGER,
@@ -18656,8 +18656,8 @@ CREATE TABLE "PrincipalPayments_varyingLegNotionalCurrency" (
 	PRIMARY KEY ("PrincipalPayments_id", "varyingLegNotionalCurrency"),
 	FOREIGN KEY("PrincipalPayments_id") REFERENCES "PrincipalPayments" (id)
 );
-CREATE INDEX "ix_PrincipalPayments_varyingLegNotionalCurrency_PrincipalPayments_id" ON "PrincipalPayments_varyingLegNotionalCurrency" ("PrincipalPayments_id");
 CREATE INDEX "ix_PrincipalPayments_varyingLegNotionalCurrency_varyingLegNotionalCurrency" ON "PrincipalPayments_varyingLegNotionalCurrency" ("varyingLegNotionalCurrency");
+CREATE INDEX "ix_PrincipalPayments_varyingLegNotionalCurrency_PrincipalPayments_id" ON "PrincipalPayments_varyingLegNotionalCurrency" ("PrincipalPayments_id");
 
 CREATE TABLE "TradeLot_priceQuantity" (
 	"TradeLot_id" INTEGER,
@@ -18740,8 +18740,8 @@ CREATE TABLE "BusinessEvent_instruction" (
 	FOREIGN KEY("BusinessEvent_id") REFERENCES "BusinessEvent" (id),
 	FOREIGN KEY(instruction_id) REFERENCES "Instruction" (id)
 );
-CREATE INDEX "ix_BusinessEvent_instruction_instruction_id" ON "BusinessEvent_instruction" (instruction_id);
 CREATE INDEX "ix_BusinessEvent_instruction_BusinessEvent_id" ON "BusinessEvent_instruction" ("BusinessEvent_id");
+CREATE INDEX "ix_BusinessEvent_instruction_instruction_id" ON "BusinessEvent_instruction" (instruction_id);
 
 CREATE TABLE "CalculateTransferInstruction_resets" (
 	"CalculateTransferInstruction_id" INTEGER,
@@ -18750,8 +18750,8 @@ CREATE TABLE "CalculateTransferInstruction_resets" (
 	FOREIGN KEY("CalculateTransferInstruction_id") REFERENCES "CalculateTransferInstruction" (id),
 	FOREIGN KEY(resets_id) REFERENCES "Reset" (id)
 );
-CREATE INDEX "ix_CalculateTransferInstruction_resets_CalculateTransferInstruction_id" ON "CalculateTransferInstruction_resets" ("CalculateTransferInstruction_id");
 CREATE INDEX "ix_CalculateTransferInstruction_resets_resets_id" ON "CalculateTransferInstruction_resets" (resets_id);
+CREATE INDEX "ix_CalculateTransferInstruction_resets_CalculateTransferInstruction_id" ON "CalculateTransferInstruction_resets" ("CalculateTransferInstruction_id");
 
 CREATE TABLE "CollateralPosition_priceQuantity" (
 	"CollateralPosition_id" INTEGER,
@@ -18760,8 +18760,8 @@ CREATE TABLE "CollateralPosition_priceQuantity" (
 	FOREIGN KEY("CollateralPosition_id") REFERENCES "CollateralPosition" (id),
 	FOREIGN KEY("priceQuantity_id") REFERENCES "PriceQuantity" (id)
 );
-CREATE INDEX "ix_CollateralPosition_priceQuantity_CollateralPosition_id" ON "CollateralPosition_priceQuantity" ("CollateralPosition_id");
 CREATE INDEX "ix_CollateralPosition_priceQuantity_priceQuantity_id" ON "CollateralPosition_priceQuantity" ("priceQuantity_id");
+CREATE INDEX "ix_CollateralPosition_priceQuantity_CollateralPosition_id" ON "CollateralPosition_priceQuantity" ("CollateralPosition_id");
 
 CREATE TABLE "MarginCallResponseAction_collateralPositionComponent" (
 	"MarginCallResponseAction_id" INTEGER,
@@ -18770,8 +18770,8 @@ CREATE TABLE "MarginCallResponseAction_collateralPositionComponent" (
 	FOREIGN KEY("MarginCallResponseAction_id") REFERENCES "MarginCallResponseAction" (id),
 	FOREIGN KEY("collateralPositionComponent_id") REFERENCES "CollateralPosition" (id)
 );
-CREATE INDEX "ix_MarginCallResponseAction_collateralPositionComponent_collateralPositionComponent_id" ON "MarginCallResponseAction_collateralPositionComponent" ("collateralPositionComponent_id");
 CREATE INDEX "ix_MarginCallResponseAction_collateralPositionComponent_MarginCallResponseAction_id" ON "MarginCallResponseAction_collateralPositionComponent" ("MarginCallResponseAction_id");
+CREATE INDEX "ix_MarginCallResponseAction_collateralPositionComponent_collateralPositionComponent_id" ON "MarginCallResponseAction_collateralPositionComponent" ("collateralPositionComponent_id");
 
 CREATE TABLE "Reset_observations" (
 	"Reset_id" INTEGER,
@@ -18780,8 +18780,8 @@ CREATE TABLE "Reset_observations" (
 	FOREIGN KEY("Reset_id") REFERENCES "Reset" (id),
 	FOREIGN KEY(observations_id) REFERENCES "Observation" (id)
 );
-CREATE INDEX "ix_Reset_observations_Reset_id" ON "Reset_observations" ("Reset_id");
 CREATE INDEX "ix_Reset_observations_observations_id" ON "Reset_observations" (observations_id);
+CREATE INDEX "ix_Reset_observations_Reset_id" ON "Reset_observations" ("Reset_id");
 
 CREATE TABLE "SecurityLendingInvoice_billingRecord" (
 	"SecurityLendingInvoice_id" INTEGER,
@@ -18790,8 +18790,8 @@ CREATE TABLE "SecurityLendingInvoice_billingRecord" (
 	FOREIGN KEY("SecurityLendingInvoice_id") REFERENCES "SecurityLendingInvoice" (id),
 	FOREIGN KEY("billingRecord_id") REFERENCES "BillingRecord" (id)
 );
-CREATE INDEX "ix_SecurityLendingInvoice_billingRecord_billingRecord_id" ON "SecurityLendingInvoice_billingRecord" ("billingRecord_id");
 CREATE INDEX "ix_SecurityLendingInvoice_billingRecord_SecurityLendingInvoice_id" ON "SecurityLendingInvoice_billingRecord" ("SecurityLendingInvoice_id");
+CREATE INDEX "ix_SecurityLendingInvoice_billingRecord_billingRecord_id" ON "SecurityLendingInvoice_billingRecord" ("billingRecord_id");
 
 CREATE TABLE "InstructionComposition_compositionStep" (
 	"InstructionComposition_id" INTEGER,
@@ -18800,8 +18800,8 @@ CREATE TABLE "InstructionComposition_compositionStep" (
 	FOREIGN KEY("InstructionComposition_id") REFERENCES "InstructionComposition" (id),
 	FOREIGN KEY("compositionStep_id") REFERENCES "CompositionStep" (id)
 );
-CREATE INDEX "ix_InstructionComposition_compositionStep_InstructionComposition_id" ON "InstructionComposition_compositionStep" ("InstructionComposition_id");
 CREATE INDEX "ix_InstructionComposition_compositionStep_compositionStep_id" ON "InstructionComposition_compositionStep" ("compositionStep_id");
+CREATE INDEX "ix_InstructionComposition_compositionStep_InstructionComposition_id" ON "InstructionComposition_compositionStep" ("InstructionComposition_id");
 
 CREATE TABLE "PortfolioState_positions" (
 	"PortfolioState_id" INTEGER,
@@ -18810,8 +18810,8 @@ CREATE TABLE "PortfolioState_positions" (
 	FOREIGN KEY("PortfolioState_id") REFERENCES "PortfolioState" (id),
 	FOREIGN KEY(positions_id) REFERENCES "Position" (id)
 );
-CREATE INDEX "ix_PortfolioState_positions_PortfolioState_id" ON "PortfolioState_positions" ("PortfolioState_id");
 CREATE INDEX "ix_PortfolioState_positions_positions_id" ON "PortfolioState_positions" (positions_id);
+CREATE INDEX "ix_PortfolioState_positions_PortfolioState_id" ON "PortfolioState_positions" ("PortfolioState_id");
 
 CREATE TABLE "Position_priceQuantity" (
 	"Position_id" INTEGER,
@@ -18830,8 +18830,8 @@ CREATE TABLE "PositionBase_priceQuantity" (
 	FOREIGN KEY("PositionBase_id") REFERENCES "PositionBase" (id),
 	FOREIGN KEY("priceQuantity_id") REFERENCES "PriceQuantity" (id)
 );
-CREATE INDEX "ix_PositionBase_priceQuantity_priceQuantity_id" ON "PositionBase_priceQuantity" ("priceQuantity_id");
 CREATE INDEX "ix_PositionBase_priceQuantity_PositionBase_id" ON "PositionBase_priceQuantity" ("PositionBase_id");
+CREATE INDEX "ix_PositionBase_priceQuantity_priceQuantity_id" ON "PositionBase_priceQuantity" ("priceQuantity_id");
 
 CREATE TABLE "EventInstruction_instruction" (
 	"EventInstruction_id" INTEGER,
@@ -18840,8 +18840,8 @@ CREATE TABLE "EventInstruction_instruction" (
 	FOREIGN KEY("EventInstruction_id") REFERENCES "EventInstruction" (id),
 	FOREIGN KEY(instruction_id) REFERENCES "Instruction" (id)
 );
-CREATE INDEX "ix_EventInstruction_instruction_instruction_id" ON "EventInstruction_instruction" (instruction_id);
 CREATE INDEX "ix_EventInstruction_instruction_EventInstruction_id" ON "EventInstruction_instruction" ("EventInstruction_id");
+CREATE INDEX "ix_EventInstruction_instruction_instruction_id" ON "EventInstruction_instruction" (instruction_id);
 
 CREATE TABLE "CreditDefaultPayout_protectionTerms" (
 	"CreditDefaultPayout_id" INTEGER,
@@ -18850,8 +18850,8 @@ CREATE TABLE "CreditDefaultPayout_protectionTerms" (
 	FOREIGN KEY("CreditDefaultPayout_id") REFERENCES "CreditDefaultPayout" (id),
 	FOREIGN KEY("protectionTerms_id") REFERENCES "ProtectionTerms" (id)
 );
-CREATE INDEX "ix_CreditDefaultPayout_protectionTerms_CreditDefaultPayout_id" ON "CreditDefaultPayout_protectionTerms" ("CreditDefaultPayout_id");
 CREATE INDEX "ix_CreditDefaultPayout_protectionTerms_protectionTerms_id" ON "CreditDefaultPayout_protectionTerms" ("protectionTerms_id");
+CREATE INDEX "ix_CreditDefaultPayout_protectionTerms_CreditDefaultPayout_id" ON "CreditDefaultPayout_protectionTerms" ("CreditDefaultPayout_id");
 
 CREATE TABLE "DividendReturnTerms_dividendPayoutRatio" (
 	"DividendReturnTerms_id" INTEGER,
@@ -18860,8 +18860,8 @@ CREATE TABLE "DividendReturnTerms_dividendPayoutRatio" (
 	FOREIGN KEY("DividendReturnTerms_id") REFERENCES "DividendReturnTerms" (id),
 	FOREIGN KEY("dividendPayoutRatio_id") REFERENCES "DividendPayoutRatio" (id)
 );
-CREATE INDEX "ix_DividendReturnTerms_dividendPayoutRatio_DividendReturnTerms_id" ON "DividendReturnTerms_dividendPayoutRatio" ("DividendReturnTerms_id");
 CREATE INDEX "ix_DividendReturnTerms_dividendPayoutRatio_dividendPayoutRatio_id" ON "DividendReturnTerms_dividendPayoutRatio" ("dividendPayoutRatio_id");
+CREATE INDEX "ix_DividendReturnTerms_dividendPayoutRatio_DividendReturnTerms_id" ON "DividendReturnTerms_dividendPayoutRatio" ("DividendReturnTerms_id");
 
 CREATE TABLE "DividendReturnTerms_dividendPeriod" (
 	"DividendReturnTerms_id" INTEGER,
@@ -18870,8 +18870,8 @@ CREATE TABLE "DividendReturnTerms_dividendPeriod" (
 	FOREIGN KEY("DividendReturnTerms_id") REFERENCES "DividendReturnTerms" (id),
 	FOREIGN KEY("dividendPeriod_id") REFERENCES "DividendPeriod" (id)
 );
-CREATE INDEX "ix_DividendReturnTerms_dividendPeriod_DividendReturnTerms_id" ON "DividendReturnTerms_dividendPeriod" ("DividendReturnTerms_id");
 CREATE INDEX "ix_DividendReturnTerms_dividendPeriod_dividendPeriod_id" ON "DividendReturnTerms_dividendPeriod" ("dividendPeriod_id");
+CREATE INDEX "ix_DividendReturnTerms_dividendPeriod_DividendReturnTerms_id" ON "DividendReturnTerms_dividendPeriod" ("DividendReturnTerms_id");
 
 CREATE TABLE "PerformancePayout_portfolioReturnTerms" (
 	"PerformancePayout_id" INTEGER,
@@ -18880,8 +18880,8 @@ CREATE TABLE "PerformancePayout_portfolioReturnTerms" (
 	FOREIGN KEY("PerformancePayout_id") REFERENCES "PerformancePayout" (id),
 	FOREIGN KEY("portfolioReturnTerms_id") REFERENCES "PortfolioReturnTerms" (id)
 );
-CREATE INDEX "ix_PerformancePayout_portfolioReturnTerms_PerformancePayout_id" ON "PerformancePayout_portfolioReturnTerms" ("PerformancePayout_id");
 CREATE INDEX "ix_PerformancePayout_portfolioReturnTerms_portfolioReturnTerms_id" ON "PerformancePayout_portfolioReturnTerms" ("portfolioReturnTerms_id");
+CREATE INDEX "ix_PerformancePayout_portfolioReturnTerms_PerformancePayout_id" ON "PerformancePayout_portfolioReturnTerms" ("PerformancePayout_id");
 
 CREATE TABLE "PortfolioReturnTerms_initialValuationPrice" (
 	"PortfolioReturnTerms_id" INTEGER,
@@ -18890,8 +18890,8 @@ CREATE TABLE "PortfolioReturnTerms_initialValuationPrice" (
 	FOREIGN KEY("PortfolioReturnTerms_id") REFERENCES "PortfolioReturnTerms" (id),
 	FOREIGN KEY("initialValuationPrice_id") REFERENCES "PriceSchedule" (id)
 );
-CREATE INDEX "ix_PortfolioReturnTerms_initialValuationPrice_PortfolioReturnTerms_id" ON "PortfolioReturnTerms_initialValuationPrice" ("PortfolioReturnTerms_id");
 CREATE INDEX "ix_PortfolioReturnTerms_initialValuationPrice_initialValuationPrice_id" ON "PortfolioReturnTerms_initialValuationPrice" ("initialValuationPrice_id");
+CREATE INDEX "ix_PortfolioReturnTerms_initialValuationPrice_PortfolioReturnTerms_id" ON "PortfolioReturnTerms_initialValuationPrice" ("PortfolioReturnTerms_id");
 
 CREATE TABLE "PortfolioReturnTerms_interimValuationPrice" (
 	"PortfolioReturnTerms_id" INTEGER,
@@ -18900,8 +18900,8 @@ CREATE TABLE "PortfolioReturnTerms_interimValuationPrice" (
 	FOREIGN KEY("PortfolioReturnTerms_id") REFERENCES "PortfolioReturnTerms" (id),
 	FOREIGN KEY("interimValuationPrice_id") REFERENCES "PriceSchedule" (id)
 );
-CREATE INDEX "ix_PortfolioReturnTerms_interimValuationPrice_PortfolioReturnTerms_id" ON "PortfolioReturnTerms_interimValuationPrice" ("PortfolioReturnTerms_id");
 CREATE INDEX "ix_PortfolioReturnTerms_interimValuationPrice_interimValuationPrice_id" ON "PortfolioReturnTerms_interimValuationPrice" ("interimValuationPrice_id");
+CREATE INDEX "ix_PortfolioReturnTerms_interimValuationPrice_PortfolioReturnTerms_id" ON "PortfolioReturnTerms_interimValuationPrice" ("PortfolioReturnTerms_id");
 
 CREATE TABLE "PortfolioReturnTerms_finalValuationPrice" (
 	"PortfolioReturnTerms_id" INTEGER,
@@ -18995,8 +18995,8 @@ CREATE TABLE "CounterpartyPositionState_observationHistory" (
 	FOREIGN KEY("CounterpartyPositionState_id") REFERENCES "CounterpartyPositionState" (id),
 	FOREIGN KEY("observationHistory_id") REFERENCES "ObservationEvent" (id)
 );
-CREATE INDEX "ix_CounterpartyPositionState_observationHistory_CounterpartyPositionState_id" ON "CounterpartyPositionState_observationHistory" ("CounterpartyPositionState_id");
 CREATE INDEX "ix_CounterpartyPositionState_observationHistory_observationHistory_id" ON "CounterpartyPositionState_observationHistory" ("observationHistory_id");
+CREATE INDEX "ix_CounterpartyPositionState_observationHistory_CounterpartyPositionState_id" ON "CounterpartyPositionState_observationHistory" ("CounterpartyPositionState_id");
 
 CREATE TABLE "TradeState_observationHistory" (
 	"TradeState_id" INTEGER,
@@ -19047,8 +19047,8 @@ CREATE TABLE "AvailableInventory_availableInventoryRecord" (
 	FOREIGN KEY("AvailableInventory_id") REFERENCES "AvailableInventory" (id),
 	FOREIGN KEY("availableInventoryRecord_id") REFERENCES "AvailableInventoryRecord" (id)
 );
-CREATE INDEX "ix_AvailableInventory_availableInventoryRecord_AvailableInventory_id" ON "AvailableInventory_availableInventoryRecord" ("AvailableInventory_id");
 CREATE INDEX "ix_AvailableInventory_availableInventoryRecord_availableInventoryRecord_id" ON "AvailableInventory_availableInventoryRecord" ("availableInventoryRecord_id");
+CREATE INDEX "ix_AvailableInventory_availableInventoryRecord_AvailableInventory_id" ON "AvailableInventory_availableInventoryRecord" ("AvailableInventory_id");
 
 CREATE TABLE "AvailableInventoryRecord_collateral" (
 	"AvailableInventoryRecord_id" INTEGER,
@@ -19121,8 +19121,8 @@ CREATE TABLE "UmbrellaAgreement_agreementSet" (
 	FOREIGN KEY("UmbrellaAgreement_id") REFERENCES "UmbrellaAgreement" (id),
 	FOREIGN KEY("agreementSet_id") REFERENCES "UmbrellaAgreementSet" (id)
 );
-CREATE INDEX "ix_UmbrellaAgreement_agreementSet_agreementSet_id" ON "UmbrellaAgreement_agreementSet" ("agreementSet_id");
 CREATE INDEX "ix_UmbrellaAgreement_agreementSet_UmbrellaAgreement_id" ON "UmbrellaAgreement_agreementSet" ("UmbrellaAgreement_id");
+CREATE INDEX "ix_UmbrellaAgreement_agreementSet_agreementSet_id" ON "UmbrellaAgreement_agreementSet" ("agreementSet_id");
 
 CREATE TABLE "UmbrellaAgreementSet_party" (
 	"UmbrellaAgreementSet_id" INTEGER,
@@ -19141,8 +19141,8 @@ CREATE TABLE "OptionFeature_fxFeature" (
 	FOREIGN KEY("OptionFeature_id") REFERENCES "OptionFeature" (id),
 	FOREIGN KEY("fxFeature_id") REFERENCES "FxFeature" (id)
 );
-CREATE INDEX "ix_OptionFeature_fxFeature_OptionFeature_id" ON "OptionFeature_fxFeature" ("OptionFeature_id");
 CREATE INDEX "ix_OptionFeature_fxFeature_fxFeature_id" ON "OptionFeature_fxFeature" ("fxFeature_id");
+CREATE INDEX "ix_OptionFeature_fxFeature_OptionFeature_id" ON "OptionFeature_fxFeature" ("OptionFeature_id");
 
 CREATE TABLE "AgreementInstruction" (
 	id INTEGER NOT NULL,
@@ -19169,8 +19169,8 @@ CREATE TABLE "AgreementEvent_after" (
 	FOREIGN KEY("AgreementEvent_id") REFERENCES "AgreementEvent" (id),
 	FOREIGN KEY(after_id) REFERENCES "LegalAgreement" (id)
 );
-CREATE INDEX "ix_AgreementEvent_after_after_id" ON "AgreementEvent_after" (after_id);
 CREATE INDEX "ix_AgreementEvent_after_AgreementEvent_id" ON "AgreementEvent_after" ("AgreementEvent_id");
+CREATE INDEX "ix_AgreementEvent_after_after_id" ON "AgreementEvent_after" (after_id);
 
 CREATE TABLE "ContractDetails_documentation" (
 	"ContractDetails_id" INTEGER,
@@ -19189,8 +19189,8 @@ CREATE TABLE "ContractFormationInstruction_legalAgreement" (
 	FOREIGN KEY("ContractFormationInstruction_id") REFERENCES "ContractFormationInstruction" (id),
 	FOREIGN KEY("legalAgreement_id") REFERENCES "LegalAgreement" (id)
 );
-CREATE INDEX "ix_ContractFormationInstruction_legalAgreement_legalAgreement_id" ON "ContractFormationInstruction_legalAgreement" ("legalAgreement_id");
 CREATE INDEX "ix_ContractFormationInstruction_legalAgreement_ContractFormationInstruction_id" ON "ContractFormationInstruction_legalAgreement" ("ContractFormationInstruction_id");
+CREATE INDEX "ix_ContractFormationInstruction_legalAgreement_legalAgreement_id" ON "ContractFormationInstruction_legalAgreement" ("legalAgreement_id");
 
 CREATE TABLE "LegalAgreement_relatedAgreements" (
 	"LegalAgreement_id" INTEGER,
@@ -19199,8 +19199,8 @@ CREATE TABLE "LegalAgreement_relatedAgreements" (
 	FOREIGN KEY("LegalAgreement_id") REFERENCES "LegalAgreement" (id),
 	FOREIGN KEY("relatedAgreements_id") REFERENCES "LegalAgreement" (id)
 );
-CREATE INDEX "ix_LegalAgreement_relatedAgreements_relatedAgreements_id" ON "LegalAgreement_relatedAgreements" ("relatedAgreements_id");
 CREATE INDEX "ix_LegalAgreement_relatedAgreements_LegalAgreement_id" ON "LegalAgreement_relatedAgreements" ("LegalAgreement_id");
+CREATE INDEX "ix_LegalAgreement_relatedAgreements_relatedAgreements_id" ON "LegalAgreement_relatedAgreements" ("relatedAgreements_id");
 
 CREATE TABLE "LegalAgreement_identifier" (
 	"LegalAgreement_id" INTEGER,
@@ -19209,8 +19209,8 @@ CREATE TABLE "LegalAgreement_identifier" (
 	FOREIGN KEY("LegalAgreement_id") REFERENCES "LegalAgreement" (id),
 	FOREIGN KEY(identifier_id) REFERENCES "Identifier" (id)
 );
-CREATE INDEX "ix_LegalAgreement_identifier_identifier_id" ON "LegalAgreement_identifier" (identifier_id);
 CREATE INDEX "ix_LegalAgreement_identifier_LegalAgreement_id" ON "LegalAgreement_identifier" ("LegalAgreement_id");
+CREATE INDEX "ix_LegalAgreement_identifier_identifier_id" ON "LegalAgreement_identifier" (identifier_id);
 
 CREATE TABLE "LegalAgreement_contractualParty" (
 	"LegalAgreement_id" INTEGER,
@@ -19219,8 +19219,8 @@ CREATE TABLE "LegalAgreement_contractualParty" (
 	FOREIGN KEY("LegalAgreement_id") REFERENCES "LegalAgreement" (id),
 	FOREIGN KEY("contractualParty_id") REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_LegalAgreement_contractualParty_LegalAgreement_id" ON "LegalAgreement_contractualParty" ("LegalAgreement_id");
 CREATE INDEX "ix_LegalAgreement_contractualParty_contractualParty_id" ON "LegalAgreement_contractualParty" ("contractualParty_id");
+CREATE INDEX "ix_LegalAgreement_contractualParty_LegalAgreement_id" ON "LegalAgreement_contractualParty" ("LegalAgreement_id");
 
 CREATE TABLE "LegalAgreement_otherParty" (
 	"LegalAgreement_id" INTEGER,
@@ -19239,8 +19239,8 @@ CREATE TABLE "LegalAgreement_attachment" (
 	FOREIGN KEY("LegalAgreement_id") REFERENCES "LegalAgreement" (id),
 	FOREIGN KEY(attachment_id) REFERENCES "Resource" (id)
 );
-CREATE INDEX "ix_LegalAgreement_attachment_attachment_id" ON "LegalAgreement_attachment" (attachment_id);
 CREATE INDEX "ix_LegalAgreement_attachment_LegalAgreement_id" ON "LegalAgreement_attachment" ("LegalAgreement_id");
+CREATE INDEX "ix_LegalAgreement_attachment_attachment_id" ON "LegalAgreement_attachment" (attachment_id);
 
 CREATE TABLE "CreditSupportDocumentElection_creditSupportDocument" (
 	"CreditSupportDocumentElection_id" INTEGER,
@@ -19293,8 +19293,8 @@ CREATE TABLE "AgreementEvent_instruction" (
 	FOREIGN KEY("AgreementEvent_id") REFERENCES "AgreementEvent" (id),
 	FOREIGN KEY(instruction_id) REFERENCES "AgreementInstruction" (id)
 );
-CREATE INDEX "ix_AgreementEvent_instruction_AgreementEvent_id" ON "AgreementEvent_instruction" ("AgreementEvent_id");
 CREATE INDEX "ix_AgreementEvent_instruction_instruction_id" ON "AgreementEvent_instruction" (instruction_id);
+CREATE INDEX "ix_AgreementEvent_instruction_AgreementEvent_id" ON "AgreementEvent_instruction" ("AgreementEvent_id");
 
 CREATE TABLE "AgreementEventInstruction_instruction" (
 	"AgreementEventInstruction_id" INTEGER,
@@ -19303,8 +19303,8 @@ CREATE TABLE "AgreementEventInstruction_instruction" (
 	FOREIGN KEY("AgreementEventInstruction_id") REFERENCES "AgreementEventInstruction" (id),
 	FOREIGN KEY(instruction_id) REFERENCES "AgreementInstruction" (id)
 );
-CREATE INDEX "ix_AgreementEventInstruction_instruction_instruction_id" ON "AgreementEventInstruction_instruction" (instruction_id);
 CREATE INDEX "ix_AgreementEventInstruction_instruction_AgreementEventInstruction_id" ON "AgreementEventInstruction_instruction" ("AgreementEventInstruction_id");
+CREATE INDEX "ix_AgreementEventInstruction_instruction_instruction_id" ON "AgreementEventInstruction_instruction" (instruction_id);
 
 CREATE TABLE "AgreementInstruction_primitiveInstruction" (
 	"AgreementInstruction_id" INTEGER,
@@ -19313,8 +19313,8 @@ CREATE TABLE "AgreementInstruction_primitiveInstruction" (
 	FOREIGN KEY("AgreementInstruction_id") REFERENCES "AgreementInstruction" (id),
 	FOREIGN KEY("primitiveInstruction_id") REFERENCES "AgreementPrimitiveInstruction" (id)
 );
-CREATE INDEX "ix_AgreementInstruction_primitiveInstruction_AgreementInstruction_id" ON "AgreementInstruction_primitiveInstruction" ("AgreementInstruction_id");
 CREATE INDEX "ix_AgreementInstruction_primitiveInstruction_primitiveInstruction_id" ON "AgreementInstruction_primitiveInstruction" ("primitiveInstruction_id");
+CREATE INDEX "ix_AgreementInstruction_primitiveInstruction_AgreementInstruction_id" ON "AgreementInstruction_primitiveInstruction" ("AgreementInstruction_id");
 
 CREATE TABLE "CollateralPortfolio_collateralPosition" (
 	"CollateralPortfolio_id" INTEGER,
@@ -19333,8 +19333,8 @@ CREATE TABLE "CollateralPortfolio_collateralBalance" (
 	FOREIGN KEY("CollateralPortfolio_id") REFERENCES "CollateralPortfolio" (id),
 	FOREIGN KEY("collateralBalance_id") REFERENCES "CollateralBalance" (id)
 );
-CREATE INDEX "ix_CollateralPortfolio_collateralBalance_collateralBalance_id" ON "CollateralPortfolio_collateralBalance" ("collateralBalance_id");
 CREATE INDEX "ix_CollateralPortfolio_collateralBalance_CollateralPortfolio_id" ON "CollateralPortfolio_collateralBalance" ("CollateralPortfolio_id");
+CREATE INDEX "ix_CollateralPortfolio_collateralBalance_collateralBalance_id" ON "CollateralPortfolio_collateralBalance" ("collateralBalance_id");
 
 CREATE TABLE "Collateral_collateralPortfolio" (
 	"Collateral_id" INTEGER,
@@ -19442,8 +19442,8 @@ CREATE TABLE "MarginCallExposure_party" (
 	FOREIGN KEY("MarginCallExposure_id") REFERENCES "MarginCallExposure" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_MarginCallExposure_party_party_id" ON "MarginCallExposure_party" (party_id);
 CREATE INDEX "ix_MarginCallExposure_party_MarginCallExposure_id" ON "MarginCallExposure_party" ("MarginCallExposure_id");
+CREATE INDEX "ix_MarginCallExposure_party_party_id" ON "MarginCallExposure_party" (party_id);
 
 CREATE TABLE "MarginCallExposure_partyRole" (
 	"MarginCallExposure_id" INTEGER,
@@ -19452,8 +19452,8 @@ CREATE TABLE "MarginCallExposure_partyRole" (
 	FOREIGN KEY("MarginCallExposure_id") REFERENCES "MarginCallExposure" (id),
 	FOREIGN KEY("partyRole_id") REFERENCES "PartyRole" (id)
 );
-CREATE INDEX "ix_MarginCallExposure_partyRole_MarginCallExposure_id" ON "MarginCallExposure_partyRole" ("MarginCallExposure_id");
 CREATE INDEX "ix_MarginCallExposure_partyRole_partyRole_id" ON "MarginCallExposure_partyRole" ("partyRole_id");
+CREATE INDEX "ix_MarginCallExposure_partyRole_MarginCallExposure_id" ON "MarginCallExposure_partyRole" ("MarginCallExposure_id");
 
 CREATE TABLE "MarginCallBase_party" (
 	"MarginCallBase_id" INTEGER,
@@ -19462,8 +19462,8 @@ CREATE TABLE "MarginCallBase_party" (
 	FOREIGN KEY("MarginCallBase_id") REFERENCES "MarginCallBase" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_MarginCallBase_party_MarginCallBase_id" ON "MarginCallBase_party" ("MarginCallBase_id");
 CREATE INDEX "ix_MarginCallBase_party_party_id" ON "MarginCallBase_party" (party_id);
+CREATE INDEX "ix_MarginCallBase_party_MarginCallBase_id" ON "MarginCallBase_party" ("MarginCallBase_id");
 
 CREATE TABLE "MarginCallBase_partyRole" (
 	"MarginCallBase_id" INTEGER,
@@ -19482,8 +19482,8 @@ CREATE TABLE "MarginCallIssuance_recallNonCashCollateralDescription" (
 	FOREIGN KEY("MarginCallIssuance_id") REFERENCES "MarginCallIssuance" (id),
 	FOREIGN KEY("recallNonCashCollateralDescription_id") REFERENCES "EligibleCollateralCriteria" (id)
 );
-CREATE INDEX "ix_MarginCallIssuance_recallNonCashCollateralDescription_MarginCallIssuance_id" ON "MarginCallIssuance_recallNonCashCollateralDescription" ("MarginCallIssuance_id");
 CREATE INDEX "ix_MarginCallIssuance_recallNonCashCollateralDescription_recallNonCashCollateralDescription_id" ON "MarginCallIssuance_recallNonCashCollateralDescription" ("recallNonCashCollateralDescription_id");
+CREATE INDEX "ix_MarginCallIssuance_recallNonCashCollateralDescription_MarginCallIssuance_id" ON "MarginCallIssuance_recallNonCashCollateralDescription" ("MarginCallIssuance_id");
 
 CREATE TABLE "MarginCallIssuance_party" (
 	"MarginCallIssuance_id" INTEGER,
@@ -19502,8 +19502,8 @@ CREATE TABLE "MarginCallIssuance_partyRole" (
 	FOREIGN KEY("MarginCallIssuance_id") REFERENCES "MarginCallIssuance" (id),
 	FOREIGN KEY("partyRole_id") REFERENCES "PartyRole" (id)
 );
-CREATE INDEX "ix_MarginCallIssuance_partyRole_partyRole_id" ON "MarginCallIssuance_partyRole" ("partyRole_id");
 CREATE INDEX "ix_MarginCallIssuance_partyRole_MarginCallIssuance_id" ON "MarginCallIssuance_partyRole" ("MarginCallIssuance_id");
+CREATE INDEX "ix_MarginCallIssuance_partyRole_partyRole_id" ON "MarginCallIssuance_partyRole" ("partyRole_id");
 
 CREATE TABLE "MarginCallResponse_marginCallResponseAction" (
 	"MarginCallResponse_id" INTEGER,
@@ -19512,8 +19512,8 @@ CREATE TABLE "MarginCallResponse_marginCallResponseAction" (
 	FOREIGN KEY("MarginCallResponse_id") REFERENCES "MarginCallResponse" (id),
 	FOREIGN KEY("marginCallResponseAction_id") REFERENCES "MarginCallResponseAction" (id)
 );
-CREATE INDEX "ix_MarginCallResponse_marginCallResponseAction_MarginCallResponse_id" ON "MarginCallResponse_marginCallResponseAction" ("MarginCallResponse_id");
 CREATE INDEX "ix_MarginCallResponse_marginCallResponseAction_marginCallResponseAction_id" ON "MarginCallResponse_marginCallResponseAction" ("marginCallResponseAction_id");
+CREATE INDEX "ix_MarginCallResponse_marginCallResponseAction_MarginCallResponse_id" ON "MarginCallResponse_marginCallResponseAction" ("MarginCallResponse_id");
 
 CREATE TABLE "MarginCallResponse_party" (
 	"MarginCallResponse_id" INTEGER,
@@ -19522,8 +19522,8 @@ CREATE TABLE "MarginCallResponse_party" (
 	FOREIGN KEY("MarginCallResponse_id") REFERENCES "MarginCallResponse" (id),
 	FOREIGN KEY(party_id) REFERENCES "Party" (id)
 );
-CREATE INDEX "ix_MarginCallResponse_party_MarginCallResponse_id" ON "MarginCallResponse_party" ("MarginCallResponse_id");
 CREATE INDEX "ix_MarginCallResponse_party_party_id" ON "MarginCallResponse_party" (party_id);
+CREATE INDEX "ix_MarginCallResponse_party_MarginCallResponse_id" ON "MarginCallResponse_party" ("MarginCallResponse_id");
 
 CREATE TABLE "MarginCallResponse_partyRole" (
 	"MarginCallResponse_id" INTEGER,
