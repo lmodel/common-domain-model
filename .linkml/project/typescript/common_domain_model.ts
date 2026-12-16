@@ -2895,6 +2895,10 @@ export enum FloatingRateIndexEnum {
     AUD_Semi_annual_Swap_Rate_ICAP = "AUD-Semi-annual Swap Rate-ICAP",
     /** Per 2006 ISDA Definitions or Annex to the 2000 ISDA Definitions, Section 7.1 Rate Options, as amended and supplemented through the date on which parties enter into the relevant transaction. */
     AUD_Semi_Annual_Swap_Rate_ICAP_Reference_Banks = "AUD-Semi-Annual Swap Rate-ICAP-Reference Banks",
+    /** Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended through the date on which parties enter into the relevant transaction. */
+    AUD_SOFIA = "AUD-SOFIA",
+    /** Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended through the date on which parties enter into the relevant transaction. */
+    AUD_SOFIA_OIS_Compound = "AUD-SOFIA-OIS Compound",
     /** Per 2006 ISDA Definitions or Annex to the 2000 ISDA Definitions, Section 7.1 Rate Options, as amended and supplemented through the date on which parties enter into the relevant transaction. */
     AUD_Swap_Rate_Reuters = "AUD-Swap Rate-Reuters",
     /** Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended through the date on which parties enter into the relevant transaction. */
@@ -3630,6 +3634,10 @@ export enum FloatingRateIndexEnum {
     /** Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended through the date on which parties enter into the relevant transaction. */
     MYR_MYOR = "MYR-MYOR",
     /** Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended through the date on which parties enter into the relevant transaction. */
+    MYR_MYOR_i = "MYR-MYOR-i",
+    /** Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended through the date on which parties enter into the relevant transaction. */
+    MYR_MYOR_i_OIS_Compound = "MYR-MYOR-i-OIS Compound",
+    /** Per 2021 ISDA Interest Rate Derivatives Definitions Floating Rate Matrix, as amended through the date on which parties enter into the relevant transaction. */
     MYR_MYOR_OIS_Compound = "MYR-MYOR-OIS Compound",
     /** Per 2006 ISDA Definitions or Annex to the 2000 ISDA Definitions, Section 7.1 Rate Options, as amended and supplemented through the date on which parties enter into the relevant transaction. */
     MYR_Quarterly_Swap_Rate_11COLON00_TRADITION = "MYR-Quarterly Swap Rate-11:00-TRADITION",
@@ -4175,6 +4183,8 @@ export enum InflationRateIndexEnum {
     
     /** Australia: AUD - Non-revised Consumer Price Index (CPI) */
     AUD_CPI = "AUD-CPI",
+    /** Australia: AUD - Non-revised Monthly Consumer Price Index (Monthly CPI) */
+    AUD_CPI_Monthly = "AUD-CPI-Monthly",
     /** Austria: AUS - Non-revised Consumer Price Index (CPI) */
     AUS_CPI = "AUS-CPI",
     /** Austria: AUS - Non-revised Harmonised Indices of Consumer Prices (HICP) */
@@ -4318,7 +4328,9 @@ export enum InflationRateIndexEnum {
     /** South Africa: ZAR - Non-revised Consumer Price Index Excluding Mortgages (CPIX) */
     ZAR_CPIX = "ZAR-CPIX",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.19
+*/
 export enum BusinessCenter {
     
     AEAB = "AEAB",
@@ -4532,7 +4544,9 @@ export enum BusinessCenter {
     ZMLU = "ZMLU",
     ZWHA = "ZWHA",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.114
+*/
 export enum CodelistFloatingRateIndex {
     
     AED_EBOR_Reuters = "AED-EBOR-Reuters",
@@ -5190,7 +5204,9 @@ export enum CodelistFloatingRateIndex {
     ZAR_ZARONIA = "ZAR-ZARONIA",
     ZAR_ZARONIA_OIS_Compound = "ZAR-ZARONIA-OIS Compound",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.216
+*/
 export enum CodelistSettlementRateOption {
     
     ARSFULL_STOPBNARSOLIDUSARS01 = "ARS.BNAR/ARS01",
@@ -5290,7 +5306,9 @@ export enum CodelistSettlementRateOption {
     VNDFULL_STOPFXSOLIDUSVND02 = "VND.FX/VND02",
     VNDFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSVND03 = "VND.SFEMC.INDICATIVE.SURVEY.RATE/VND03",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.39
+*/
 export enum CommodityBusinessCalendar {
     
     ADSM = "ADSM",
@@ -5409,7 +5427,9 @@ export enum CommodityBusinessCalendar {
     UX_WEEKLY = "UX-WEEKLY",
     WORLD_PULP_MONTHLY = "WORLD-PULP-MONTHLY",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.64
+*/
 export enum CommodityReferencePrice {
     
     AGRI_AZUKI_BEANS_OSE = "AGRI-AZUKI BEANS-OSE",
@@ -5496,7 +5516,9 @@ export enum CommodityReferencePrice {
     ENER_ETHANOL_NYH_BARGE_MO01_PLATTS = "ENER-ETHANOL-NYH BARGE-MO01-PLATTS",
     ENER_ETHANOL_RIN_ARGUS = "ENER-ETHANOL-RIN-ARGUS",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.76
+*/
 export enum CreditEventType {
     
     Bankruptcy = "Bankruptcy",
@@ -5513,7 +5535,9 @@ export enum CreditEventType {
     Restructuring = "Restructuring",
     Writedown = "Writedown",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.80
+*/
 export enum CreditRatingAgency {
     
     AMBest = "AMBest",
@@ -5525,7 +5549,9 @@ export enum CreditRatingAgency {
     RatingAndInvestmentInformation = "RatingAndInvestmentInformation",
     StandardAndPoors = "StandardAndPoors",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.81
+*/
 export enum CreditSeniority {
     
     Other = "Other",
@@ -5537,7 +5563,9 @@ export enum CreditSeniority {
     SubTier3 = "SubTier3",
     SubUpperTier2 = "SubUpperTier2",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.95
+*/
 export enum DeterminationMethod {
     
     AgreedInitialPrice = "AgreedInitialPrice",
@@ -5557,7 +5585,9 @@ export enum DeterminationMethod {
     VWAPPrice = "VWAPPrice",
     ValuationTime = "ValuationTime",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.123
+*/
 export enum InflationRateIndex {
     
     AUD_CPI = "AUD-CPI",
@@ -5633,7 +5663,9 @@ export enum InflationRateIndex {
     ZAR_CPI = "ZAR-CPI",
     ZAR_CPIX = "ZAR-CPIX",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.127
+*/
 export enum InformationProvider {
     
     AssocBanksSingapore = "AssocBanksSingapore",
@@ -5655,14 +5687,18 @@ export enum InformationProvider {
     TOKYOSWAP = "TOKYOSWAP",
     Telerate = "Telerate",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.129
+*/
 export enum InterpolationMethod {
     
     Linear = "Linear",
     LinearZeroYield = "LinearZeroYield",
     None = "None",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.149
+*/
 export enum MasterAgreementType {
     
     AFB = "AFB",
@@ -5701,7 +5737,9 @@ export enum MasterAgreementType {
     TTF = "TTF",
     ZBT = "ZBT",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.151
+*/
 export enum MasterConfirmationAnnexType {
     
     ISDA2004IndexVarianceSwapAmericasInterdealer = "ISDA2004IndexVarianceSwapAmericasInterdealer",
@@ -5726,7 +5764,9 @@ export enum MasterConfirmationAnnexType {
     ISDA2010FairValueShareSwapEuropeanInterdealer = "ISDA2010FairValueShareSwapEuropeanInterdealer",
     ISDA2010IndexShareOptionEMEAInterdealer = "ISDA2010IndexShareOptionEMEAInterdealer",
 };
-
+/**
+* FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.152
+*/
 export enum MasterConfirmationType {
     
     number_2003CreditIndex = "2003CreditIndex",
@@ -6980,198 +7020,318 @@ export enum QuoteBasisEnum {
 */
 export enum SettlementRateOptionEnum {
     
-    /** The Spot Rate for a Rate Calculation Date will be the Argentine Peso/U.S. Dollar Specified Rate, expressed as the amount of Argentine Pesos per one U.S. Dollar, for settlement on the same day (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Buenos Aires and New York) which appears on the Reuters Screen BNAR Page at the close of business in Buenos Aires on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    ABSBBSOLIDUSABS02 = "ABSBB/ABS02",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    ABSFIXSOLIDUSABS01 = "ABSFIX/ABS01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    AMDFULL_STOPOFFICIALSOLIDUSAMD01 = "AMD.OFFICIAL/AMD01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    AOAFULL_STOPOFFICIALSOLIDUSAOA1 = "AOA.OFFICIAL/AOA1",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     ARSFULL_STOPBNARSOLIDUSARS01 = "ARS.BNAR/ARS01",
-    /** The Spot Rate for a Rate Calculation Date will be the Argentine Peso/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Argentine Pesos per one U.S. Dollar, for settlement on the same day, as published on EMTA's web site (www.emta.org) at approximately 1:00 p.m. (Buenos Aires time), or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA ARS Indicative Survey Methodology (which means a methodology, dated as of January 2, 2003, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Argentine Peso/U.S. Dollar markets for the purpose of determining the EMTA ARS Indicative Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     ARSFULL_STOPEMTAFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSARS04 = "ARS.EMTA.INDICATIVE.SURVEY.RATE/ARS04",
-    /** The Spot Rate for a Rate Calculation Date will be the Argentine Peso/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Argentine Pesos per one U.S. Dollar, for settlement on the same day, as published on EMTA's web site (www.emta.org) at approximately 1:00 p.m. (Buenos Aires time), or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA ARS Industry Survey Methodology (which means a methodology, dated as of January 2, 2003, as amended from time to time, for a centralized industry-wide survey of financial institutions in Buenos Aires that are active participants in the Argentine Peso/U.S. Dollar spot markets for the purpose of determining the EMTA ARS Industry Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     ARSFULL_STOPEMTAFULL_STOPINDUSTRYFULL_STOPSURVEYFULL_STOPRATESOLIDUSARS03 = "ARS.EMTA.INDUSTRY.SURVEY.RATE/ARS03",
-    /** The Spot Rate for a Rate Calculation Date will be the volume weighted average Argentine Peso/U.S. Dollar Rate of all trades executed in the electronic market for a Rate Calculation Day expressed as the amount of Argentine Pesos per one U.S. Dollar, for settlement on the same day, reported by the Mercado Abierto Electronico (the 'MAE') at approximately 3:00 pm, Buenos Aires time, and published on the FOREX-MAE Page as the 'PPN' rate ('Promedio Ponderado Noticiado') on www.mae.com.ar on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     ARSFULL_STOPMAESOLIDUSARS05 = "ARS.MAE/ARS05",
-    /** The Spot Rate for a Rate Calculation Date will be the Argentine Peso/U.S. Dollar offered rate for U.S. Dollars, expressed as the amount of Argentine Pesos per one U.S. Dollar, for settlement on the same day quoted by Banco de la Nacion (in accordance with the Convertibility Law of March 27, 1991 and Regulatory Decree No. 529/91 of April 1, 1991, as may be amended from time to time) for that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     ARSFULL_STOPOFFICIALFULL_STOPRATESOLIDUSARS02 = "ARS.OFFICIAL.RATE/ARS02",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar Specified Rate, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days (where such days are Business Days in both Sao Paulo and New York) which appears on the Reuters Screen BRBY Page under the caption 'INTBK FLTING (LAST)' at approximately 11:00 a.m., Sao Paulo time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    ASFIFULL_STOPMIDSOLIDUSASF01 = "ASFI.MID/ASF01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    AUDFIXSOLIDUSAUD01 = "AUDFIX/AUD01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    AZNFULL_STOPCBAZSOLIDUSAZN01 = "AZN.CBAZ/AZN01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    BloombergFULL_STOPASKSOLIDUSBFX02 = "Bloomberg.ASK/BFX02",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    BloombergFULL_STOPBIDSOLIDUSBFX01 = "Bloomberg.BID/BFX01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    BloombergFULL_STOPMIDSOLIDUSBFX03 = "Bloomberg.MID/BFX03",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    BOJFULL_STOPFIXSOLIDUSBOJ01 = "BOJ.FIX/BOJ01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPBRBYSOLIDUSBRL01 = "BRL.BRBY/BRL01",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days, as published on EMTA's web site (www.emta.org) at approximately 12:00 p.m. (Sao Paulo time), or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA BRL Indicative Survey Methodology (which means a methodology, dated as of March 1, 2004, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Brazilian Real/U.S. Dollar markets for the purpose of determining the EMTA BRL Indicative Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPEMTAFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSBRL13 = "BRL.EMTA.INDICATIVE.SURVEY.RATE/BRL13",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days, as published on EMTA's web site (www.emta.org) at approximately 3:45 p.m. (Sao Paulo time), or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA BRL Industry Survey Methodology (which means a methodology, dated as of March 1, 2004, as amended from time to time, for a centralized industry-wide survey of financial institutions in Brazil that are active participants in the Brazilian Real/U.S. Dollar spot markets for the purpose of determining the EMTA BRL Industry Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPEMTAFULL_STOPINDUSTRYFULL_STOPSURVEYFULL_STOPRATESOLIDUSBRL12 = "BRL.EMTA.INDUSTRY.SURVEY.RATE/BRL12",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar Specified Rate, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days (where such days are Business Days in both Sao Paulo and New York) reported by the Banco Central do Brasil in the 'Diario Oficial da Uniao' on the first Business Day following that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPOFFICIALFULL_STOPRATESOLIDUSBRL02 = "BRL.OFFICIAL.RATE/BRL02",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar commercial rate, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days (where such days are Business Days in both Sao Paulo and New York) reported by the Banco Central do Brasil on SISBACEN Data System under transaction code PCOT- 390, Option 3, at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPPCOT_COMMERCIALSOLIDUSBRL03 = "BRL.PCOT-COMMERCIAL/BRL03",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar floating rate, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days (where such days are Business Days in both Sao Paulo and New York) reported by the Banco Central do Brasil on SISBACEN Data System under transaction code PCOT- 390, Option 3, at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPPCOT_FLOATINGSOLIDUSBRL04 = "BRL.PCOT-FLOATING/BRL04",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar offered rate for U.S. Dollars, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days reported by the Banco Central do Brasil on SISBACEN Data System under transaction code PTAX-800 ('Consulta de Cambio' or Exchange Rate Inquiry), Option 5 ('Cotacoes para Contabilidade' or 'Rates for Accounting Purposes') by approximately 6:00 p.m., Sao Paulo time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     BRLFULL_STOPPTAXSOLIDUSBRL09 = "BRL.PTAX/BRL09",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar commercial rate, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days (where such days are Business Days in both Sao Paulo and New York) reported by the Banco Central do Brasil on SISBACEN Data System under transaction code PTAX- 800 ('Consultas de Cambio' or Exchange Rate Inquiry), Option 5 ('Cotacoes para Contabilidad' or Rates for Accounting Purposes) market type 'L' (corresponding to U.S. Dollars traded in the foreign exchange market segment officially denominated 'Livre' and commonly known as 'Comercial') as of 7:30 p.m., Sao Paulo time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPPTAX_COMMERCIALSOLIDUSBRL05 = "BRL.PTAX-COMMERCIAL/BRL05",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar commercial rate, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days (where such days are Business Days in both Sao Paulo and New York) reported by the Banco Central do Brasil which appears on the Reuters Screen BRFR Page at PTAX-800 as of 11:00 a.m., Sao Paulo time, on the first Business Day following that Rate Calculation Date. 23 */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPPTAX_COMMERCIALFULL_STOPBRFRSOLIDUSBRL06 = "BRL.PTAX-COMMERCIAL.BRFR/BRL06",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar floating rate, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days (where such days are Business Days in both Sao Paulo and New York) reported by the Banco Central do Brasil on SISBACEN Data System under transaction code PTAX- 800 ('Consultas de Cambio' or Exchange Rate Inquiry), Option 5 ('Cotacoes para Contabilidad' or Rates for Accounting Purposes) market type 'F' (corresponding to U.S. Dollars traded in the foreign exchange market segment officially denominated 'Flutuante') as of 7:30 p.m., Sao Paulo time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPPTAX_FLOATINGSOLIDUSBRL07 = "BRL.PTAX-FLOATING/BRL07",
-    /** The Spot Rate for a Rate Calculation Date will be the Brazilian Real/U.S. Dollar floating rate, expressed as the amount of Brazilian Reais per one U.S. Dollar, for settlement in two Business Days (where such days are Business Days in both Sao Paulo and New York) reported by the Banco Central do Brasil on the SISBACEN Data System which appears on the Reuters Screen BRFR Page at PTAX-800 as of 11:00 a.m., Sao Paulo time, on the first Business Day following that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     BRLFULL_STOPPTAX_FLOATINGFULL_STOPBRFRSOLIDUSBRL08 = "BRL.PTAX-FLOATING.BRFR/BRL08",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar observado rate, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement on the same day (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Santiago and New York) reported by the Banco Central de Chile which appears on the Reuters Screen BCCH Page under the caption 'OBSERVADO' at 10:00 a.m., Santiago time, on the first Business Day following that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPBCCHSOLIDUSCLP01 = "CLP.BCCH/CLP01",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar informal rate, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement on the same day (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Santiago and New York) of the informal exchange market which appears on the Reuters Screen CHILD Page at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPCHILD_INFORMALSOLIDUSCLP02 = "CLP.CHILD-INFORMAL/CLP02",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar interbank rate, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement on the same day (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Santiago and New York) reported by the Banco Central de Chile for the formal exchange market which appears on the Reuters Screen CHILD Page at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPCHILD_INTERBANKSOLIDUSCLP03 = "CLP.CHILD-INTERBANK/CLP03",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar observado rate, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement on the same day (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Santiago and New York) reported by the Banco Central de Chile which appears on the Reuters Screen CHILD Page on the first Business Day following that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPCHILD_OBSERVADOSOLIDUSCLP04 = "CLP.CHILD-OBSERVADO/CLP04",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar informal rate, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement on the same day (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Santiago and New York) of the informal exchange market which appears on the Reuters Screen CHILG Page at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPCHILG_INFORMALSOLIDUSCLP05 = "CLP.CHILG-INFORMAL/CLP05",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar interbank rate, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement on the same day (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Santiago and New York) reported by the Banco Central de Chile for the formal exchange market which appears on the Reuters Screen CHILG Page at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPCHILG_INTERBANKSOLIDUSCLP06 = "CLP.CHILG-INTERBANK/CLP06",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar observado rate, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement on the same day (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Santiago and New York) reported by the Banco Central de Chile which appears on the Reuters Screen CHILG Page under 'OBSERVADO' at the Specified Time, if any, on the first Business Day following that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPCHILG_OBSERVADOSOLIDUSCLP07 = "CLP.CHILG-OBSERVADO/CLP07",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar 'observado' rate, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement in one Business Day reported by the Banco Central de Chile (www.bcentral.cl) as the 'Dolar Observado' (Dollar Observado) rate by not later than 10:30 a.m., Santiago time, on the first Business Day following that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     CLPFULL_STOPDOLARFULL_STOPOBSSOLIDUSCLP10 = "CLP.DOLAR.OBS/CLP10",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement on the same day, as published on EMTA's web site (www.emta.org) at approximately 11:00 a.m., Santiago time, or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA CLP Indicative Survey Methodology (which means a methodology, dated as of August 1, 2006, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Chilean Peso/U.S. Dollar markets for the purpose of determining the EMTA CLP Indicative Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPEMTAFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSCLP11 = "CLP.EMTA.INDICATIVE.SURVEY.RATE/CLP11",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar Specified Rate, expressed as the amount of Chilean Pesos per one U.S. Dollar (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Santiago and New York), calculated in accordance with Title I, Chapter 1 Number 6 of the Compendium of International Exchange Norms of the Banco Central de Chile and published by the Banco Central de Chile at the Specified Time, if any, on the first Business Day following that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPOFFICIALFULL_STOPRATESOLIDUSCLP08 = "CLP.OFFICIAL.RATE/CLP08",
-    /** The Spot Rate for a Rate Calculation Date will be the Chilean Peso/U.S. Dollar observado rate, expressed as the amount of Chilean Pesos per one U.S. Dollar, for settlement on the same day (or, if such day is not a Business Day in New York, for settlement on the first succeeding day that is a Business Day in both Santiago and New York) reported by the Banco Central de Chile which appears on the Telerate Page 38942 opposite the caption 'Observado' at the Specified Time, if any, on the first Business Day following the Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CLPFULL_STOPTELERATEFULL_STOP38942SOLIDUSCLP09 = "CLP.TELERATE.38942/CLP09",
-    /** The Spot Rate for a Rate Calculation Date will be the Chinese Renminbi/U.S. Dollar official fixing rate, expressed as the amount of Chinese Renminbi per one U.S. Dollar, for settlement in two Business Days reported by the People's Bank of China, Beijing, People's Republic of China, which appears on the Reuters Screen 'SAEC' Page opposite the symbol 'USDCNY=' at approximately 9:15 a.m., Beijing time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    CNYFULL_STOPCNHHKSOLIDUSCNY03 = "CNY.CNHHK/CNY03",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     CNYFULL_STOPSAECSOLIDUSCNY01 = "CNY.SAEC/CNY01",
-    /** The Spot Rate for a Rate Calculation Date will be the Chinese Renminbi/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Chinese Renminbi per one U.S. Dollar, for settlement in two Business Days, as published on SFEMC's website (www.sfemc.org) at approximately 3:30 p.m. (Singapore time), or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate will be calculated by SFEMC (or a service provider SFEMC may select in its sole discretion) pursuant to the SFEMC CNY Indicative Survey Methodology (which means a methodology, dated as of December 1, 2004, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Chinese Renminbi/U.S. Dollar markets for the purpose of determining the SFEMC CNY Indicative Survey Rate). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     CNYFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSCNY02 = "CNY.SFEMC.INDICATIVE.SURVEY.RATE/CNY02",
-    /** The Spot Rate for a Rate Calculation Date will be the Colombian Peso/U.S. Dollar fixing rate, expressed as the amount of Colombian Pesos per one U.S. Dollar, for settlement on the same day (unless such day is not a Business Day in New York, then for settlement on the first succeeding day that is a Business Day in Bogota and New York) reported by the Colombian Banking Superintendency which appears on the Reuters Screen CO/COL03 Page opposite the caption 'TRCM' ('Tasa de Cierre Representative del Mercado' or closing market price) at 12:00 noon, Bogota time, on the first Business Day following that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     COPFULL_STOPCOSOLIDUSCOL03SOLIDUSCOP01 = "COP.CO/COL03/COP01",
-    /** The Spot Rate for a Rate Calculation Date will be the Colombian Peso/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Colombian Pesos per one U.S. Dollar, for settlement on the same day, as published on EMTA's web site (www.emta.org) at approximately 11:30 a.m., Bogota time, or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA COP Indicative Survey Methodology (which means a methodology, dated as of August 1, 2006, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Colombian Peso/U.S. Dollar markets for the purpose of determining the EMTA COP Indicative Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     COPFULL_STOPEMTAFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSCOP03 = "COP.EMTA.INDICATIVE.SURVEY.RATE/COP03",
-    /** The Spot Rate for a Rate Calculation Date will be the Colombian Peso/U.S. Dollar fixing rate, expressed as the amount of Colombian Pesos per one U.S. Dollar, for settlement on the same day reported by the Colombian Financial Superintendency (www.banrep.gov.co) as the 'Tasa Representativa del Mercado (TRM)' (also referred to as the 'Tasa de Cambio Representativa del Mercado' (TCRM)) by not later than 10:30 a.m., Bogota time, on the first Business Day following that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
+    COPFULL_STOPTCRMSOLIDUSCOP02 = "COP.TCRM/COP02",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     COPFULL_STOPTRMSOLIDUSCOP02 = "COP.TRM/COP02",
-    /** the Spot Rate for a Rate Calculation Date will be the Reference Currency/U.S. Dollar exchange rate, expressed as the amount of Reference Currency per one U.S. Dollar, determined on the basis of quotations provided by Reference Dealers on that Rate Calculation Date of that day's price of a Specified Company's American Depositary Receipt or American Depositary Receipts (the 'ADR' or 'ADRs', as appropriate) and the price of the local share or shares of such Specified Company of the same type and in the same quantity represented by such ADR or ADRs, as the case may be (the 'Share' or 'Shares', as appropriate). The Calculation Agent will request each of the Reference Dealers to provide a firm quotation of (A) in the case where one ADR represents less than one Share, its bid and offer price (in the Reference Currency) for one Share and its bid and offer price (in U.S. Dollars) for the number of ADRs which represent such Share and (B) in all other cases, its bid and offer price (in the Reference Currency) for the Share or Shares, as the case may be, and its bid and offer price (in U.S. Dollars) for one ADR. If one or more quotations are provided, the rate for a Rate Calculation Date will equal the ratio of (1) the arithmetic mean of the midpoint of the bid and offer prices quoted in the Reference Currency by each Reference Dealer for such Share or Shares, as the case may be, and (2) the arithmetic mean of the midpoint of the bid and offer prices quoted in U.S. Dollars by each Reference Dealer for such ADR or ADRs, as the case may be, subject to an adjustment, if any, by the Calculation Agent to reduce the effect of momentary disparities in the prices of the Share or Shares and the ADR or ADRs, as appropriate. The quotations used to determine the Spot Rate for a Rate Calculation Date will be determined in each case at the Specified Time on the Rate Calculation Date or, if no such time is specified, the time chosen by the Calculation Agent. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    CRCFULL_STOPMONEXSOLIDUSCRC01 = "CRC.MONEX/CRC01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CURRENCY_IMPLIEDFULL_STOPRATEFULL_STOPLEFT_PARENTHESISADRRIGHT_PARENTHESISSOLIDUSCURA1 = "CURRENCY-IMPLIED.RATE.(ADR)/CURA1",
-    /** The Spot Rate for a Rate Calculation Date will be the Reference Currency/Settlement Currency exchange rate, expressed as the amount of Reference Currency per one unit of Settlement Currency, determined on the basis of quotations provided by Reference Dealers on that Rate Calculation Date for that day's price of Local Assets. The Calculation Agent will request each of the Reference Dealers to provide a firm quotation of its bid and offer price (in both the Reference Currency and the Settlement Currency) for an amount of Local Assets whose face value equals the Specified Amount. If one or more quotations are provided, the rate for a Rate Calculation Date will equal the ratio of (A) the arithmetic mean of the midpoint of the bid and offer prices quoted in the Reference Currency by each Reference Dealer for such Local Assets and (B) the arithmetic mean of the midpoint of the bid and offer prices quoted in the Settlement Currency by each Reference Dealer for such Local Assets. The quotations used to determine the Spot Rate for a Rate Calculation Date will be determined in each case at the Specified Time on the Rate Calculation Date or, if no such time is specified, the time chosen by the Calculation Agent. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CURRENCY_IMPLIEDFULL_STOPRATEFULL_STOPLEFT_PARENTHESISLOCALFULL_STOPASSETRIGHT_PARENTHESISSOLIDUSCURA2 = "CURRENCY-IMPLIED.RATE.(LOCAL.ASSET)/CURA2",
-    /** The Spot Rate for a Rate Calculation Date will be the Reference Currency/Settlement Currency Specified Rate, expressed as the amount of the Reference Currency per one unit of Settlement Currency, for settlement on the Settlement Date agreed upon by the parties on or prior to that Rate Calculation Date (or, if different, the day on which rates for that date would, in the ordinary course, be published or announced). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
+    CURRENCY_MUTUALFULL_STOPAGREEMENTSOLIDUSCUR01 = "CURRENCY-MUTUAL.AGREEMENT/CUR01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CURRENCY_MUTUALFULL_STOPAGREEMENTSOLIDUSCURA3 = "CURRENCY-MUTUAL.AGREEMENT/CURA3",
-    /** The Spot Rate for a Rate Calculation Date will be determined on the basis of quotations provided by Reference Dealers on that Rate Calculation Date of that day's Specified Rate, expressed as the amount of Reference Currency per one unit of Settlement Currency, for settlement on the Settlement Date. The Calculation Agent will request the Specified Office of each of the Reference Dealers to provide a firm quotation of its Specified Rate for a transaction where the amount of Reference Currency equals the Specified Amount. If four quotations are provided, the rate for a Rate Calculation Date will be the arithmetic mean of the Specified Rates, without regard to the Specified Rates having the highest and lowest value. If exactly three quotations are provided, the rate for a Rate Calculation Date will be the Specified Rate provided by the Reference Dealer that remains after disregarding the Specified Rates having the highest and lowest values. For this purpose, if more than one quotation has the same highest value or lowest value, then the Specified Rate of one of such quotations shall be disregarded. If exactly two quotations are provided, the rate for a Rate Calculation Date will be the arithmetic mean of the Specified Rates. If only one quotation is provided, the rate for a Rate Calculation Date will be the Specified Rate quoted by that Reference Dealer. The quotations used to determine the Spot Rate for a Rate Calculation Date will be determined in each case at the Specified Time on that Rate Calculation Date or, if no such time is specified, the time chosen by the Calculation Agent. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
+    CURRENCY_REFERENCEFULL_STOPDEALERSSOLIDUSCUR02 = "CURRENCY-REFERENCE.DEALERS/CUR02",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CURRENCY_REFERENCEFULL_STOPDEALERSSOLIDUSCURA4 = "CURRENCY-REFERENCE.DEALERS/CURA4",
-    /** The Spot Rate for a Rate Calculation Date will be determined by the Calculation Agent on the basis of that day's Specified Rate, expressed as the amount of Reference Currency per one unit of Settlement Currency, in a legal and customary wholesale market in which there is no, or minimal, Governmental Authority controls or interference, except as a participant in such market. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     CURRENCY_WHOLESALEFULL_STOPMARKETSOLIDUSCURA5 = "CURRENCY-WHOLESALE.MARKET/CURA5",
-    /** The Spot Rate for a Rate Calculation Date will be the Ecuadorian Sucre/U.S. Dollar Specified Rate, expressed as the amount of Ecuadorian Sucres per one U.S. Dollar, for settlement in one Business Day (where such day is a Business Day in Guayaquil and New York) which appears on Reuters Screen DNRP Page at 12:00 noon, Guayaquil time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    DOPFULL_STOPOFFICIALSOLIDUSDOP01 = "DOP.OFFICIAL/DOP01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    DZDFULL_STOPBDASOLIDUSDZD01 = "DZD.BDA/DZD01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     ECSFULL_STOPDNRPSOLIDUSECS01 = "ECS.DNRP/ECS01",
-    /** The Spot Rate for a Rate Calculation Date will be the Indonesian Rupiah/U.S. Dollar spot rate at 11:00 a.m., Singapore time, expressed as the amount of Indonesian Rupiah per one U.S. Dollar, for settlement in two Business Days, reported by the Association of Banks in Singapore which appears on the Telerate Page 50157 to the right of the caption 'Spot' under the column 'IDR' at approximately 11:30 a.m., Singapore time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    EGPFULL_STOPFEMFSOLIDUSEGP01 = "EGP.FEMF/EGP01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    ETBFULL_STOPMIDSOLIDUSETB01 = "ETB.MID/ETB01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
+    GHSFULL_STOPREFINITIVSOLIDUSGHS03 = "GHS.REFINITIV/GHS03",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    GHSFULL_STOPWMRSOLIDUSGHS04 = "GHS.WMR/GHS04",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    HKDBBSOLIDUSHKD02 = "HKDBB/HKD02",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    HKDFIXSOLIDUSHKD01 = "HKDFIX/HKD01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    HUFFULL_STOPEURFULL_STOPOFFICIALSOLIDUSHUF02 = "HUF.EUR.OFFICIAL/HUF02",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    HUFFULL_STOPUSDFULL_STOPOFFICIALSOLIDUSHUF01 = "HUF.USD.OFFICIAL/HUF01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     IDRFULL_STOPABSSOLIDUSIDR01 = "IDR.ABS/IDR01",
-    /** The Spot Rate for a Rate Calculation Date will be the Indonesian Rupiah/U.S. Dollar weighted average spot rate in the interbank market based on traded IDR/USD spot foreign exchange transactions during a specified time period which are captured on a real time basis, expressed as the amount of Indonesian Rupiah per one U.S. Dollar, for settlement in two Business Days, published by Bank Indonesia at approximately 10:00 a.m., Jakarta time, on that Rate Calculation Date as the Jakarta Interbank Spot Dollar Rate USD - IDR on Bank Indonesia's website or otherwise made available by Bank Indonesia (or its successor as administrator). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     IDRFULL_STOPJISDORSOLIDUSIDR04 = "IDR.JISDOR/IDR04",
-    /** The Spot Rate for a Rate Calculation Date will be the Indonesian Rupiah/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Indonesian Rupiah per one U.S. Dollar, for settlement in two Business Days, as published on SFEMC's website (www.sfemc.org) at approximately 3:30 p.m., Singapore time, or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate will be calculated by SFEMC (or a service provider SFEMC may select in its sole discretion) pursuant to the SFEMC IDR Indicative Survey Methodology (which means a methodology, dated as of December 1, 2004, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Indonesian Rupiah/U.S. Dollar markets for the purpose of determining the SFEMC IDR Indicative Survey Rate). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     IDRFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSIDR02 = "IDR.SFEMC.INDICATIVE.SURVEY.RATE/IDR02",
-    /** The Spot Rate for a Rate Calculation Date will be the Indonesian Rupiah/U.S. Dollar implied spot rate expressed as the amount of Indonesian Rupiah per one U.S. Dollar, for settlement in two Business Days, reported by ABS Benchmarks Administration Co Pte. Ltd. (or its successor as administrator or sponsor of that rate), which appears on Thomson Reuters Screen ABSFIX01 Page at approximately 11:30 a.m., Singapore time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     IDRFULL_STOPVWAPSOLIDUSIDR03 = "IDR.VWAP/IDR03",
-    /** The Spot Rate for a Rate Calculation Date will be the Israeli Shekel/U.S. Dollar Specified Rate, expressed as the amount of Israeli Shekels per one U.S. Dollar, for settlement in two Business Days which appears on the Reuters Screen BOIJ Page as of 1:00 p.m., Tel Aviv time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     ILSFULL_STOPBOIJSOLIDUSILS01 = "ILS.BOIJ/ILS01",
-    /** The Spot Rate for a Rate Calculation Date will be the Israeli Shekel/U.S. Dollar Specified Rate, expressed as the amount of Israeli Shekels per one U.S. Dollar, for settlement in two Business Days which appears on the Reuters Screen FXIL Page as of 1:00 p.m., Tel Aviv time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     ILSFULL_STOPFXILSOLIDUSILS02 = "ILS.FXIL/ILS02",
-    /** The Spot Rate for a Rate Calculation Date will be the Indian Rupee/U.S. Dollar reference rate, expressed as the amount of Indian Rupee per one U.S. Dollar, for settlement in two Business Days, reported by Financial Benchmarks India Pvt. Ltd. (www.fbil.org.in) at approximately 1:30 p.m., Mumbai time, or as soon thereafter as practicable, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    ILSFULL_STOPOFFICIALSOLIDUSILS02 = "ILS.OFFICIAL/ILS02",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
+    ILS_FXILSOLIDUSILS02 = "ILS FXIL/ILS02",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     INRFULL_STOPFBILSOLIDUSINR01 = "INR.FBIL/INR01",
-    /** The Spot Rate for a Rate Calculation Date will be the Indian Rupee/U.S. Dollar reference rate, expressed as the amount of Indian Rupee per one U.S. Dollar, for settlement in two Business Days reported by the Reserve Bank of India which appears on the Reuters Screen RBIB Page at approximately 12:30 p.m., Mumbai time, or as soon thereafter as practicable, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     INRFULL_STOPRBIBSOLIDUSINR01 = "INR.RBIB/INR01",
-    /** The Spot Rate for a Rate Calculation Date will be the Indian Rupee/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Indian Rupee per one U.S. Dollar, for settlement in two Business Days, as published on SFEMC's website (www.sfemc.org) at approximately 3:30 p.m. (Singapore time), or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate will be calculated by SFEMC (or a service provider SFEMC may select in its sole discretion) pursuant to the SFEMC INR Indicative Survey Methodology (which means a methodology, dated as of December 1, 2004, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Indian Rupee/U.S. Dollar markets for the purpose of determining the SFEMC INR Indicative Survey Rate). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     INRFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSINR02 = "INR.SFEMC.INDICATIVE.SURVEY.RATE/INR02",
-    /** The Spot Rate for a Rate Calculation Date will be the Korean Won/U.S. Dollar Specified Rate, expressed as the amount of Korean Won per one U.S. Dollar, for settlement in two Business Days which appears on the Reuters Screen KEBEY Page at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    JMDFULL_STOPMIDSOLIDUSJMD01 = "JMD.MID/JMD01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    KESFULL_STOPOFFICIALSOLIDUSKES02 = "KES.OFFICIAL/KES02",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
+    KESFULL_STOPREFINITIVSOLIDUSKES01 = "KES.REFINITIV/KES01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    KESFULL_STOPWMRSOLIDUSKES03 = "KES.WMR/KES03",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     KRWFULL_STOPKEBEYSOLIDUSKRW01 = "KRW.KEBEY/KRW01",
-    /** The Spot Rate for a Rate Calculation Date will be the Korean Won/U.S. Dollar market average rate, expressed as the amount of Korean Won per one U.S. Dollar, for settlement in two Business Days reported by the Korea Financial Telecommunications and Clearing Corporation which appears on the Reuters Screen KFTC18 Page to the right of the caption 'USD Today' that is available at approximately 3:30 p.m., Seoul time, on the Rate Calculation Date or as soon thereafter as practicable. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     KRWFULL_STOPKFTC18SOLIDUSKRW02 = "KRW.KFTC18/KRW02",
-    /** The Spot Rate for a Rate Calculation Date will be the Korean Won/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Korean Won per one U.S. Dollar, for settlement in two Business Days, as published on SFEMC's website (www.sfemc.org) at approximately 3:30 p.m., Singapore time, or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate will be calculated by SFEMC (or a service provider SFEMC may select in its sole discretion) pursuant to the SFEMC KRW Indicative Survey Methodology (which means a methodology, dated as of December 1, 2004, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Korean Won/U.S. Dollar markets for the purpose of determining the SFEMC KRW Indicative Survey Rate). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    KRWFULL_STOPKFTC30SOLIDUSKRW05 = "KRW.KFTC30/KRW05",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     KRWFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSKRW04 = "KRW.SFEMC.INDICATIVE.SURVEY.RATE/KRW04",
-    /** The Spot Rate for a Rate Calculation Date will be the Korean Won/U.S. Dollar market average rate, expressed as the amount of Korean Won per one U.S. Dollar, for settlement in two Business Days reported by the Korea Financial Telecommunications and Clearing Corporation which appears on Telerate Page 45644 to the right of the caption 'USD Today' that is available at approximately 3:30 p.m., Seoul time, on the Rate Calculation Date or as soon thereafter as practicable. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     KRWFULL_STOPTELERATEFULL_STOP45644SOLIDUSKRW03 = "KRW.TELERATE.45644/KRW03",
-    /** The Spot Rate for a Rate Calculation Date will be the Kazakhstan Tenge / U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Kazakhstan Tenge per one U.S. Dollar, for settlement on the same Business Day, as published on EMTA's website (www.emta.org) at approximately 1:00 p.m., Almaty time, or as soon thereafter as practicable, on that Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA KZT Indicative Survey Methodology (which means a methodology, dated as of March 16, 2009, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Kazakhstan Tenge/U.S. Dollar markets for the purpose of determining the EMTA KZT Indicative Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     KZTFULL_STOPEMTAFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSKZT02 = "KZT.EMTA.INDICATIVE.SURVEY.RATE/KZT02",
-    /** The Spot Rate for a Rate Calculation Date will be the Kazakhstan Tenge / U.S. Dollar weighted average rate, expressed as the amount of Kazakhstan Tenge per one U.S. Dollar, for settlement on the same Business Day reported by the Kazakhstan Stock Exchange (www.kase.kz) at approximately 11:00 am, Almaty time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     KZTFULL_STOPKASESOLIDUSKZT01 = "KZT.KASE/KZT01",
-    /** The Spot Rate for a Rate Calculation Date will be the Lebanese Pound/U.S. Dollar Specified Rate, expressed as the amount of Lebanese Pounds per one U.S. Dollar, for settlement in two Business Days which appears on the Reuters Screen BDLX Page as of 12:00 noon, Beirut time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     LBPFULL_STOPBDLXSOLIDUSLBP01 = "LBP.BDLX/LBP01",
-    /** The Spot Rate for a Rate Calculation Date will be the Moroccan Dirham/U.S. Dollar Specified Rate, expressed as the amount of Moroccan Dirham per one U.S. Dollar, for settlement in two Business Days reported by the Central Bank of Morocco as of 1:00 p.m., Rabat time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    LKRFULL_STOPCBSLSOLIDUSLKR01 = "LKR.CBSL/LKR01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     MADFULL_STOPOFFICIALFULL_STOPRATESOLIDUSMAD01 = "MAD.OFFICIAL.RATE/MAD01",
-    /** The Spot Rate for a Rate Calculation Date will be the Mexican Pesos/U.S. Dollar Specified rate, expressed as the amount of Mexican Pesos per one U.S. Dollar, for settlement in two Business Days reported by Banco de Mexico which appears on the Reuters Screen BNMX Page opposite the caption 'Fix' at the close of business in Mexico City on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    MXNFULL_STOPFIXINGFULL_STOPRATESOLIDUSMXN02 = "MXN.FIXING.RATE/MXN02",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    MXNFULL_STOPMEX01SOLIDUSMXN03 = "MXN.MEX01/MXN03",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    MXNFULL_STOPPUBLISHEDSOLIDUSMXN04 = "MXN.PUBLISHED/MXN04",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     MXPFULL_STOPBNMXSOLIDUSMXP01 = "MXP.BNMX/MXP01",
-    /** The Spot Rate for a Rate Calculation Date will be the Mexican Peso/U.S. Dollar fixing rate, expressed as the amount of Mexican Pesos per one U.S. Dollar, for settlement in two Business Days which is published by Banco de Mexico in the Official Gazette of the Federation pursuant to the 'Disposiciones aplicables a la determinacion del tipo de Cambio para solventar obligaciones denominadas en moneda extranjera pagaderas en la Republica Mexicana' (Rules applicable to determine the exchange rate to pay obligations denominated in foreign currency payable in Mexico) on the first Business Day following that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     MXPFULL_STOPFIXINGFULL_STOPRATESOLIDUSMXP02 = "MXP.FIXING.RATE/MXP02",
-    /** The Spot Rate for a Rate Calculation Date will be the Mexican Peso/U.S. Dollar fixing rate, expressed as the amount of Mexican Pesos per one U.S. Dollar, for settlement in two Business Days reported by Banco de Mexico which appears on Reuters Screen MEX01 Page under the heading 'MXNFIX=RR', at the close of business in Mexico City on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     MXPFULL_STOPMEX01SOLIDUSMXP03 = "MXP.MEX01/MXP03",
-    /** The Spot Rate for a Rate Calculation Date will be the Mexican Peso/U.S. Dollar fixing rate, expressed as the amount of Mexican Pesos per one U.S. Dollar, for settlement in two Business Days which is published by the Bolsa Mexicana de Valores, S.A. de C.V. (as established in Section 2 of the 'Resolution concerning the exchange rate applicable for calculating the Mexican Peso equivalent of principal and interest of Mexican Treasury Notes denominated in foreign currency and payable in Mexican Pesos' published in the Diario Oficial de la Federacion on November 11, 1991) in the Movimiento Diario del Mercado de Valores de la Bolsa Mexicana de Valores, S.A. de C.V. under the heading 'Movimiento Diario del Mercado de Valores' on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     MXPFULL_STOPPUBLISHEDSOLIDUSMXP04 = "MXP.PUBLISHED/MXP04",
-    /** The Spot Rate for a Rate Calculation Date will be the Malaysian Ringgit/U.S. Dollar spot rate at 11:00 a.m., Singapore time, expressed as the amount of Malaysian Ringgit per one U.S. Dollar, for settlement in two Business Days, reported by the Association of Banks in Singapore, which appears on the Telerate Page 50157 to the right of the caption 'Spot' under the column 'MYR' at approximately 11:30 a.m., Singapore time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     MYRFULL_STOPABSSOLIDUSMYR01 = "MYR.ABS/MYR01",
-    /** The Spot Rate for a Rate Calculation Date will be the Malaysian Ringgit/U.S. Dollar reference rate, expressed as the amount of Malaysian Ringgit per one U.S. Dollar, for settlement in two Business Days, calculated and reported by Bank Negara Malaysia as its Kuala Lumpur USD/MYR Reference Rate, which appears on Thomson Reuters Screen MYRFIX2 Page at approximately 3:30 p.m., Kuala Lumpur time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     MYRFULL_STOPKLFULL_STOPREFSOLIDUSMYR04 = "MYR.KL.REF/MYR04",
-    /** The Spot Rate for a Rate Calculation Date will be the Malaysian Ringgit/U.S. Dollar spot rate expressed as the amount of Malaysian Ringgit per one U.S. Dollar, for settlement in two Business Days, reported by Persatuan Pasaran Kewangan Malaysia (ACI - Malaysia), which appears on Thomson Reuters Screen MYRFIX2 Page at approximately 11:10 a.m., Kuala Lumpur time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     MYRFULL_STOPPPKMSOLIDUSMYR03 = "MYR.PPKM/MYR03",
-    /** The Spot Rate for a Rate Calculation Date will be the Malaysian Ringgit/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Malaysian Ringgit per one U.S. Dollar, for settlement in two Business Days, as published on SFEMC's website (www.sfemc.org) at approximately 3:30 p.m., Singapore time, or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate will be calculated by SFEMC (or a service provider SFEMC may select in its sole discretion) pursuant to the SFEMC MYR Indicative Survey Methodology (which means a methodology, dated as of July 15, 2005, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Malaysian Ringgit/U.S. Dollar markets for the purpose of determining the SFEMC MYR Indicative Survey Rate). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     MYRFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSMYR02 = "MYR.SFEMC.INDICATIVE.SURVEY.RATE/MYR02",
-    /** The Spot Rate for a Rate Calculation Date will be the Peruvian Sol/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Peruvian Soles per one U.S. Dollar, for settlement on the same day, as published on EMTA's web site (www.emta.org) at approximately 11:00 a.m., Lima time, or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA PEN Indicative Survey Methodology (which means a methodology, dated as of August 1, 2006, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Peruvian Sol/U.S. Dollar markets for the purpose of determining the EMTA PEN Indicative Survey Rate). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    MZNFULL_STOPCBSOLIDUSMZN01 = "MZN.CB/MZN01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    NCFXFULL_STOPOptionsFULL_STOPCutSOLIDUSNCF01 = "NCFX.Options.Cut/NCF01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    NGNFULL_STOPNAFEXSOLIDUSNGN03 = "NGN.NAFEX/NGN03",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    NZDFIXFULL_STOPSPOTSOLIDUSNZD01 = "NZDFIX.SPOT/NZD01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     PENFULL_STOPEMTAFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSPEN04 = "PEN.EMTA.INDICATIVE.SURVEY.RATE/PEN04",
-    /** The Spot Rate for a Rate Calculation Date will be the Peruvian Sol/U.S. Dollar average exchange rate in the interbank market expressed as the amount of Peruvian New Soles per one U.S. Dollar for settlement on the same day reported by the Banco Central de Reserva del Peru (www.bcrp.gob.pe) as the 'Tipo de Cambio Interbancario Promedio' at approximately 2:00 p.m., Lima time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     PENFULL_STOPINTERBANKFULL_STOPAVESOLIDUSPEN05 = "PEN.INTERBANK.AVE/PEN05",
-    /** The Spot Rate for a Rate Calculation Date will be the Peruvian Sol/U.S. Dollar fixing rate (mid market last), expressed as the amount of Peruvian Sols per one U.S. Dollar, for settlement on that same day which appears on the Reuters Screen PDSB Page opposite the caption 'PEN=' as of 12:00 noon, Lima time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     PENFULL_STOPPDSBSOLIDUSPEN01 = "PEN.PDSB/PEN01",
-    /** The Spot Rate for a Rate Calculation Date will be the midpoint of the Peruvian Sol/U.S. Dollar closing weighted average bid and offer ('compra y venta') exchange rates expressed as the amount of Peruvian New Soles per one U.S. Dollar for settlement on the same day, reported by the Superintendencia de Banca, Seguros y AFP (www.sbs.gob.pe) of the Republic of Peru at approximately 5:00 p.m., Lima time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     PENFULL_STOPWTFULL_STOPAVESOLIDUSPEN03 = "PEN.WT.AVE/PEN03",
-    /** The Spot Rate for a Rate Calculation Date will be the Philippine Peso/U.S. Dollar morning weighted average rate for that Rate Calculation Date, expressed as the amount of Philippine Pesos per one U.S. Dollar, for settlement in one Business Day, sponsored by Bankers Association of the Philippines (www.bap.org.ph) as its 'BAP AM Weighted Average Rate' at approximately 11:30 a.m., Manila time, or as soon thereafter as practicable, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     PHPFULL_STOPBAPPESOSOLIDUSPHP06 = "PHP.BAPPESO/PHP06",
-    /** The Spot Rate for a Rate Calculation Date will be the Philippine Peso/U.S. Dollar morning weighted average rate for that Rate Calculation Date, expressed as the amount of Philippine Pesos per one U.S. Dollar, for settlement in one Business Day reported by the Philippine Dealing System PDEX which appears on the Reuters Screen PDSPESO Page to the right of the caption 'AM WT AVE' at approximately 11:30 a.m., Manila time, or as soon thereafter as practicable, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     PHPFULL_STOPPDSPESOSOLIDUSPHP06 = "PHP.PDSPESO/PHP06",
-    /** The Spot Rate for a Rate Calculation Date will be the Philippine Peso/U.S. Dollar tom rate (mid market), expressed as the amount of Philippine Pesos per one U.S. Dollar, for settlement in one Business Day which appears on the Reuters Screen PHPESO Page at approximately 11:00 a.m., Manila time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     PHPFULL_STOPPHPESOSOLIDUSPHP01 = "PHP.PHPESO/PHP01",
-    /** The Spot Rate for a Rate Calculation Date will be the Philippine Peso/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Philippine Pesos per one U.S. Dollar, for settlement in one Business Day, as published on SFEMC's website (www.sfemc.org) at approximately 3:30 p.m., Singapore time, or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate will be calculated by SFEMC (or a service provider SFEMC may select in its sole discretion) pursuant to the SFEMC PHP Indicative Survey Methodology (which means a methodology, dated as of December 1, 2004, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Philippine Peso/U.S. Dollar markets for the purpose of determining the SFEMC PHP Indicative Survey Rate). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     PHPFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSPHP05 = "PHP.SFEMC.INDICATIVE.SURVEY.RATE/PHP05",
-    /** The Spot Rate for a Rate Calculation Date will be the Philippine Peso/U.S. Dollar tom rate (mid market), expressed as the amount of Philippine Pesos per one U.S. Dollar, for settlement in one Business Day which appears on the Telerate Page 15439 at approximately 11:00 a.m., Manila time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     PHPFULL_STOPTELERATEFULL_STOP15439SOLIDUSPHP03 = "PHP.TELERATE.15439/PHP03",
-    /** The Spot Rate for a Rate Calculation Date will be the Philippine Peso/U.S. Dollar Specified Rate, expressed as the amount of Philippine Pesos per one U.S. Dollar, for settlement in one Business Day which appears on the Telerate Page 2920 at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     PHPFULL_STOPTELERATEFULL_STOP2920SOLIDUSPHP02 = "PHP.TELERATE.2920/PHP02",
-    /** The Spot Rate for a Rate Calculation Date will be the Pakistani Rupee/U.S. Dollar reference rate expressed as the amount of Pakistani Rupees per one U.S. Dollar, for settlement in two Business Days reported by the State Bank of Pakistan (www.sbp.org.pk) at approximately 2:30 pm, Karachi time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     PKRFULL_STOPSBPKSOLIDUSPKR01 = "PKR.SBPK/PKR01",
-    /** The Spot Rate for a Rate Calculation Date will be the Pakistani Rupee/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Pakistani Rupees per one U.S. Dollar, for settlement in two Business Days, as published on SFEMC's website (www.sfemc.org) at approximately 3:30 p.m. Singapore time, or as soon thereafter as practicable, on that Rate Calculation Date. The Spot Rate shall be calculated by SFEMC (or a service provider SFEMC may select in its sole discretion) pursuant to the SFEMC PKR Indicative Survey Methodology (which means a methodology, dated as of July 14, 2008, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Pakistani Rupee/U.S. Dollar markets for the purpose of determining the SFEMC PKR Indicative Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     PKRFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSPKR02 = "PKR.SFEMC.INDICATIVE.SURVEY.RATE/PKR02",
-    /** The Spot Rate for a Rate Calculation Date will be the Polish Zloty/U.S. Dollar Specified Rate, expressed as the amount of Polish Zloty per one U.S. Dollar, for settlement in two Business Days reported by the National Bank of Poland which appears on the Reuters Screen NBPQ Page at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    PLNFULL_STOPOFFICIALSOLIDUSPLN03 = "PLN.OFFICIAL/PLN03",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     PLZFULL_STOPNBPQSOLIDUSPLZ01 = "PLZ.NBPQ/PLZ01",
-    /** The Spot Rate for a Rate Calculation Date will be the Polish Zloty/U.S. Dollar fixing rate, expressed as the amount of Polish Zloty per one U.S. Dollar, for settlement in two Business Days reported by the National Bank of Poland which appears on the Reuters Screen NBPR Page at the Specified Time, if any, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     PLZFULL_STOPNBPRSOLIDUSPLZ02 = "PLZ.NBPR/PLZ02",
-    /** The Spot Rate for a Rate Calculation Date will be the Russian Ruble/U.S. Dollar Specified Rate, expressed as the amount of Russian Rubles per one U.S. Dollar, for settlement in one Business Day, calculated by the Chicago Mercantile Exchange ('CME') and as published on CME's website, which appears on the Reuters Screen EMTA Page, at approximately 1:30 p.m., Moscow time, on that Rate Calculation Date. The Spot Rate shall be calculated by the CME pursuant to the Chicago Mercantile Exchange / EMTA, Inc. Daily Russian Ruble Per U.S. Dollar Reference Rate Methodology (which means a methodology, effective as of June 16, 2005, as amended from time to time, for a centralized industry-wide survey of financial institutions in Russia that are active participants in the Russian Ruble/U.S. Dollar spot market for the purpose of determining the RUB CME-EMTA Rate). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    PYGFULL_STOPOFFICIALSOLIDUSPYG01 = "PYG.OFFICIAL/PYG01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     RUBFULL_STOPCME_EMTASOLIDUSRUB03 = "RUB.CME-EMTA/RUB03",
-    /** The Spot Rate for a Rate Calculation Date will be the Russian Ruble/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Russian Rubles per one U.S. Dollar, for settlement in one Business Day, as published on EMTA's web site (www.emta.org) at approximately 2:45 p.m., Moscow time, or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA RUB Indicative Survey Methodology (which means a methodology dated as of June 16, 2005, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Russian Ruble/U.S. Dollar spot market for the purpose of determining the EMTA RUB Indicative Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     RUBFULL_STOPEMTAFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSRUB04 = "RUB.EMTA.INDICATIVE.SURVEY.RATE/RUB04",
-    /** The Spot Rate for a Rate Calculation Date will be the Russian Ruble/U.S. Dollar Specified Rate, expressed as the amount of Russian Rubies per one U.S. Dollar, for settlement on the same day reported by the Moscow Interbank Currency Exchange which appears on the Reuters Screen MICEXFRX Page as of 10:30 a.m., Moscow time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     RUBFULL_STOPMICEXFRXSOLIDUSRUB01 = "RUB.MICEXFRX/RUB01",
-    /** The Spot Rate for a Rate Calculation Date will be the Russian Ruble/U.S. Dollar Specified Rate, expressed as the amount of Russian Rubies per one U.S. Dollar, for settlement on the same day reported by the Moscow Interbank Currency Exchange which appears on the Reuters Screen MMVB Page as of 10:30 a.m., Moscow time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     RUBFULL_STOPMMVBSOLIDUSRUB02 = "RUB.MMVB/RUB02",
-    /** The Spot Rate for a Rate Calculation Date will be the Singapore Dollar/U.S. Dollar spot rate expressed as the amount of Singapore Dollar per one U.S. Dollar for settlement in two Business Days, reported by ABS Benchmarks Administration Co Pte. Ltd. (or its successor as administrator or sponsor of the rate), which appears on Thomson Reuters Screen ABSFIX01 Page at approximately 11:30 a.m., Singapore time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    RUBFULL_STOPMOEXSOLIDUSRUB05 = "RUB.MOEX/RUB05",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     SGDFULL_STOPVWAPSOLIDUSSGD3 = "SGD.VWAP/SGD3",
-    /** The Spot Rate for a Rate Calculation Date will be the Slovak Koruna/U.S. Dollar Specified Rate, expressed as the amount of Slovak Koruna per one U.S. Dollar, for settlement in two Business Days reported by the National Bank of Slovakia which appears on the Reuters Screen NBSB Page as of 11:40 a.m., Bratislava time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     SKKFULL_STOPNBSBSOLIDUSSKK01 = "SKK.NBSB/SKK01",
-    /** The Spot Rate for a Rate Calculation Date will be the Thai Baht/U.S. Dollar spot rate at 11:00 a.m., Singapore time, expressed as the amount of Thai Bhaht per one U.S. Dollar, for settlement in two Business Days, reported by the Association of Banks in Singapore which appears on the Reuters Screen ABSIRFIX01 Page to the right of the caption 'Spot' under the column 'THB' at approximately 11:30 a.m., Singapore time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     THBFULL_STOPABSSOLIDUSTHB01 = "THB.ABS/THB01",
-    /** The Spot Rate for a Rate Calculation Date will be the Thai Baht / U.S. Dollar spot rate expressed as the amount of Thai Baht per one U.S. Dollar for settlement in two Business Days, reported by ABS Benchmarks Administration Co Pte. Ltd. (or its successor as administrator or sponsor of the rate), which appears on Thomson Reuters Screen ABSFIX01 Page at approximately 11:30 a.m., Singapore time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     THBFULL_STOPVWAPSOLIDUSTHB01 = "THB.VWAP/THB01",
-    /** The Spot Rate for a Rate Calculation Date will be the Taiwanese Dollar/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Taiwanese Dollars per one U.S. Dollar, for settlement in two Business Days, as published on SFEMC's website (www.sfemc.org) at approximately 3:30 p.m., Singapore time, or as soon thereafter as practicable, on such Rate Calculation Date. The Spot Rate will be calculated by SFEMC (or a service provider SFEMC may select in its sole discretion) pursuant to the SFEMC TWD Indicative Survey Methodology (which means a methodology, dated as of December 1, 2004, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Taiwanese Dollar/U.S. Dollar markets for the purpose of determining the SFEMC TWD Indicative Survey Rate). */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    TNDFULL_STOPBCTSOLIDUSTND01 = "TND.BCT/TND01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     TWDFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSTWD04 = "TWD.SFEMC.INDICATIVE.SURVEY.RATE/TWD04",
-    /** The Spot Rate for a Rate Calculation Date will be the Taiwanese Dollar/U.S. Dollar spot rate, expressed as the amount of Taiwanese Dollars per one U.S. Dollar, for settlement in two Business Days, reported by the Taipei Forex Inc. which appears on the Reuters Screen TAIFX1 Page under the heading 'Spot' as of 11:00 a.m. Taipei time, on that Rate Calculation Date, or if no rate appears as of 11:00 a.m., Taipei time, the rate that first appears in any of the next succeeding 15 minute intervals after such time, up to and including 12:00 noon, Taipei time on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     TWDFULL_STOPTAIFX1SOLIDUSTWD03 = "TWD.TAIFX1/TWD03",
-    /** The Spot Rate for a Rate Calculation Date will be the Taiwanese Dollar/U.S. Dollar spot rate, expressed as the amount of Taiwanese Dollars per one U.S. Dollar, for settlement in two Business Days, reported by the Taipei Forex Inc. which appears on the Telerate Page 6161 under the heading 'Spot' as of 11:00 a.m., Taipei time, on that Rate Calculation Date, or if no rate appears as of 11:00 a.m., Taipei time, the rate that first appears in any of the next succeeding 15 minute intervals after such time, up to and including 12:00 noon, Taipei time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     TWDFULL_STOPTELERATEFULL_STOP6161SOLIDUSTWD01 = "TWD.TELERATE.6161/TWD01",
-    /** The Spot Rate for a Rate Calculation Date will be the Taiwanese Dollar/U.S. Dollar Specified Rate, expressed as the amount of Taiwanese Dollars per one U.S. Dollar, for settlement in two Business Days which appears on the Reuters Screen TFEMA Page as of 11:00 a.m., Taipei time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     TWDFULL_STOPTFEMASOLIDUSTWD02 = "TWD.TFEMA/TWD02",
-    /** The Spot Rate for a Rate Calculation Date will be the Ukrainian Hryvnia/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Ukrainian Hryvnia per one U.S. Dollar, for settlement on the same Business Day, as published on EMTA's website (www.emta.org) at approximately 2:00 p.m., Kiev time, or as soon thereafter as practicable, on that Rate Calculation Date. The Spot Rate shall be calculated by EMTA (or a service provider EMTA may select in its sole discretion) pursuant to the EMTA UAH Indicative Survey Methodology (which means a methodology, dated as of March 16, 2009, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Ukrainian Hryvnia / U.S. Dollar markets for the purpose of determining the EMTA UAH Indicative Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
+    TWDFULL_STOPTPFLSOLIDUSTWD03 = "TWD.TPFL/TWD03",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    TZSFULL_STOPBOTSOLIDUSTZS01 = "TZS.BOT/TZS01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     UAHFULL_STOPEMTAFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSUAH03 = "UAH.EMTA.INDICATIVE.SURVEY.RATE/UAH03",
-    /** The Spot Rate for a Rate Calculation Date will be the Ukrainian Hryvnia/U.S. Dollar Specified Rate for U.S. Dollars expressed as the amount of Ukrainian Hryvnia per one U.S. Dollar, for settlement on the same Business Day calculated by Thomson Reuters pursuant to the EMTA UAH Industry Survey Methodology, which rate appears on EMTA's website (www.emta.org) and on Thomson Reuters Page EMTAUAHFIX at approximately 11:30 am, Kiev time, on that Rate Calculation Date. The 'EMTA UAH Industry Survey Methodology' as used herein means the methodology dated as of March 16, 2009, for a centralized industry wide survey of financial institutions in the Ukrainian Hryvnia/U.S. Dollar spot market for the purposes of determining the EMTA UAH Industry Survey Rate. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     UAHFULL_STOPEMTAFULL_STOPINDUSTRYFULL_STOPSURVEYFULL_STOPRATESOLIDUSUAH02 = "UAH.EMTA.INDUSTRY.SURVEY.RATE/UAH02",
-    /** The Spot Rate for a Rate Calculation Date will be the Ukrainian Hryvnia/U.S. Dollar spot rate, expressed as the amount of Ukrainian Hryvnia per one U.S. Dollar, for settlement on the same Business Day reported by GFI Brokers on Thomson Reuters Page GFIU by 9:30 am, London time, on that Rate Calculation Date. */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     UAHFULL_STOPGFISOLIDUSUAH01 = "UAH.GFI/UAH01",
-    /** The Spot Rate for a Rate Calculation Date will be the midpoint of the Venezuelan Bolivar /U.S. Dollar Tipo de Cambio De Referencia buying and selling rates, expressed as the amount of Venezuelan Bolivar per one U.S. Dollar, for settlement in two Business Days reported by the Banco Central de Venezuela (www.bcv.org.ve) at approximately 5:00 p.m., Caracas time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    UAHFULL_STOPNBUSOLIDUSUAH04 = "UAH.NBU/UAH04",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
+    UAHFULL_STOPUICEISOLIDUSUAH01 = "UAH.UICEI/UAH01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    UGXFULL_STOPMIDSOLIDUSUGX01 = "UGX.MID/UGX01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    UYUFULL_STOPOFFICIALSOLIDUSUYU01 = "UYU.OFFICIAL/UYU01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    UZSFULL_STOPOFFICIALSOLIDUSUZS01 = "UZS.OFFICIAL/UZS01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     VEFFULL_STOPFIXSOLIDUSVEF01 = "VEF.FIX/VEF01",
-    /** The Spot Rate for a Rate Calculation Date will be the Vietnamese Dong/U.S. Dollar spot rate at 11:00 a.m., Singapore time, expressed as the amount of Vietnamese Dong per one U.S. Dollar, for settlement in two Business Days reported by the Association of Banks in Singapore, which appears on the Reuters Screen ABSIRFIX01 Page to the right of the caption 'Spot' under the column 'VND' at approximately 11:30 a.m., Singapore time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    VERFULL_STOPVBCVSOLIDUSVEB01 = "VER.VBCV/VEB01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     VNDFULL_STOPABSSOLIDUSVND01 = "VND.ABS/VND01",
-    /** The Spot Rate for a Rate Calculation Date will be the Vietnamese Dong/U.S. Dollar spot rate expressed as the amount of Vietnamese Dong per one U.S. Dollar, for settlement in two Business Days which appears on Reuters Screen VNDFIX=VN Page under the caption 'Spot' and to the right of the caption 'Average' at approximately 11:00 am, Hanoi time, on that Rate Calculation Date. */
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
     VNDFULL_STOPFXSOLIDUSVND02 = "VND.FX/VND02",
-    /** The Spot Rate for a Rate Calculation Date will be the Vietnamese Dong/U.S. Dollar Specified Rate for U.S. Dollars, expressed as the amount of Vietnamese Dong per one U.S. Dollar, for settlement in two Business Days, as published on SFEMC's website (www.sfemc.org) at approximately 3:30 p.m., Singapore time, or as soon as thereafter as practicable, on that Rate Calculation Date. The Spot Rate shall be calculated by SFEMC (or a service provider SFEMC may select in its sole discretion) pursuant to the SFEMC VND Indicative Survey Methodology (which means a methodology, dated as of July 14, 2008, as amended from time to time, for a centralized industry-wide survey of financial institutions that are active participants in the Vietnamese Dong/U.S. Dollar markets for the purpose of determining the SFEMC VND Indicative Survey Rate). */
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
     VNDFULL_STOPSFEMCFULL_STOPINDICATIVEFULL_STOPSURVEYFULL_STOPRATESOLIDUSVND03 = "VND.SFEMC.INDICATIVE.SURVEY.RATE/VND03",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    WMRFULL_STOPASKSOLIDUSWMR02 = "WMR.ASK/WMR02",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    WMRFULL_STOPBIDSOLIDUSWMR01 = "WMR.BID/WMR01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    WMRFULL_STOPMIDSOLIDUSWMR03 = "WMR.MID/WMR03",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    XAFFULL_STOPBEACSOLIDUSXAF01 = "XAF.BEAC/XAF01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    XOFFULL_STOPBCEAOSOLIDUSXOF01 = "XOF.BCEAO/XOF01",
+    /** Per the 1998 FX and Currency Option Definitions, Annex A */
+    ZMWFULL_STOPREFINITIVSOLIDUSZMW01 = "ZMW.REFINITIV/ZMW01",
+    /** Per the 2026 FX Definitions Settlement Rate Options Matrix */
+    ZMWFULL_STOPWMRSOLIDUSZMW02 = "ZMW.WMR/ZMW02",
 };
 /**
 * The enumerated values to specify the ISDA defined methodology for determining the final price of the reference obligation for purposes of cash settlement.
@@ -21138,7 +21298,7 @@ export interface AssetLeg {
 
 
 /**
- * Security finance payout specification in case the product payout involves some form of security collateral, as in a securities financing transaction. Plus additional description for ICMA.
+ * A payout specification that references an asset and can represent the contractual rights, obligations, and economic exposure associated with that asset within a transaction.
  */
 export interface AssetPayout extends PayoutBase {
     /** Defines each asset movement as a buy/sell at different dates, typically 1 near leg and 1 far leg in a securities financing transaction. */
@@ -22021,8 +22181,8 @@ export interface TransferableProduct {
     asset: Asset,
     /** The price forming features, including payouts and provisions. */
     economicTerms: EconomicTerms,
-    /** Overrides the parties on the trade to identify the party with the obligation to pay dividends or coupons, e.g issuer. */
-    productPartyRole: string,
+    /** Overrides the parties on the trade to identify the party with the obligation to pay dividends or coupons if applicable, e.g issuer. Not applicable for cash products which have no separate product role. */
+    productPartyRole?: string,
 }
 
 

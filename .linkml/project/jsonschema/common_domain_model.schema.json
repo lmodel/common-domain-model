@@ -3615,7 +3615,7 @@
                     ]
                 }
             ],
-            "description": "Security finance payout specification in case the product payout involves some form of security collateral, as in a securities financing transaction. Plus additional description for ICMA.",
+            "description": "A payout specification that references an asset and can represent the contractual rights, obligations, and economic exposure associated with that asset within a transaction.",
             "properties": {
                 "assetLeg": {
                     "description": "Defines each asset movement as a buy/sell at different dates, typically 1 near leg and 1 far leg in a securities financing transaction.",
@@ -5416,7 +5416,7 @@
             "type": "string"
         },
         "BusinessCenter": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.19",
             "enum": [
                 "AEAB",
                 "AEAD",
@@ -9395,7 +9395,7 @@
             "type": "object"
         },
         "CodelistFloatingRateIndex": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.114",
             "enum": [
                 "AED-EBOR-Reuters",
                 "AED-EIBOR",
@@ -10056,7 +10056,7 @@
             "type": "string"
         },
         "CodelistSettlementRateOption": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.216",
             "enum": [
                 "ARS.BNAR/ARS01",
                 "ARS.EMTA.INDICATIVE.SURVEY.RATE/ARS04",
@@ -13294,7 +13294,7 @@
             "type": "object"
         },
         "CommodityBusinessCalendar": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.39",
             "enum": [
                 "ADSM",
                 "AGRUS-FMB",
@@ -14059,7 +14059,7 @@
             "type": "object"
         },
         "CommodityReferencePrice": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.64",
             "enum": [
                 "AGRI-AZUKI BEANS-OSE",
                 "AGRI-BARLEY-FEED-ASX",
@@ -16409,7 +16409,7 @@
             "type": "object"
         },
         "CreditEventType": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.76",
             "enum": [
                 "Bankruptcy",
                 "DistressedRatingsDowngrade",
@@ -17134,7 +17134,7 @@
             "type": "object"
         },
         "CreditRatingAgency": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.80",
             "enum": [
                 "AMBest",
                 "CBRS",
@@ -17242,7 +17242,7 @@
             "type": "string"
         },
         "CreditSeniority": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.81",
             "enum": [
                 "Other",
                 "SeniorLossAbsorbingCapacity",
@@ -20438,7 +20438,7 @@
             "type": "string"
         },
         "DeterminationMethod": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.95",
             "enum": [
                 "AgreedInitialPrice",
                 "AsSpecifiedInMasterConfirmation",
@@ -25997,6 +25997,8 @@
                 "AUD-Semi-Annual Swap Rate-BGCANTOR-Reference Banks",
                 "AUD-Semi-annual Swap Rate-ICAP",
                 "AUD-Semi-Annual Swap Rate-ICAP-Reference Banks",
+                "AUD-SOFIA",
+                "AUD-SOFIA-OIS Compound",
                 "AUD-Swap Rate-Reuters",
                 "BRL-CDI",
                 "CAD-BA-CDOR",
@@ -26364,6 +26366,8 @@
                 "MYR-KLIBOR-BNM",
                 "MYR-KLIBOR-Reference Banks",
                 "MYR-MYOR",
+                "MYR-MYOR-i",
+                "MYR-MYOR-i-OIS Compound",
                 "MYR-MYOR-OIS Compound",
                 "MYR-Quarterly Swap Rate-11:00-TRADITION",
                 "MYR-Quarterly Swap Rate-TRADITION-Reference Banks",
@@ -30641,7 +30645,7 @@
             "type": "object"
         },
         "InflationRateIndex": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.123",
             "enum": [
                 "AUD-CPI",
                 "AUS-CPI",
@@ -30723,6 +30727,7 @@
             "description": "The enumerated values to specify the list of inflation rate indices.",
             "enum": [
                 "AUD-CPI",
+                "AUD-CPI-Monthly",
                 "AUS-CPI",
                 "AUS-HICP",
                 "BLG-CPI-GI",
@@ -31027,7 +31032,7 @@
             "type": "object"
         },
         "InformationProvider": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.127",
             "enum": [
                 "AssocBanksSingapore",
                 "BancoCentralChile",
@@ -31979,7 +31984,7 @@
             "type": "string"
         },
         "InterpolationMethod": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.129",
             "enum": [
                 "Linear",
                 "LinearZeroYield",
@@ -33170,6 +33175,30 @@
                             },
                             "required": [
                                 "umbrellaAgreement"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                {
+                                    "not": {
+                                        "required": [
+                                            "agreementTerms"
+                                        ]
+                                    },
+                                    "properties": {
+                                        "agreementTerms": {}
+                                    }
+                                },
+                                {
+                                    "not": {
+                                        "required": [
+                                            "umbrellaAgreement"
+                                        ]
+                                    },
+                                    "properties": {
+                                        "umbrellaAgreement": {}
+                                    }
+                                }
                             ]
                         }
                     ]
@@ -35409,7 +35438,7 @@
             "type": "object"
         },
         "MasterAgreementType": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.149",
             "enum": [
                 "AFB",
                 "Bespoke",
@@ -35495,7 +35524,7 @@
             "type": "string"
         },
         "MasterConfirmationAnnexType": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.151",
             "enum": [
                 "ISDA2004IndexVarianceSwapAmericasInterdealer",
                 "ISDA2004ShareVarianceSwapAmericasInterdealer",
@@ -35557,7 +35586,7 @@
             "type": "object"
         },
         "MasterConfirmationType": {
-            "description": "",
+            "description": "FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.152",
             "enum": [
                 "2003CreditIndex",
                 "2004EquityEuropeanInterdealer",
@@ -49799,11 +49828,22 @@
         "SettlementRateOptionEnum": {
             "description": "The enumerated values to specify the settlement rate options as specified in the Annex A to the 1998 FX and Currency Options Definitions.",
             "enum": [
+                "ABSBB/ABS02",
+                "ABSFIX/ABS01",
+                "AMD.OFFICIAL/AMD01",
+                "AOA.OFFICIAL/AOA1",
                 "ARS.BNAR/ARS01",
                 "ARS.EMTA.INDICATIVE.SURVEY.RATE/ARS04",
                 "ARS.EMTA.INDUSTRY.SURVEY.RATE/ARS03",
                 "ARS.MAE/ARS05",
                 "ARS.OFFICIAL.RATE/ARS02",
+                "ASFI.MID/ASF01",
+                "AUDFIX/AUD01",
+                "AZN.CBAZ/AZN01",
+                "Bloomberg.ASK/BFX02",
+                "Bloomberg.BID/BFX01",
+                "Bloomberg.MID/BFX03",
+                "BOJ.FIX/BOJ01",
                 "BRL.BRBY/BRL01",
                 "BRL.EMTA.INDICATIVE.SURVEY.RATE/BRL13",
                 "BRL.EMTA.INDUSTRY.SURVEY.RATE/BRL12",
@@ -49826,34 +49866,60 @@
                 "CLP.EMTA.INDICATIVE.SURVEY.RATE/CLP11",
                 "CLP.OFFICIAL.RATE/CLP08",
                 "CLP.TELERATE.38942/CLP09",
+                "CNY.CNHHK/CNY03",
                 "CNY.SAEC/CNY01",
                 "CNY.SFEMC.INDICATIVE.SURVEY.RATE/CNY02",
                 "COP.CO/COL03/COP01",
                 "COP.EMTA.INDICATIVE.SURVEY.RATE/COP03",
+                "COP.TCRM/COP02",
                 "COP.TRM/COP02",
+                "CRC.MONEX/CRC01",
                 "CURRENCY-IMPLIED.RATE.(ADR)/CURA1",
                 "CURRENCY-IMPLIED.RATE.(LOCAL.ASSET)/CURA2",
+                "CURRENCY-MUTUAL.AGREEMENT/CUR01",
                 "CURRENCY-MUTUAL.AGREEMENT/CURA3",
+                "CURRENCY-REFERENCE.DEALERS/CUR02",
                 "CURRENCY-REFERENCE.DEALERS/CURA4",
                 "CURRENCY-WHOLESALE.MARKET/CURA5",
+                "DOP.OFFICIAL/DOP01",
+                "DZD.BDA/DZD01",
                 "ECS.DNRP/ECS01",
+                "EGP.FEMF/EGP01",
+                "ETB.MID/ETB01",
+                "GHS.REFINITIV/GHS03",
+                "GHS.WMR/GHS04",
+                "HKDBB/HKD02",
+                "HKDFIX/HKD01",
+                "HUF.EUR.OFFICIAL/HUF02",
+                "HUF.USD.OFFICIAL/HUF01",
                 "IDR.ABS/IDR01",
                 "IDR.JISDOR/IDR04",
                 "IDR.SFEMC.INDICATIVE.SURVEY.RATE/IDR02",
                 "IDR.VWAP/IDR03",
                 "ILS.BOIJ/ILS01",
                 "ILS.FXIL/ILS02",
+                "ILS.OFFICIAL/ILS02",
+                "ILS FXIL/ILS02",
                 "INR.FBIL/INR01",
                 "INR.RBIB/INR01",
                 "INR.SFEMC.INDICATIVE.SURVEY.RATE/INR02",
+                "JMD.MID/JMD01",
+                "KES.OFFICIAL/KES02",
+                "KES.REFINITIV/KES01",
+                "KES.WMR/KES03",
                 "KRW.KEBEY/KRW01",
                 "KRW.KFTC18/KRW02",
+                "KRW.KFTC30/KRW05",
                 "KRW.SFEMC.INDICATIVE.SURVEY.RATE/KRW04",
                 "KRW.TELERATE.45644/KRW03",
                 "KZT.EMTA.INDICATIVE.SURVEY.RATE/KZT02",
                 "KZT.KASE/KZT01",
                 "LBP.BDLX/LBP01",
+                "LKR.CBSL/LKR01",
                 "MAD.OFFICIAL.RATE/MAD01",
+                "MXN.FIXING.RATE/MXN02",
+                "MXN.MEX01/MXN03",
+                "MXN.PUBLISHED/MXN04",
                 "MXP.BNMX/MXP01",
                 "MXP.FIXING.RATE/MXP02",
                 "MXP.MEX01/MXP03",
@@ -49862,6 +49928,10 @@
                 "MYR.KL.REF/MYR04",
                 "MYR.PPKM/MYR03",
                 "MYR.SFEMC.INDICATIVE.SURVEY.RATE/MYR02",
+                "MZN.CB/MZN01",
+                "NCFX.Options.Cut/NCF01",
+                "NGN.NAFEX/NGN03",
+                "NZDFIX.SPOT/NZD01",
                 "PEN.EMTA.INDICATIVE.SURVEY.RATE/PEN04",
                 "PEN.INTERBANK.AVE/PEN05",
                 "PEN.PDSB/PEN01",
@@ -49874,27 +49944,46 @@
                 "PHP.TELERATE.2920/PHP02",
                 "PKR.SBPK/PKR01",
                 "PKR.SFEMC.INDICATIVE.SURVEY.RATE/PKR02",
+                "PLN.OFFICIAL/PLN03",
                 "PLZ.NBPQ/PLZ01",
                 "PLZ.NBPR/PLZ02",
+                "PYG.OFFICIAL/PYG01",
                 "RUB.CME-EMTA/RUB03",
                 "RUB.EMTA.INDICATIVE.SURVEY.RATE/RUB04",
                 "RUB.MICEXFRX/RUB01",
                 "RUB.MMVB/RUB02",
+                "RUB.MOEX/RUB05",
                 "SGD.VWAP/SGD3",
                 "SKK.NBSB/SKK01",
                 "THB.ABS/THB01",
                 "THB.VWAP/THB01",
+                "TND.BCT/TND01",
                 "TWD.SFEMC.INDICATIVE.SURVEY.RATE/TWD04",
                 "TWD.TAIFX1/TWD03",
                 "TWD.TELERATE.6161/TWD01",
                 "TWD.TFEMA/TWD02",
+                "TWD.TPFL/TWD03",
+                "TZS.BOT/TZS01",
                 "UAH.EMTA.INDICATIVE.SURVEY.RATE/UAH03",
                 "UAH.EMTA.INDUSTRY.SURVEY.RATE/UAH02",
                 "UAH.GFI/UAH01",
+                "UAH.NBU/UAH04",
+                "UAH.UICEI/UAH01",
+                "UGX.MID/UGX01",
+                "UYU.OFFICIAL/UYU01",
+                "UZS.OFFICIAL/UZS01",
                 "VEF.FIX/VEF01",
+                "VER.VBCV/VEB01",
                 "VND.ABS/VND01",
                 "VND.FX/VND02",
-                "VND.SFEMC.INDICATIVE.SURVEY.RATE/VND03"
+                "VND.SFEMC.INDICATIVE.SURVEY.RATE/VND03",
+                "WMR.ASK/WMR02",
+                "WMR.BID/WMR01",
+                "WMR.MID/WMR03",
+                "XAF.BEAC/XAF01",
+                "XOF.BCEAO/XOF01",
+                "ZMW.REFINITIV/ZMW01",
+                "ZMW.WMR/ZMW02"
             ],
             "title": "SettlementRateOptionEnum",
             "type": "string"
@@ -53781,14 +53870,20 @@
                     "description": "The price forming features, including payouts and provisions."
                 },
                 "productPartyRole": {
-                    "$ref": "#/$defs/CounterpartyRoleEnum",
-                    "description": "Overrides the parties on the trade to identify the party with the obligation to pay dividends or coupons, e.g issuer."
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/CounterpartyRoleEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Overrides the parties on the trade to identify the party with the obligation to pay dividends or coupons if applicable, e.g issuer. Not applicable for cash products which have no separate product role."
                 }
             },
             "required": [
                 "asset",
-                "economicTerms",
-                "productPartyRole"
+                "economicTerms"
             ],
             "title": "TransferableProduct",
             "type": "object"
@@ -56217,5 +56312,5 @@
     "metamodel_version": "1.12.0",
     "title": "common_domain_model",
     "type": "object",
-    "version": "8.0.0-dev.13"
+    "version": "8.0.0-dev.19"
 }

@@ -1,6 +1,6 @@
 # How the schema reads the CDM
 
-The schema is the Common Domain Model (CDM) that FINOS publishes, at release 8.0.0-dev.13, the newest on FINOS's master branch. `scripts/rosetta_to_linkml.py` writes it from two parts of FINOS's tree: the Rosetta model under `rosetta-source/src/main/rosetta/`, and the FpML code lists under `rosetta-source/src/main/resources/codelist/json/` that the model names. `tests/test_converter.py` fails when a module differs from what the converter writes.
+The schema is the Common Domain Model (CDM) that FINOS publishes, at release 8.0.0-dev.19, the newest on FINOS's master branch. `scripts/rosetta_to_linkml.py` writes it from two parts of FINOS's tree: the Rosetta model under `rosetta-source/src/main/rosetta/`, and the FpML code lists under `rosetta-source/src/main/resources/codelist/json/` that the model names. `tests/test_converter.py` fails when a module differs from what the converter writes.
 
 ## What each Rosetta construct becomes
 

@@ -3,8 +3,8 @@ id: https://w3id.org/lmodel/common-domain-model/cdm_base_datetime_daycount
 name: cdm_base_datetime_daycount
 title: CDM cdm.base.datetime.daycount
 description: 'Day count concepts: Day count fraction, day count basis, year fraction'
-version: 8.0.0-dev.13
-source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.13
+version: 8.0.0-dev.19
+source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.19
 license: Apache-2.0
 prefixes:
   common_domain_model: https://w3id.org/lmodel/common-domain-model/

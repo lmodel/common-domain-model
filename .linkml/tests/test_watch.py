@@ -93,14 +93,14 @@ def test_a_release_from_another_branch_is_not_ours(watch, monkeypatch, capsys):
         (lambda t: t.update({"LICENSE.md": "a" * 40}), "changes the licence"),
         (
             lambda t: t.update({"website/README.md": "a" * 40}),
-            "releases `8.0.0-dev.14`",
+            "releases `8.0.0-dev.20`",
         ),
     ],
 )
 def test_a_new_release(watch, monkeypatch, capsys, change, says):
     tree = dict(watch.pins())
     change(tree)
-    _stub(watch, monkeypatch, tree=tree, release="8.0.0-dev.14")
+    _stub(watch, monkeypatch, tree=tree, release="8.0.0-dev.20")
     assert watch.main([]) == 1
     assert says in capsys.readouterr().out
 

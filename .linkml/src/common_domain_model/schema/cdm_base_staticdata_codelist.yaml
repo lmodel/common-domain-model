@@ -3,8 +3,8 @@ id: https://w3id.org/lmodel/common-domain-model/cdm_base_staticdata_codelist
 name: cdm_base_staticdata_codelist
 title: CDM cdm.base.staticdata.codelist
 description: The CDM's cdm.base.staticdata.codelist namespace.
-version: 8.0.0-dev.13
-source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.13
+version: 8.0.0-dev.19
+source: https://github.com/finos/common-domain-model/tree/8.0.0-dev.19
 license: Apache-2.0
 prefixes:
   common_domain_model: https://w3id.org/lmodel/common-domain-model/
@@ -25,6 +25,7 @@ types:
         (item, domain)'
 enums:
   BusinessCenter:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.19'
     enum_uri: http://www.fpml.org/coding-scheme/business-center
     see_also:
       - http://www.fpml.org/coding-scheme/business-center-9-3
@@ -243,6 +244,7 @@ enums:
       fpml_coding_scheme_domain: business-center
       fpml_coding_scheme_version: 9-3
   CodelistFloatingRateIndex:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.114'
     enum_uri: http://www.fpml.org/coding-scheme/floating-rate-index
     see_also:
       - http://www.fpml.org/coding-scheme/floating-rate-index-3-10
@@ -908,6 +910,7 @@ enums:
     aliases:
       - FloatingRateIndex
   CodelistSettlementRateOption:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.216'
     enum_uri: http://www.fpml.org/coding-scheme/settlement-rate-option
     see_also:
       - http://www.fpml.org/coding-scheme/settlement-rate-option-2-11
@@ -1015,6 +1018,7 @@ enums:
     aliases:
       - SettlementRateOption
   CommodityBusinessCalendar:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.39'
     enum_uri: http://www.fpml.org/coding-scheme/commodity-business-calendar
     see_also:
       - http://www.fpml.org/coding-scheme/commodity-business-calendar-3-6
@@ -1138,6 +1142,7 @@ enums:
       fpml_coding_scheme_domain: commodity-business-calendar
       fpml_coding_scheme_version: 3-6
   CommodityReferencePrice:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.64'
     enum_uri: http://www.fpml.org/coding-scheme/commodity-reference-price
     see_also:
       - http://www.fpml.org/coding-scheme/commodity-reference-price-4-0
@@ -1229,6 +1234,7 @@ enums:
       fpml_coding_scheme_domain: commodity-reference-price
       fpml_coding_scheme_version: 4-0
   CreditEventType:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.76'
     enum_uri: http://www.fpml.org/coding-scheme/credit-event-type
     see_also:
       - http://www.fpml.org/coding-scheme/credit-event-type-1-0
@@ -1250,6 +1256,7 @@ enums:
       fpml_coding_scheme_domain: credit-event-type
       fpml_coding_scheme_version: '1.0'
   CreditRatingAgency:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.80'
     enum_uri: http://www.fpml.org/coding-scheme/credit-rating-agency
     see_also:
       - http://www.fpml.org/coding-scheme/credit-rating-agency-1-0
@@ -1266,6 +1273,7 @@ enums:
       fpml_coding_scheme_domain: credit-rating-agency
       fpml_coding_scheme_version: 1-0
   CreditSeniority:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.81'
     enum_uri: http://www.fpml.org/coding-scheme/credit-seniority
     see_also:
       - http://www.fpml.org/coding-scheme/credit-seniority-2-3
@@ -1282,6 +1290,7 @@ enums:
       fpml_coding_scheme_domain: credit-seniority
       fpml_coding_scheme_version: 2-3
   DeterminationMethod:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.95'
     enum_uri: http://www.fpml.org/coding-scheme/determination-method
     see_also:
       - http://www.fpml.org/coding-scheme/determination-method-3-4
@@ -1306,6 +1315,7 @@ enums:
       fpml_coding_scheme_domain: determination-method
       fpml_coding_scheme_version: 3-4
   InflationRateIndex:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.123'
     enum_uri: http://www.fpml.org/coding-scheme/inflation-index-description
     see_also:
       - http://www.fpml.org/coding-scheme/inflation-index-description-2-3
@@ -1386,6 +1396,7 @@ enums:
       fpml_coding_scheme_domain: inflation-index-description
       fpml_coding_scheme_version: 2-3
   InformationProvider:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.127'
     enum_uri: http://www.fpml.org/coding-scheme/information-provider
     see_also:
       - http://www.fpml.org/coding-scheme/information-provider-2-4
@@ -1412,6 +1423,7 @@ enums:
       fpml_coding_scheme_domain: information-provider
       fpml_coding_scheme_version: 2-4
   InterpolationMethod:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.129'
     enum_uri: http://www.fpml.org/coding-scheme/interpolation-method
     see_also:
       - http://www.fpml.org/coding-scheme/interpolation-method-1-2
@@ -1423,6 +1435,7 @@ enums:
       fpml_coding_scheme_domain: interpolation-method
       fpml_coding_scheme_version: 1-2
   MasterAgreementType:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.149'
     enum_uri: http://www.fpml.org/coding-scheme/master-agreement-type
     see_also:
       - http://www.fpml.org/coding-scheme/master-agreement-type-3-2
@@ -1466,6 +1479,7 @@ enums:
       fpml_coding_scheme_domain: master-agreement-type
       fpml_coding_scheme_version: 3-2
   MasterConfirmationAnnexType:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.151'
     enum_uri: http://www.fpml.org/coding-scheme/master-confirmation-annex-type
     see_also:
       - http://www.fpml.org/coding-scheme/master-confirmation-annex-type-2-6
@@ -1495,6 +1509,7 @@ enums:
       fpml_coding_scheme_domain: master-confirmation-annex-type
       fpml_coding_scheme_version: 2-6
   MasterConfirmationType:
+    description: 'FpML coding scheme: https://www.fpml.org/spec/coding-scheme/fpml-schemes.html#s5.152'
     enum_uri: http://www.fpml.org/coding-scheme/master-confirmation-type
     see_also:
       - http://www.fpml.org/coding-scheme/master-confirmation-type-7-7
