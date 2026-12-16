@@ -6,6 +6,8 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Added
 
 - **The schema has the values FINOS added up to 8.0.0-dev.19: four floating rate indices, an inflation index and 60 settlement rate options, and FINOS's descriptions of 15 code-list enumerations.**
