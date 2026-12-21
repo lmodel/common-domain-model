@@ -18,8 +18,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: 66ce5b0555aa24ae9b0135666c534827d6bafebf
+  revision: "66ce5b0555aa24ae9b0135666c534827d6bafebf"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # Take a new FINOS release

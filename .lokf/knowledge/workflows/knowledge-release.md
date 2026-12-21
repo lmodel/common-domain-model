@@ -13,8 +13,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: 1e172551353ddd65e23e92fd26303827aa641e44
+  revision: "1e172551353ddd65e23e92fd26303827aa641e44"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # Knowledge release (knowledge-release.yaml)
