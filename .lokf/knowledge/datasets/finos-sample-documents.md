@@ -20,8 +20,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: 830b53b3403be45abcb3b3e194908831f418286c
+  revision: "830b53b3403be45abcb3b3e194908831f418286c"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # FINOS's CDM documents

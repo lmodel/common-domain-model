@@ -17,8 +17,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: 82a6897805591d58acb34a76be5d238e96e4dd79
+  revision: "82a6897805591d58acb34a76be5d238e96e4dd79"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # Reading a CDM document

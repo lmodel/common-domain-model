@@ -14,8 +14,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: 00ee2d863b58201a234c00f416bd64f0af4bdb43
+  revision: "00ee2d863b58201a234c00f416bd64f0af4bdb43"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # AI covenant
