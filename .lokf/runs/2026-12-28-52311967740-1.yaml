@@ -1,0 +1,15 @@
+id: 52311967740-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-28T14:09:59Z'
+ended_at: '2026-12-28T14:10:37Z'
+commit: f12206b03fe682d1fe486be3b5534db1290cf591
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.80.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+outcome: held
+url: https://github.com/lmodel/common-domain-model/actions/runs/52311967740/attempts/1
