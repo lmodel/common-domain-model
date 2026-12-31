@@ -15,8 +15,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T12:02:20Z"
-  revision: a5d4433af82402eeda5b6d2b885a05ab5f15d231
+  revision: "a5d4433af82402eeda5b6d2b885a05ab5f15d231"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # The FpML code lists

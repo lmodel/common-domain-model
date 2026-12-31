@@ -14,8 +14,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: e9c7d99ead9238bda4ccb29adc6e00a807244ed0
+  revision: "e9c7d99ead9238bda4ccb29adc6e00a807244ed0"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # Example data

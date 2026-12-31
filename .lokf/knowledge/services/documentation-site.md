@@ -23,6 +23,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-15T03:47:48Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # Documentation site

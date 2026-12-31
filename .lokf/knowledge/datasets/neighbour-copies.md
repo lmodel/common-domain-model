@@ -16,8 +16,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: 0f21b8817a97c374d8038a2c5b2da80e4ed0a8d5
+  revision: "0f21b8817a97c374d8038a2c5b2da80e4ed0a8d5"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # Neighbour copies

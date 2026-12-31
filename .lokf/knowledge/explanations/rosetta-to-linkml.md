@@ -16,8 +16,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T12:02:20Z"
-  revision: f1f1672b50355c9009b90c5bd37e83547aebf8de
+  revision: "f1f1672b50355c9009b90c5bd37e83547aebf8de"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # What each Rosetta construct becomes

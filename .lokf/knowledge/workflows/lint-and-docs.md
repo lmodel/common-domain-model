@@ -17,8 +17,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: a45b9bda655ffd18c85f280bf372e1e6534edfdc
+  revision: "a45b9bda655ffd18c85f280bf372e1e6534edfdc"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # Lint and docs (lint-and-docs.yaml)

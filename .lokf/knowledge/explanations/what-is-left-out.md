@@ -16,8 +16,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: bdbcffe4754db3ce411ddc9f0d492297e6a3defd
+  revision: "bdbcffe4754db3ce411ddc9f0d492297e6a3defd"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # What is left out

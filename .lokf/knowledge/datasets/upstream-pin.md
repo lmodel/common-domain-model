@@ -17,8 +17,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: 98d11b2417a688095c194d2efaeaa793285cfa4f
+  revision: "98d11b2417a688095c194d2efaeaa793285cfa4f"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # The upstream pin and tree list

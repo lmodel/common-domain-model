@@ -20,8 +20,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T16:03:15Z"
-  revision: 77146c9f6cd0f79b75af68062e2b73402819be24
+  revision: "77146c9f6cd0f79b75af68062e2b73402819be24"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # The adapt copy

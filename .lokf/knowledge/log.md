@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-21
+
+* **Changed**: the pinned FINOS release moved from 8.0.0-dev.13 to 8.0.0-dev.19 (commit c1864bdd1c8a, 11 December 2026), as `.linkml/upstream/pin.yaml` and `.linkml/NOTICE` now state.
+* **Changed**: `knowledge-sync.yaml` runs daily (`cron: "10 4 * * *"`), not weekly as the description said.
+* **Changed**: `main.yaml` only runs the full `just test` (the ten-minute `gen-project` regeneration) on Python 3.13; the other four matrix versions run `just _test-python _test-examples` instead, per the workflow's `if: matrix.python-version` guards.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

@@ -23,8 +23,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: 57dc9f073be3725deb9d1cb697fbe95d674fc262
+  revision: "57dc9f073be3725deb9d1cb697fbe95d674fc262"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # The CDM LinkML schema

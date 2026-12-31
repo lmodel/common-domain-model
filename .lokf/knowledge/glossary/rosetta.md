@@ -13,8 +13,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:54:53Z"
-  revision: dafe7bab2c015f40a486685508fc5c2e6a629def
+  revision: "dafe7bab2c015f40a486685508fc5c2e6a629def"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:46Z"
 ---
 
 # Rosetta
